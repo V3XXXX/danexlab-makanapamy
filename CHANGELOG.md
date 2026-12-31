@@ -27,7 +27,7 @@ Status: verified locally on branch `feature/v0.2-location-first`; **not pushed, 
 - Overpass client now uses a **single endpoint** (`https://overpass-api.de/api/interpreter`) with no mirror rotation; the expanded query covers food/drink amenities and bakery-related shops.
 - Service worker and production Content Security Policy: network-only rules and `connect-src` now cover only Open-Meteo, `overpass-api.de` and `nominatim.openstreetmap.org`; removed kumi.systems and maps.mail.ru mirrors.
 - Homepage no longer shows stats/catalogue/passport/map clutter; primary action is the single recommendation CTA.
-- Vitest suite updated to **14 files / 172 tests**; Playwright suite updated to **57 tests** (51 desktop + 6 mobile).
+- Vitest suite updated to **14 files / 174 tests**; Playwright suite updated to **57 tests** (51 desktop + 6 mobile).
 - Version metadata bumped to `0.2.0`.
 - Recommended dish result card shows dietary/halal guidance, location-aware Google Maps search, budget-appropriate disclaimers and honest price estimates; establishment cards never claim recipe prices.
 
@@ -36,11 +36,20 @@ Status: verified locally on branch `feature/v0.2-location-first`; **not pushed, 
 - Existing routes `/katalog`, `/peta`, `/simpanan`, `/pasport`, `/tentang`; catalogue, Leaflet map, favourites, Food Passport, share cards, bilingual MS/EN, light/dark/system theme, Open-Meteo weather with manual fallback, offline PWA shell, accessibility and reduced-motion support.
 - RM0 non-negotiables: no accounts, no analytics, no API keys, no runtime AI, no secrets, no invented facts.
 
+### Final pre-release review fixes (2026-12-31)
+
+- **Precise in-memory distance**: a fresh GPS fix's precise coordinates stay only in React state (`AppContext.preciseCoords`) and are used by `withPreciseDistances()` for approximate nearby distance display/sorting; storage, Nominatim, Overpass queries, cache keys and Google Maps links remain 2-dp coarse. Cleared on manual selection, clearing location, onboarding reset or reload. New unit + E2E coverage.
+- **Nearby progressive reveal**: `/berdekatan` reveals 12 results at a time with a bilingual “Show more” / “Tunjuk lebih banyak” control instead of rendering all 60 returned places at once; new integration test.
+- **Strict Halal empty state**: added an explicit JAKIM portal note and `halal.gov.my` link alongside the existing explanation, radius expansion, community-reported OSM opt-in and official Google Maps search fallback; E2E assertions added.
+- **Nearby page eager bundle**: `NearbyPage` is imported eagerly with `HomePage` because it is a primary destination; direct `/berdekatan` loads no longer show the Suspense fallback/footer shift (seeded Lighthouse CLS 0.26 → 0.047, Performance 81 → 90).
+- **Final-review tooling**: `scripts/live-nearby-check.mjs` (`npm run check:live-nearby`, with `--offline` re-parse), `scripts/screenshots-final-review.mjs` (`npm run screenshots:review`), and `scripts/lighthouse.mjs` extended to fresh-home plus seeded returning-home and returning-nearby scenarios.
+- **Final-review evidence**: 57 Playwright E2E passed; 174 Vitest passed; bounded live production 3 km Overpass query succeeded for Kuala Lumpur, Petaling Jaya and Kuala Terengganu (HTTP 200, 60 named places each); 12 full-page final-review screenshots captured and reviewed.
+
 ### Known gaps in this local candidate
 
 - Google Places API is intentionally not implemented (disabled placeholder only; requires owner approval and billing, contrary to RM0).
-- Automated E2E and screenshots use deterministic API fixtures; a separate bounded live smoke (`npm run smoke:live`) verifies real Open-Meteo, Nominatim, Overpass and source reachability.
-- Lighthouse was run against a fresh profile (onboarding gate first paint), not against a seeded returning-user home.
+- Automated E2E and the README screenshots use deterministic API fixtures; final-review full-page screenshots use the recorded live Overpass responses from `npm run check:live-nearby`, and a separate bounded live smoke (`npm run smoke:live`) verifies real Open-Meteo, Nominatim, Overpass and source reachability.
+- Lighthouse fresh-profile entry scores 100/100/100/100; seeded returning-user home scores 86/100/100/100 (TBT 570 ms) and seeded `/berdekatan` 90/100/100/100 (TBT 410 ms, CLS 0.047). Physical devices, Firefox and Safari were not tested.
 - No push, CI run, Pages deployment or live smoke of v0.2.0 has happened yet.
 
 ## [0.1.0-rc.1] — 2026-12-31 — PUBLISHED BASELINE

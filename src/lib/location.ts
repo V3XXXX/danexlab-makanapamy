@@ -7,6 +7,12 @@ import { MANUAL_LOCATIONS, findManualLocation, type ManualLocation } from '@/dat
 
 export type LocationSource = 'gps' | 'manual';
 
+/** Precise coordinates held transiently in React state for distance calculations only. */
+export interface PreciseCoords {
+  lat: number;
+  lon: number;
+}
+
 /**
  * Stored location. Coordinates are rounded to 2 decimal places (~1.1 km) and only kept to make
  * nearby searches work — precise GPS fixes are never persisted.
@@ -99,11 +105,15 @@ export function nearestManualLocation(lat: number, lon: number): { location: Man
   return { location: best, distanceM: Math.round(bestDistance) };
 }
 
-/** Position rounded for storage and API requests; accuracy retained only for the current session. */
+/**
+ * GPS fix: `lat`/`lon` are rounded for storage and API requests. `precise` is kept only in
+ * memory for nearby distance calculations and is never written to LocalStorage or sent anywhere.
+ */
 export interface CoarseGpsFix {
   lat: number;
   lon: number;
   accuracyM: number;
+  precise: { lat: number; lon: number };
 }
 
 /**
@@ -132,6 +142,7 @@ export async function locateCoarsely(timeoutMs = 10000): Promise<CoarseGpsFix> {
     lat: roundCoord(position.coords.latitude),
     lon: roundCoord(position.coords.longitude),
     accuracyM,
+    precise: { lat: position.coords.latitude, lon: position.coords.longitude },
   };
 }
 

@@ -95,6 +95,8 @@ type SavedLocation = {
 
 Geolocation is requested only on an explicit button press. Every error path (denied, timeout, unavailable, unsupported, inaccurate) has an honest message and manual/skip alternatives. Nominatim reverse geocode runs only after a successful GPS fix with rounded coordinates and an identifying User-Agent; result cached under `geocode.reverse` for 30 days, max 20 entries.
 
+A fresh GPS fix also returns `precise` coordinates that are kept only in React state (`AppContext.preciseCoords`, never in LocalStorage or API requests). `withPreciseDistances()` in `src/lib/placeRecommend.ts` recomputes approximate establishment distances from that in-memory origin for display/sorting; the Overpass query, cache key, reverse geocode and Google Maps URLs continue to use the rounded 2-dp location. Manual selection, clearing location, resetting onboarding or reloading discards the precise origin.
+
 ### Establishments (Overpass)
 
 ```ts
@@ -144,6 +146,7 @@ Legacy six modes (pokai, student, baru-gaji, hujan, diet-esok, cuaca) remain ava
 
 - Overpass query covers `amenity=restaurant|fast_food|cafe|food_court|hawker_stall|ice_cream` and `shop=bakery|pastry|confectionery|ice_cream` within 1/3/5/10 km (500–10000 m clamp, default 3000, limit 60).
 - Single endpoint `https://overpass-api.de/api/interpreter`, POST form body, 12 s timeout, 10 min cache keyed by rounded 2-dp coords + radius, throttle, dedupe by OSM id and normalised name + coarse location. No mirror rotation.
+- Nearby results reveal 12 cards at a time with a bilingual “Show more” control, so a 60-place response does not render an endless card wall.
 - Haversine distance is approximate (UI labels it with ≈). Sorting: Recommended, Nearest, Cuisine, Dietary. Kind/cuisine filters run locally on cached results without refetching.
 - Halal mode: only `reported_halal` (after explicit opt-in) or `verified_halal`; unknown and non-halal excluded; empty state explains insufficiency, links to official JAKIM directory and offers Google Maps search. Non-Halal: only `non_halal`. All: everything with status badges.
 - Failure/empty/offline states are explicit. Offline with no cache throws without network; offline with cache returns `source: 'cache', stale: true` and the UI labels it as stale cache, never as live. Changing location or radius invalidates displayed results; refresh is manual.
@@ -167,7 +170,7 @@ Throttling: in-flight dedupe, user-triggered only, no background polling.
 
 ## 7. Privacy and security
 
-- Coordinates never leave the browser except to Open-Meteo (2 dp), Overpass (2 dp) and Nominatim (2 dp, explicit GPS action only). Raw GPS precision is never stored.
+- Coordinates never leave the browser except to Open-Meteo (2 dp), Overpass (2 dp) and Nominatim (2 dp, explicit GPS action only). Raw GPS precision is kept only in memory for the session's approximate distance display and is never stored or transmitted.
 - No third-party scripts, analytics, cookies or fingerprinting.
 - Google Maps is opened only by user link clicks; no request to Google from the app itself. Google Places stays disabled.
 - Share card is generated client-side on Canvas; Web Share only on explicit click.
@@ -177,7 +180,8 @@ Throttling: in-flight dedupe, user-triggered only, no background polling.
 
 ## 8. PWA strategy
 
-- `vite-plugin-pwa` `injectManifest` with `src/sw.ts`: precaches built assets, local food images, fonts and icons (125 entries at v0.2).
+- `vite-plugin-pwa` `injectManifest` with `src/sw.ts`: precaches built assets, local food images, fonts and icons (123 entries at v0.2).
+- Home and Nearby — the two primary modes — are eagerly bundled; secondary routes remain lazy-loaded. Eager Nearby removed a lazy-chunk layout shift on direct `/berdekatan` loads.
 - Navigation fallback to cached `index.html`; same-origin static assets cache-first; OSM tiles in a separate bounded cache; Open-Meteo, Overpass and Nominatim are strictly NetworkOnly in the SW so stale API data is never replayed silently.
 - `registerType: 'prompt'` with manual registration in `src/lib/pwa.ts` (`./sw.js`, scope `./`); manifest `start_url: './'`, relative icons; works under subpath.
 

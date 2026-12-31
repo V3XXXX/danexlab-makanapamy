@@ -18,7 +18,7 @@ import {
   type PlacesErrorCode, type PlacesResult,
 } from '@/lib/places';
 import {
-  pickEstablishment, type EstablishmentFilters, type PlacePickResult,
+  pickEstablishment, withPreciseDistances, type EstablishmentFilters, type PlacePickResult,
 } from '@/lib/placeRecommend';
 import { buildGoogleMapsSearchUrl, dishGoogleMapsTerm } from '@/lib/mapsLinks';
 import { OFFICIAL_HALAL_URL, halalEmptyExplanation } from '@/lib/halal';
@@ -82,7 +82,7 @@ function makeSeed(prefix = 'roll'): string {
 
 export function HomePage() {
   const {
-    t, lang, location, setLocation, dietaryPreference, setDietaryPreference, allowReportedHalal, setAllowReportedHalal,
+    t, lang, location, preciseCoords, setLocation, dietaryPreference, setDietaryPreference, allowReportedHalal, setAllowReportedHalal,
     showToast,
   } = useApp();
 
@@ -210,7 +210,8 @@ export function HomePage() {
         if (placeRunRef.current !== runId) return;
         setPlacesResult(result);
         const exclude = excludeCurrent ? lastPlaceIdRef.current : null;
-        const next = pickEstablishment(result.places, filters, makeSeed('place'), exclude);
+        const withDistances = withPreciseDistances(result.places, preciseCoords);
+        const next = pickEstablishment(withDistances, filters, makeSeed('place'), exclude);
         lastPlaceIdRef.current = next?.choice.id ?? null;
         setPlacePick(next);
       } catch (err) {
@@ -222,7 +223,7 @@ export function HomePage() {
         if (placeRunRef.current === runId) setPlaceLoading(false);
       }
     },
-    [allowReportedHalal, base.weather, dietaryPreference, location, radiusM, scrollToStage],
+    [allowReportedHalal, base.weather, dietaryPreference, location, preciseCoords, radiusM, scrollToStage],
   );
 
   const handleCta = () => {
@@ -420,8 +421,8 @@ export function HomePage() {
                       <div id="home-location-panel" className="mt-4">
                         <LocationControls
                           current={location}
-                          onLocation={(next) => {
-                            setLocation(next);
+                          onLocation={(next, precise) => {
+                            setLocation(next, precise ?? null);
                             if (next) setLocationOpen(false);
                           }}
                           testIdPrefix="home-location"
@@ -700,6 +701,15 @@ export function HomePage() {
                 </a>
                 <Link to="/berdekatan" className="btn btn-ghost btn-sm">{t('nav2.nearby')}</Link>
               </div>
+              {dietaryPreference === 'halal' ? (
+                <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-relaxed text-[var(--c-muted)]">
+                  <ShieldCheck size={14} className="shrink-0" aria-hidden="true" />
+                  <span>{t('near.jakimNote')}</span>
+                  <a href={OFFICIAL_HALAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2 hover:text-[var(--c-hot-text)]" data-testid="place-jakim-link">
+                    halal.gov.my
+                  </a>
+                </p>
+              ) : null}
               <p className="mt-3 text-xs leading-relaxed text-[var(--c-muted)]">{t('h2.gmapsNote')}</p>
             </div>
           ) : null}

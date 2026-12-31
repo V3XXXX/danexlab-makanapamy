@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, MapPin, ShieldCheck, UtensilsCrossed } from 'lucide-react';
 import type { DietaryPreference } from '@/types';
+import type { PreciseCoords } from '@/lib/location';
 import { useApp } from '@/context/AppContext';
 import { LocationControls } from '@/components/LocationControls';
 
@@ -25,6 +26,8 @@ export function Onboarding() {
   const { t: tr, completeOnboarding, location: savedLocation, allowReportedHalal } = useApp();
   const [step, setStep] = useState<1 | 2>(1);
   const [location, setLocation] = useState(savedLocation);
+  // Kept only in component state during onboarding; never written to LocalStorage.
+  const [preciseCoords, setPreciseCoords] = useState<PreciseCoords | null>(null);
   const [preference, setPreference] = useState<DietaryPreference | null>(null);
   const [allowReported, setAllowReported] = useState(allowReportedHalal);
 
@@ -53,7 +56,15 @@ export function Onboarding() {
               {tr('ob.useGps')} / {tr('ob.chooseManual')}
             </h2>
             <div className="mt-4">
-              <LocationControls current={location} onLocation={setLocation} testIdPrefix="onboarding" allowClear />
+              <LocationControls
+                current={location}
+                onLocation={(next, precise) => {
+                  setLocation(next);
+                  setPreciseCoords(next && next.source === 'gps' ? precise ?? null : null);
+                }}
+                testIdPrefix="onboarding"
+                allowClear
+              />
             </div>
           </div>
 
@@ -155,7 +166,7 @@ export function Onboarding() {
               disabled={!preference}
               onClick={() => {
                 if (!preference) return;
-                completeOnboarding(location, preference, preference === 'halal' ? allowReported : false);
+                completeOnboarding(location, preference, preference === 'halal' ? allowReported : false, preciseCoords);
               }}
               data-testid="onboarding-finish"
             >

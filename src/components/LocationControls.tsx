@@ -7,12 +7,13 @@ import { MANUAL_LOCATIONS, findManualLocation } from '@/data/locations';
 import { STATE_LABELS } from '@/lib/i18n';
 import {
   locateCoarsely, locationErrorCopyKey, manualToSaved, nearestManualLocation, reverseGeocode,
-  type LocationErrorCode, type SavedLocation,
+  type LocationErrorCode, type PreciseCoords, type SavedLocation,
 } from '@/lib/location';
 
 interface LocationControlsProps {
   current: SavedLocation | null;
-  onLocation: (next: SavedLocation | null) => void;
+  /** `precise` is provided only for a fresh GPS fix and must stay in memory, never in storage. */
+  onLocation: (next: SavedLocation | null, precise?: PreciseCoords | null) => void;
   /** Prefix for data-testid attributes. */
   testIdPrefix?: string;
   /** Show the "continue without location" clear action. */
@@ -57,7 +58,7 @@ export function LocationControls({ current, onLocation, testIdPrefix = 'location
         ...(state ? { state } : {}),
         accuracyM: fix.accuracyM,
         savedAt: Date.now(),
-      });
+      }, fix.precise);
       setManualId('');
     } catch (err) {
       const code = (err && typeof err === 'object' && 'code' in err ? (err as { code?: LocationErrorCode }).code : undefined) ?? 'unavailable';
@@ -71,7 +72,7 @@ export function LocationControls({ current, onLocation, testIdPrefix = 'location
     setManualId(id);
     setError(null);
     const found = findManualLocation(id);
-    if (found) onLocation(manualToSaved(found));
+    if (found) onLocation(manualToSaved(found), null);
   };
 
   return (
@@ -98,7 +99,7 @@ export function LocationControls({ current, onLocation, testIdPrefix = 'location
             onClick={() => {
               setManualId('');
               setError(null);
-              onLocation(null);
+              onLocation(null, null);
             }}
             data-testid={`${testIdPrefix}-clear`}
           >

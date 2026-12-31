@@ -60,8 +60,8 @@ export function SettingsPage() {
           <div id="settings-location-controls" className="mt-4 border-t-2 border-[var(--c-line)] pt-4">
             <LocationControls
               current={location}
-              onLocation={(next) => {
-                setLocation(next);
+              onLocation={(next, precise) => {
+                setLocation(next, precise ?? null);
                 showToast(next ? `${t('set.currentLocation')}: ${next.label}` : t('nav2.noLocation'));
               }}
               testIdPrefix="settings-location"

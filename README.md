@@ -45,7 +45,7 @@ Current dataset: **203 dishes** (167 Malaysian incl. 1 vegetarian, plus 36 inter
 
 - No analytics, no cookies, no fingerprinting, no third-party scripts, no external fonts or CDNs.
 - Onboarding state, location, dietary preference, favourites, passport, saved places and bounded API caches live in LocalStorage under the `danex.makanapamy.v1.*` prefix.
-- Geolocation is requested **only after an explicit click**. Coordinates are rounded to 2 decimal places before being stored or sent anywhere; raw GPS precision is never persisted.
+- Geolocation is requested **only after an explicit click**. Coordinates are stored and sent only rounded to 2 decimal places. A fresh GPS fix's precise coordinates are kept **in memory only** for the current session to improve nearby distance display/sorting, and are discarded on manual selection, clearing location, reset or reload; they are never written to LocalStorage, URLs or API requests.
 - Runtime requests go only to Open-Meteo (weather), the single Overpass endpoint `overpass-api.de` (nearby places), Nominatim `nominatim.openstreetmap.org` (reverse geocode only after an explicit “use current location” action, cached 30 days, no autocomplete) and OpenStreetMap tile servers (map), constrained by the production Content Security Policy. Google Maps is opened only when the user clicks a link; no request is made to Google by the app itself.
 - Share cards are rendered locally in the browser; Web Share is used only on an explicit click.
 - **Google Places API is intentionally disabled by default** (`GOOGLE_PLACES_ENABLED = false`) and no key or billing account exists. Enabling it would require owner approval and a paid Google Cloud billing account, which conflicts with the RM0 rule; the architecture is documented so it can be added later behind that approval.
@@ -81,7 +81,9 @@ npm run audit:licences    # font and dependency licence inventory
 npm run audit:repo        # pre-release secrets, private data, required files, git hygiene
 npm run fetch:sources     # validate sources offline, or live HTTP reachability without --offline
 npm run smoke:live        # bounded live smoke of Open-Meteo, Nominatim, Overpass, Google Maps URLs, new dish sources
+npm run check:live-nearby # bounded live production 3 km Overpass query for KL, Petaling Jaya, Kuala Terengganu (3 requests, 35 s apart)
 npm run screenshots       # regenerate docs/screenshots/ and docs/social-preview.png from the local build
+npm run screenshots:review# full-page final-review screenshots using recorded live Overpass responses
 npm run screenshots:before# capture the live v0.1.0 baseline home at 390/768/1440 (read-only)
 npm run lighthouse        # mobile Lighthouse against the built subpath
 ```
@@ -93,13 +95,14 @@ npm run lighthouse        # mobile Lighthouse against the built subpath
 All results are measured locally and recorded in [`docs/QA_REPORT.md`](docs/QA_REPORT.md). Summary from the v0.2.0 local release-candidate verification run (2026-12-31):
 
 - TypeScript project check and ESLint pass with zero warnings; production build succeeds.
-- **172 Vitest unit + integration tests passed** across 14 files (recommendation engine, halal guidance, location, place recommendation, Google Maps links, Overpass client, weather, storage, catalogue, pages, app shell, map, home, nearby).
+- **174 Vitest unit + integration tests passed** across 14 files (recommendation engine, halal guidance, location, place recommendation incl. in-memory precise distance, Google Maps links, Overpass client, weather, storage, catalogue, pages, app shell, map, home, nearby incl. progressive reveal).
 - **57 Playwright E2E tests passed** against the production build served at `/danexlab-makanapamy/`: 51 desktop and 6 mobile (390×844), covering onboarding flows, GPS rounding and denial, dietary/budget/cuisine filters, dish and place recommendation modes, Halal opt-in, nearby discovery, sorting/filtering, radius/location invalidation, Overpass failure/empty/offline states, Settings, saved places, old and new routes, PWA offline, and axe scans with **0 serious/critical violations**.
-- **Lighthouse mobile** (simulated throttling, production subpath, fresh profile): Performance 100, Accessibility 100, Best Practices 100, SEO 100. (Fresh profiles hit the onboarding gate first; see the QA report for scope.)
+- **Lighthouse mobile** (simulated throttling, production subpath): fresh-profile onboarding gate **100 / 100 / 100 / 100**; seeded returning-user home **86 / 100 / 100 / 100** (FCP/LCP 0.8 s, TBT 570 ms, CLS 0.036); seeded returning-user `/berdekatan` **90 / 100 / 100 / 100** (FCP/LCP 0.8 s, TBT 410 ms, CLS 0.047). The returning-home TBT is the only score below 90; see the QA report for scope and limitations.
 - Dataset audits pass: **203 dishes** (83 Commons photos, 120 fallbacks), 286 references across 272 unique URLs, live reachability verified for all 272, `audit:images` and `audit:licences` pass.
 - Bounded live API smoke (`npm run smoke:live`): 5/5 passed — Open-Meteo forecast, Nominatim reverse geocode with rounded coordinates and identifying User-Agent, single-endpoint Overpass bounded query, official Google Maps URL format, and 37/37 new dish source URLs reachable.
+- Bounded live production query check (`npm run check:live-nearby`): exact production 3 km query, 3 single-endpoint POSTs (35 s apart) for Kuala Lumpur, Petaling Jaya and Kuala Terengganu all returned HTTP 200 (120/120/97 raw elements → 60/60/60 named places, 180 total); Google Maps search + directions URLs for 9 actual returned places passed official-format checks, and the first Kuala Lumpur link pair returned HTTP 200.
 - `npm audit --omit=dev` reports 0 vulnerabilities. Full `npm audit` reports 4 moderate dev-only findings in `glob`/`minimatch` via `vite-plugin-pwa` → `workbox-build`; 0 high/critical.
-- Visual captures: 19 v0.2.0 app screenshots (desktop 1440×900, tablet 768×1024, mobile 390×844; onboarding, nearby, settings, home/dish/place) plus 3 baseline captures of the live v0.1.0 home and a freshly rendered 1280×640 social preview. No horizontal overflow at 390px or 1440px in E2E checks.
+- Visual captures: 12 full-page final-review screenshots covering the 11 owner-requested states plus a mobile-navigation viewport companion in `docs/screenshots/final-review/` (nearby states use recorded live Overpass responses), 19 earlier viewport screenshots, 3 baseline captures of the live v0.1.0 home and a freshly rendered 1280×640 social preview. No horizontal overflow at 390px or 1440px in E2E checks.
 - **Not yet done (owner-gated):** commit push, merge to `main`, CI run on GitHub, tag `v0.2.0`, GitHub Pages deployment or live smoke of v0.2.0. The live site remains v0.1.0-rc.1.
 
 See [`docs/QA_REPORT.md`](docs/QA_REPORT.md) for commands, environment, measured outputs, live API smoke details, baseline evidence and known limitations.

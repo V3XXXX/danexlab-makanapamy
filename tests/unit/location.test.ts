@@ -65,7 +65,12 @@ describe('manual locations and saved location', () => {
 describe('browser geolocation helper', () => {
   it('requests coarse rounded coordinates and rejects inaccurate fixes', async () => {
     stubGeo((success) => success({ coords: { latitude: 3.139612, longitude: 101.686912, accuracy: 25 } } as GeolocationPosition));
-    await expect(locateCoarsely()).resolves.toEqual({ lat: 3.14, lon: 101.69, accuracyM: 25 });
+    await expect(locateCoarsely()).resolves.toEqual({
+      lat: 3.14,
+      lon: 101.69,
+      accuracyM: 25,
+      precise: { lat: 3.139612, lon: 101.686912 },
+    });
 
     stubGeo((success) => success({ coords: { latitude: 3.139612, longitude: 101.686912, accuracy: MAX_ACCURACY_M + 1 } } as GeolocationPosition));
     await expect(locateCoarsely()).rejects.toMatchObject({ code: 'inaccurate' });

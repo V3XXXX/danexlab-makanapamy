@@ -5,13 +5,13 @@ import { Layout } from '@/components/Layout';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { useApp } from '@/context/AppContext';
 import { HomePage } from '@/pages/HomePage';
+import { NearbyPage } from '@/pages/NearbyPage';
 
 const CataloguePage = lazy(() => import('@/pages/CataloguePage'));
 const MapPage = lazy(() => import('@/pages/MapPage'));
 const FavouritesPage = lazy(() => import('@/pages/FavouritesPage'));
 const PassportPage = lazy(() => import('@/pages/PassportPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
-const NearbyPage = lazy(() => import('@/pages/NearbyPage'));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 

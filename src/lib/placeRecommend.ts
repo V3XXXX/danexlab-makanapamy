@@ -1,7 +1,25 @@
 import type { DietaryPreference, EstablishmentDietaryStatus, WeatherKind } from '@/types';
 import { allowedByPreference } from './halal';
 import { hashString, mulberry32 } from './recommend';
-import type { NearbyPlace, PlaceKind } from './places';
+import { haversineMeters, type NearbyPlace, type PlaceKind } from './places';
+
+export interface PreciseOrigin {
+  lat: number;
+  lon: number;
+}
+
+/**
+ * Recomputes approximate distance to each establishment from an in-memory precise GPS origin.
+ * The origin is never persisted or sent anywhere; when absent (manual location or after reload)
+ * the coarse-centre distances from the Overpass result are kept.
+ */
+export function withPreciseDistances(places: NearbyPlace[], origin: PreciseOrigin | null | undefined): NearbyPlace[] {
+  if (!origin || !Number.isFinite(origin.lat) || !Number.isFinite(origin.lon)) return places;
+  return places.map((place) => ({
+    ...place,
+    distanceM: Math.round(haversineMeters(origin.lat, origin.lon, place.lat, place.lon)),
+  }));
+}
 
 export type PlaceSort = 'nearest' | 'recommended' | 'cuisine' | 'dietary';
 

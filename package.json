@@ -36,7 +36,9 @@
     "screenshots": "node scripts/screenshots.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "smoke:live": "node scripts/smoke-v02.mjs",
-    "screenshots:before": "node scripts/screenshots-before.mjs"
+    "screenshots:before": "node scripts/screenshots-before.mjs",
+    "check:live-nearby": "node scripts/live-nearby-check.mjs",
+    "screenshots:review": "node scripts/screenshots-final-review.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^6.0.2",

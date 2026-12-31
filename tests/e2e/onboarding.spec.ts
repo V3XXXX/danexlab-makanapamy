@@ -162,6 +162,22 @@ test.describe('First-visit onboarding (location, then dietary preference)', () =
     const stored = await readStored<{ source: string; label: string; lat: number; lon: number; accuracyM?: number }>(page, 'location.v2');
     expect(stored).toMatchObject({ source: 'gps', label: 'Bukit Bintang, Wilayah Persekutuan Kuala Lumpur', lat: 3.14, lon: 101.69, accuracyM: 20 });
     expect(await page.evaluate(() => localStorage.getItem('danex.makanapamy.v1.location.v2'))).not.toContain('3.139612');
+    // No LocalStorage entry at all may contain the precise fix.
+    const allStorage = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
+    expect(allStorage).not.toContain('3.139612');
+    expect(allStorage).not.toContain('101.686912');
+
+    // The precise fix stays in memory for distance calculations. The chosen stub place
+    // (3.14, 101.687) is ~40 m from the precise origin (3.139612, 101.686912) but ~340 m from the
+    // stored coarse centre (3.14, 101.69), so seeing "40 m" proves the in-memory origin is used.
+    await page.getByTestId('mode-place').click();
+    await page.getByTestId('hero-roll').click();
+    const card = page.getByTestId('place-card');
+    await expect(card).toBeVisible();
+    await expect(card.getByTestId('place-distance')).toContainText('40 m');
+    const overpassBody = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
+    expect(overpassBody).not.toContain('3.139612');
+    expect(overpassBody).not.toContain('101.686912');
   });
 
   test('shows an honest error when geolocation is denied and still allows manual selection or skipping', async ({ page }) => {

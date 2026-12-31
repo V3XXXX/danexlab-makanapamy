@@ -211,6 +211,10 @@ test.describe('Home v0.2 — place mode (real Overpass establishments)', () => {
     expect(fallbackHref).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
     expect(fallbackHref).toContain('restoran near 3.14,101.69');
     await expect(fallback).toHaveAttribute('target', '_blank');
+    // Honest official fallback: JAKIM directory link is present and opens in a new tab.
+    await expect(empty.getByTestId('place-jakim-link')).toHaveAttribute('href', 'https://www.halal.gov.my/');
+    await expect(empty.getByTestId('place-jakim-link')).toHaveAttribute('target', '_blank');
+    await expect(empty).toContainText('Tiada pensijilan halal rasmi disimpan');
 
     // Explicit opt-in reveals community-reported OSM halal tags only; unknown and non-halal stay excluded.
     await empty.getByTestId('place-allow-reported').click();
@@ -371,6 +375,8 @@ test.describe('Nearby page (/berdekatan) — real establishment discovery', () =
     expect(href).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
     expect(href).toContain('restaurant near 3.14,101.69');
     await expect(fallback).toHaveAttribute('target', '_blank');
+    await expect(empty.getByTestId('nearby-jakim-link')).toHaveAttribute('href', 'https://www.halal.gov.my/');
+    await expect(empty.getByTestId('nearby-jakim-link')).toHaveAttribute('target', '_blank');
 
     await empty.getByTestId('nearby-allow-reported-empty').click();
     const list = page.getByTestId('nearby-list');

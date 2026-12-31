@@ -21,24 +21,24 @@ Snapshot date: **2026-12-31**. This report records local verification of the **v
 | --- | --- | --- |
 | TypeScript | `npm run typecheck` | **Passed** — `tsc -b --pretty false`, 0 errors |
 | ESLint | `npm run lint` | **Passed** — `eslint . --max-warnings 0`, 0 errors / 0 warnings |
-| Unit + integration tests | `npm run test` (`vitest run`) | **Passed** — **14 test files, 172 tests** (duration 14.09 s) |
-| Production build | `npm run build` | **Passed** — `tsc -b && vite build`; built in 1.71 s; service worker `dist/sw.js` generated (PWA v2.0.0, injectManifest) |
+| Unit + integration tests | `npm run test` (`vitest run`) | **Passed** — **14 test files, 174 tests** (duration 17.59 s) |
+| Production build | `npm run build` | **Passed** — `tsc -b && vite build`; service worker `dist/sw.js` generated (PWA v2.0.0, injectManifest); **123 precache entries / 7,121.09 KiB** |
 | Combined gate | `npm run verify` | **Passed** — typecheck, lint, tests, build, `audit:data`, `audit:images`, `audit:licences`, `audit:repo` |
 
-### Test suite composition (14 files, 172 tests)
+### Test suite composition (14 files, 174 tests)
 
 | Area | File |
 | --- | --- |
 | Core utilities: storage keys/fallbacks, formatting, i18n parity, catalogue accessors, share helpers, PWA guards | `tests/unit/core.test.ts` |
 | Deterministic dish engine, legacy modes, filters, relaxation, roulette, dietary preference hard filter, budget bands, cuisine | `tests/unit/recommend.test.ts` |
 | Halal guidance derivation and dish/establishment status rules | `tests/unit/halal.test.ts` |
-| Coarse location rounding, manual town list, geolocation errors, Nominatim request/parse/cache | `tests/unit/location.test.ts` |
-| Place filtering, sorting, distance, place recommendation | `tests/unit/placeRecommend.test.ts` |
+| Coarse location rounding, in-memory precise GPS origin, manual town list, geolocation errors, Nominatim request/parse/cache | `tests/unit/location.test.ts` |
+| Place filtering, sorting, distance, in-memory precise distance recomputation, place recommendation | `tests/unit/placeRecommend.test.ts` |
 | Official Google Maps search/directions URL builders (no key, fallback, coarse coords) | `tests/unit/mapsLinks.test.ts` |
 | Open-Meteo client, WMO mapping, timeout/cache/fallback | `tests/unit/weather.test.ts` |
 | Overpass client: single endpoint, 10 km clamp, expanded query, brand/dietary from tags only, dedupe, bakery/ice cream, cache, offline | `tests/unit/places.test.ts` |
 | Home page: hero/modes, dietary hard filters, budget, cuisine, Google Maps links, place mode, Overpass failure, no location | `tests/integration/home.test.tsx` |
-| Nearby page (`/berdekatan`): on-demand search, Halal strict + opt-in, Non-Halal, sorting/filtering, failure, offline, save | `tests/integration/nearby.test.tsx` |
+| Nearby page (`/berdekatan`): on-demand search, Halal strict + opt-in, Non-Halal, sorting/filtering, progressive reveal (12 at a time), failure, offline, save | `tests/integration/nearby.test.tsx` |
 | Catalogue page: search, filters, sort, pagination, URL state, detail modal, computed photo/fallback counts | `tests/integration/catalogue.test.tsx` |
 | Favourites, passport, about, 404 and local persistence | `tests/integration/pages.test.tsx` |
 | App shell: nav + bottom nav + secondary menu, onboarding gate and flows, GPS rounding/denial, settings, language/theme | `tests/integration/app.test.tsx` |
@@ -50,15 +50,15 @@ Snapshot date: **2026-12-31**. This report records local verification of the **v
 | --- | --- | --- |
 | `dist/index.html` | 2,792 B | — |
 | `dist/manifest.webmanifest` | 664 B | — |
-| `dist/assets/index-*.css` | 55,041 B | — |
+| `dist/assets/index-*.css` | 55,091 B | — |
 | `dist/assets/leaflet-*.css` | 15,125 B | — |
-| `dist/assets/AppContext-*.js` (main app chunk) | 336,408 B | — |
+| `dist/assets/AppContext-*.js` (main app chunk) | 337,001 B | — |
 | `dist/assets/react-vendor-*.js` | 248,156 B | — |
 | `dist/assets/motion-*.js` | 174,132 B | — |
 | `dist/assets/leaflet-*.js` (lazy map route) | 148,180 B | — |
-| `dist/assets/index-*.js` | 117,794 B | — |
-| `dist/sw.js` | 33,613 B | — |
-| Precache manifest | **125 entries / 7,119.28 KiB** | — |
+| `dist/assets/index-*.js` | 130,539 B | — |
+| `dist/sw.js` | 33,505 B | — |
+| Precache manifest | **123 entries / 7,121.09 KiB** | — |
 
 Fonts are self-hosted WOFF2 assets (Space Grotesk, Plus Jakarta Sans, IBM Plex Mono). No external font or CDN requests occur at runtime.
 
@@ -79,15 +79,15 @@ Honesty checks enforced by `scripts/audit-data.mjs`: unique IDs, Malay + English
 
 ## 3. End-to-end tests (Playwright)
 
-Command: `E2E_REUSE_SERVER=0 npx playwright test --reporter=line` against the **production build served at a repository subpath** (`http://127.0.0.1:4173/danexlab-makanapamy/`), desktop Chrome 1440×900 and mobile Chrome emulation 390×844 (DPR 2, touch), `reducedMotion: 'reduce'`, `ms-MY` locale, `Asia/Kuala_Lumpur` timezone.
+Command: `npm run test:e2e` (Playwright reused the running local production subpath preview on `http://127.0.0.1:4173/danexlab-makanapamy/`, which served the freshly built `dist/` from the final tree) against desktop Chrome 1440×900 and mobile Chrome emulation 390×844 (DPR 2, touch), `reducedMotion: 'reduce'`, `ms-MY` locale, `Asia/Kuala_Lumpur` timezone.
 
-**Result: 57 passed, 0 failed (51 desktop + 6 mobile), 2.8 min.**
+**Result: 57 passed, 0 failed (51 desktop + 6 mobile), 2.4 min.**
 
 | Spec | Desktop | Mobile | Coverage highlights |
 | --- | --- | --- | --- |
 | `tests/e2e/home.spec.ts` | 8 | — | New hero and single CTA; mode switching resets stale results; budget/cuisine/advanced filters; empty-state relax shows result immediately; weather fallback; details/share/download/copy; Google Maps link; closed `<details>` behaviour |
-| `tests/e2e/v02.spec.ts` | 18 | — | Dietary hard filters (Halal / Non-Halal / All) + opt-in persistence + no relax; budget bands; cuisine discovery toggle; location-aware dish Google Maps link + `Malaysia` fallback; place mode metadata, official directions/search/OSM links, save, another, single POST `(around:3000,3.14,101.69)`; Halal strict empty + JAKIM/Google fallback + opt-in reported only; Non-Halal only explicit; Overpass failure 1→2 calls; no location asks user; Nearby on-demand search, count, live source, nearest sort, kind/cuisine filters, status badges, radius/location invalidation, Halal/Non-Halal paths, empty/fail/offline (cached stale labelled, no live claim), save persistence; Settings dietary/reset/opt-in, location change, clear dishes/places, privacy copy, reset onboarding with confirmation |
-| `tests/e2e/onboarding.spec.ts` | 4 | — | Fresh visit: no geolocation/Overpass/Nominatim before click; manual local list; no preselected preference; Halal opt-in; storage + reload persistence; no overflow; continue without location; place mode then asks for location; GPS allowed sends rounded `lat=3.14&lon=101.69` to Nominatim, stores coarse only, no raw `3.139612`; denied alert + skip, completes with Non-Halal |
+| `tests/e2e/v02.spec.ts` | 18 | — | Dietary hard filters (Halal / Non-Halal / All) + opt-in persistence + no relax; budget bands; cuisine discovery toggle; location-aware dish Google Maps link + `Malaysia` fallback; place mode metadata, official directions/search/OSM links, save, another, single POST `(around:3000,3.14,101.69)`; Halal strict empty + explanation + JAKIM `halal.gov.my` link + Google Maps fallback + opt-in reported only; Non-Halal only explicit; Overpass failure 1→2 calls; no location asks user; Nearby on-demand search, count, live source, nearest sort, kind/cuisine filters, status badges, radius/location invalidation, Halal/Non-Halal paths, empty/fail/offline (cached stale labelled, no live claim), save persistence; Settings dietary/reset/opt-in, location change, clear dishes/places, privacy copy, reset onboarding with confirmation |
+| `tests/e2e/onboarding.spec.ts` | 4 | — | Fresh visit: no geolocation/Overpass/Nominatim before click; manual local list; no preselected preference; Halal opt-in; storage + reload persistence; no overflow; continue without location; place mode then asks for location; GPS allowed sends rounded `lat=3.14&lon=101.69` to Nominatim, stores coarse only, asserts no LocalStorage entry contains precise `3.139612`/`101.686912`, and shows ~40 m (precise in-memory origin) instead of ~340 m (coarse centre) for a stub place; denied alert + skip, completes with Non-Halal |
 | `tests/e2e/catalogue.spec.ts` | 3 | — | 24-item pagination + load more; honest photo/illustration counts for 203 dishes; search + category + state + diet + sort; shareable URL filters; attributed detail modal |
 | `tests/e2e/pages.spec.ts` | 7 | — | Favourites, passport, about, bilingual 404, language/theme persistence (updated for new EN nav labels) |
 | `tests/e2e/shell.spec.ts` | 4 | — | 4 primary nav destinations + secondary menu destinations (Peta/Pasport/Tentang/Tetapan); `aria-current`; location chip; skip link; offline/online notice |
@@ -110,6 +110,13 @@ All network calls in E2E are stubbed with CORS-correct fixtures (including a sin
 | Offline Nearby with a valid cache: app deliberately returns stale-labelled cache rather than an error | Updated E2E to assert stale-cache label (`Cache`, `cache lama`) and that `Live Overpass` is absent; fresh offline for an uncached radius asserts the offline error with zero extra calls |
 | New dish `ayam-penyet` source `en.wikipedia.org/wiki/Penyet` returned HTTP 404 in live smoke | Changed wiki title in catalogue source fragment to `Ayam penyet`, rebuilt catalogue, re-ran smoke and full source check (272/272) |
 | `scripts/screenshots-before.mjs` used `document` in `page.evaluate` without ESLint browser global | Added `/* global document */`; lint clean again |
+| Final-review visual pass: `/berdekatan` with a full 60-place response rendered all 60 cards in one endless page | Added progressive reveal (12 at a time) with bilingual “Show more” / “Tunjuk lebih banyak” and a “Showing X of Y places” line; new integration test |
+| Final-review precision review: `locateCoarsely()` discarded precise GPS coordinates, so nearby estimates used only the 2-dp centre | Added transient `preciseCoords` in `AppContext` + `withPreciseDistances()` for distance display/sorting only; storage, Nominatim, Overpass query/cache and Google Maps URLs remain coarse; unit + E2E coverage |
+| Strict Halal empty state lacked a direct official JAKIM link note | Added `near.jakimNote` copy + `halal.gov.my` link in Home and Nearby Halal fallback; E2E assertions added |
+| Seeded Lighthouse on `/berdekatan` showed CLS 0.26 (footer jumped when the lazy route chunk replaced the Suspense fallback) | Imported `NearbyPage` eagerly with `HomePage` (primary destination); seeded Nearby Lighthouse CLS 0.047, Performance 90 |
+| `scripts/lighthouse.mjs` could not seed returning-user LocalStorage and called `chrome.kill()` as a promise | Seeded via Chrome DevTools Protocol before Lighthouse navigation with `disableStorageReset`, added fresh-home/returning-home/returning-nearby scenarios, and guarded `kill()` in `stopChrome()` |
+| `scripts/live-nearby-check.mjs` initially imported `esbuild` (not installed) and its Google Maps validator rejected URL-encoded commas | Loaded real TS modules through Vite `ssrLoadModule`; validated URLs via `new URL().searchParams`; re-parsed recorded live responses with `--offline` (0 extra Overpass requests), 9/9 link pairs OK |
+| E2E precise-distance expectation used 100 m from the wrong fixture coordinate | Stub place is at (3.14, 101.687), ~40 m from the precise origin (3.139612, 101.686912) vs ~340 m coarse; test now asserts `40 m` |
 
 ## 4. Accessibility
 
@@ -124,18 +131,25 @@ All network calls in E2E are stubbed with CORS-correct fixtures (including a sin
 
 ## 5. Lighthouse (mobile, production build, subpath)
 
-Command: `node scripts/lighthouse.mjs --no-build` (Lighthouse 13.9.1, headless Chrome 160.0.8195.45, mobile 390×844 form factor, simulated throttling, against `http://127.0.0.1:4188/danexlab-makanapamy/`). Report saved locally at `docs_dev/lighthouse/lighthouse-mobile.json` (gitignored).
+Command: `node scripts/lighthouse.mjs --no-build` (Lighthouse 13.9.1, headless Chrome 160.0.8195.45, mobile 390×844 form factor, simulated throttling, against `http://127.0.0.1:4188/danexlab-makanapamy/`). Reports are saved locally under `docs_dev/lighthouse/` (gitignored). Three scenarios are measured:
 
-| Category | Latest run (2026-12-31) |
-| --- | --- |
-| Performance | **100** |
-| Accessibility | **100** |
-| Best Practices | **100** |
-| SEO | **100** |
+- `fresh-home` — fresh profile, onboarding gate first paint (unchanged scope).
+- `returning-home` — seeded returning profile (onboarding complete, Halal preference, Kuala Lumpur manual location, community-reported halal opt-in) at `#/`.
+- `returning-nearby` — the same seeded profile at `#/berdekatan` (initial Nearby page with search controls; results only appear after an explicit click and are **not** part of this load measurement).
 
-Metrics: First Contentful Paint **1.2 s** (score 99), Largest Contentful Paint **1.2 s** (score 100), Total Blocking Time **70 ms** (score 99), Cumulative Layout Shift **0.028** (score 100), Speed Index **1.2 s** (score 100). Weighted audits below 100: only FCP and TBT.
+Seeding is done through the Chrome DevTools Protocol before Lighthouse navigates (a temporary tab on the same origin writes the `danex.makanapamy.v1.*` LocalStorage keys), and Lighthouse runs with `disableStorageReset: true` so the seeded profile survives the measured navigation. The production app itself is not modified for measurement.
 
-**Scope caveat (honest):** Lighthouse launches a fresh browser profile and does not seed LocalStorage, so this run measured the app at `/` **with the first-visit onboarding gate rendered first**. It verifies the entry experience's performance, accessibility, best practices and SEO. A seeded returning-user home (hero + controls + weather `<details>`) and the `/berdekatan` result state were **not** measured with Lighthouse in this run (**NOT TESTED**); the v0.1.0-rc.1 baseline's 96/100/100/100 figure is recorded in §8 for historical comparison only and is not a v0.2.0 measurement.
+| Scenario | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `fresh-home` (fresh profile, onboarding gate) | **100** | **100** | **100** | **100** | 1.1 s | 1.1 s | 50 ms | 0.028 | 1.1 s |
+| `returning-home` (seeded returning user, `#/`) | **86** | **100** | **100** | **100** | 0.8 s | 0.8 s | 570 ms | 0.036 | 0.9 s |
+| `returning-nearby` (seeded returning user, `#/berdekatan`) | **90** | **100** | **100** | **100** | 0.8 s | 0.8 s | 410 ms | 0.047 | 0.8 s |
+
+Findings:
+- Fresh entry is unchanged at 100 across all categories.
+- Returning-home Performance is 86 **solely because of Total Blocking Time (570 ms, score 52)**; FCP/LCP/Speed Index are 0.8–0.9 s and CLS is 0.036 (100). The long tasks come from initial full-home React render/style work on simulated slow mobile CPU; this is recorded as a known performance limitation, not hidden.
+- The first seeded Nearby run scored Performance 81, CLS 0.26 because the lazy `NearbyPage` chunk replaced the Suspense fallback and the footer jumped. Eagerly bundling `NearbyPage` (a primary destination) improved it to **Performance 90, CLS 0.047 (score 99)**, with remaining TBT 410 ms (score 67).
+- Accessibility, Best Practices and SEO remain 100 in all three scenarios.
 
 ## 6. Bounded live API smoke (real network)
 
@@ -151,8 +165,25 @@ Smoke summary: 5/5 passed
 ```
 
 Notes:
-- The Overpass smoke query was deliberately smaller (`around:400`, 8-element limit) than the app's production query to respect public endpoint capacity; it confirms endpoint reachability and response shape, not the app's full 3 km query latency. The full production query through the app against the live Overpass endpoint was **NOT TESTED** end-to-end in a browser during this run.
-- Google Maps URLs were format-checked locally; opening the generated links on a physical mobile device and desktop browser was **NOT TESTED** in this environment (no device available). Links use Google's documented `api=1` scheme with 2-dp coordinates.
+- The Overpass smoke query was deliberately smaller (`around:400`, 8-element limit) than the app's production query to respect public endpoint capacity; it confirms endpoint reachability and response shape. The app's exact production 3 km query is verified separately below with three bounded requests.
+- Google Maps URLs were format-checked locally and reachability-checked with HTTP HEAD for the first live-returned Kuala Lumpur pair; opening the generated links on a physical mobile device was **NOT TESTED** in this environment (no device available). Links use Google's documented `api=1` scheme with 2-dp coordinates.
+
+### Bounded live production 3 km query check (`npm run check:live-nearby`)
+
+Script: `scripts/live-nearby-check.mjs`. It loads the real TypeScript modules through Vite (`buildOverpassQuery`, `parseOverpassElements`, `buildGoogleMapsSearchUrl`, `buildGoogleMapsDirectionsUrl`, `establishmentGoogleMapsTerm`, `MANUAL_LOCATIONS`), so the exact production query string is used with no duplicated SQL. Policy compliance: one single endpoint (`overpass-api.de`), one POST per location, 3 requests total, 35 s sleep between requests, 25 s timeout, identifying User-Agent, no retries/polling. Raw JSON responses and summaries are written to gitignored `docs_dev/`. Run on 2026-12-31:
+
+| Location (rounded) | HTTP | Time | Raw elements | Named food places (cap 60) | Kinds | Dietary statuses from OSM tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kuala Lumpur (3.14, 101.69) | 200 | 841 ms | 120 | 60 | cafe 11, restaurant 42, fast_food 7 | unknown 59, reported_halal 1 (McDonald's, `diet:halal=yes`) |
+| Petaling Jaya (3.11, 101.61) | 200 | 704 ms | 120 | 60 | restaurant 52, cafe 3, bakery 1, fast_food 4 | unknown 56, reported_halal 3 (incl. KFC, McDonald's), non_halal 1 (Loong Seng Dim Sum, `diet:halal=no`) |
+| Kuala Terengganu (5.33, 103.14) | 200 | 695 ms | 97 | 60 | restaurant 36, cafe 12, bakery 2, fast_food 10 | unknown 60 |
+
+- Production query example (KL): `[out:json][timeout:12];(nwr["amenity"~"^(restaurant|fast_food|cafe|food_court|hawker_stall|ice_cream)$"](around:3000,3.14,101.69);nwr["shop"~"^(bakery|pastry|confectionery|ice_cream)$"](around:3000,3.14,101.69););out center 120;`.
+- **Google Maps links for actual returned establishments:** 9/9 tested actual places (first 3 per location) passed URL checks — official `https://www.google.com/maps/search/?api=1&query=…near <coarse lat>,<coarse lon>` and `https://www.google.com/maps/dir/?api=1&destination=<coarse lat>,<coarse lon>`, no `key`/`token`, no `origin`, coarse destination matches the rounded 2-dp place coordinates. Examples: `Old Town` search `…query=Old%20Town%20near%203.13%2C101.69` / directions `…destination=3.13%2C101.69`; `Loong Seng Dim Sum`/`B & Best Seafood Restaurant` (PJ) directions `…destination=3.11%2C101.60`; `Cik Bella Station` (Kuala Terengganu) directions `…destination=5.33%2C103.14`.
+- **Live HTTP reachability (informational):** the first Kuala Lumpur returned place's Google Maps search URL and directions URL both returned HTTP 200 on HEAD.
+- **Re-parse note:** after fixing the validator to parse URL-encoded commas, `node scripts/live-nearby-check.mjs --offline` re-parsed the recorded raw JSON files with **0 additional Overpass requests** and confirmed 9/9 link pairs.
+- **Not tested:** clicking through the live query inside the production browser UI on a real mobile network (the browser E2E suite still uses deterministic Overpass stubs).
+
 - The first smoke run failed the source-URL check on `Ayam Penyet`; after the link fix, the whole smoke was re-run and passed 5/5 (see §2).
 - Nominatim was called once with rounded coordinates and an identifying User-Agent; no autocomplete/search endpoint was exercised.
 
@@ -182,15 +213,36 @@ Commands: `node scripts/screenshots-before.mjs` (read-only captures of live v0.1
 | `docs/screenshots/catalogue-desktop.png`, `catalogue-mobile.png`, `map-desktop.png`, `passport-desktop.png`, `about-desktop.png` | Preserved v0.1 routes re-captured from v0.2.0 build |
 | `docs/social-preview.png` | 1280×640 social preview, regenerated for v0.2.0 |
 
-Total: 19 v0.2.0 app captures + 3 baseline captures + 1 social preview. Automated E2E checks confirm no horizontal overflow at 390×844 and 1440×900 for all routes. Captures were dimension-checked; a line-by-line aesthetic review of every new capture and a comparison against the baseline images is recommended as an owner review step (not claimed as completed here).
+Total: 19 v0.2.0 app captures + 3 baseline captures + 1 social preview + 12 final-review full-page captures.
+
+### Final pre-release review captures (`npm run screenshots:review`)
+
+Command: `node scripts/screenshots-final-review.mjs --no-build`, writing full-page PNGs to `docs/screenshots/final-review/`. Nearby/place states use the **recorded live Overpass responses** from `npm run check:live-nearby` (`docs_dev/live-overpass-*-3000.json`, matched by the rounded query coordinates); Open-Meteo is stubbed for deterministic weather. No establishment data is fabricated.
+
+| File | Size | State |
+| --- | --- | --- |
+| `01-onboarding-location.png` | 1440×900 | First-time location onboarding |
+| `02-onboarding-dietary.png` | 1440×900 | Dietary preference onboarding (no preselection) |
+| `03-returning-home.png` | 1440×1863 | Returning-user homepage |
+| `04-food-recommendation.png` | 1440×2669 | Food (dish) recommendation |
+| `05-nearby-recommendation.png` | 1440×3983 | Nearby recommendation from live KL response (first 12 of 60 + show more) |
+| `06-halal-mode.png` | 1440×2327 | Halal mode with explicit community-reported opt-in (McDonald's labelled community-reported) |
+| `07-non-halal-mode.png` | 1440×1525 | Non-Halal mode from live PJ response (Loong Seng Dim Sum only) |
+| `08-fast-food-discovery.png` | 1440×2777 | Fast-food discovery from live KL response (7 fast_food, statuses honest) |
+| `09-google-maps-fallback.png` | 1440×1574 | Strict Halal KL empty state with radius expand, opt-in, Google Maps fallback and JAKIM link |
+| `10-mobile-navigation.png` | 780×5926 | Mobile navigation full page (open menu + fixed bottom nav) |
+| `10-mobile-navigation-viewport.png` | 780×1688 | Mobile navigation clean viewport companion |
+| `11-dark-mode.png` | 1440×1863 | Dark mode (`data-theme=dark`) |
+
+Visual review of these captures found and fixed two issues during the review: a mid-page sticky-header artifact (capture now scrolls to top before snapping) and the 60-card Nearby wall (now progressive reveal, 12 at a time). Full-page captures render fixed elements at their initial viewport position by design; `10-mobile-navigation-viewport.png` is provided as a clean viewport companion. No other release-blocking visual defects were found in the reviewed states. The earlier 19 viewport captures and baseline comparison remain available for the owner's own review.
 
 ## 9. Release-gate audits and current git state
 
 | Check | Result |
 | --- | --- |
-| `npm run audit:repo` (post-commit) | **Passed** — scanned 165 text files, 0 secret/email/machine-path findings; required community/release files 25/25 present; `.opencode/` 10 local agent files clean; `docs/CREDITS.md` covers 83 photos; `docs/social-preview.png` 1280×640; git: 284 tracked files, working tree clean, `origin` remote present (v0.1 baseline) |
-| `npm run verify` | **Passed** locally on final v0.2.0 tree before commit (docs-only edits followed; post-commit `audit:repo` re-run passed) |
-| Branch / commit | `feature/v0.2-location-first` at its local release-candidate commit (93 files changed, +9947/−979), based on `main` `a8d9b5b` / tag `v0.1.0-rc.1` |
+| `npm run audit:repo` | **Passed** on the final local v0.2.0 tree (see the post-commit run recorded after the final-review commit in `docs_dev/progress.md`); 0 secret/email/machine-path findings, all required files present, working tree clean, `origin` remote untouched (v0.1 baseline) |
+| `npm run verify` | **Passed** locally on the final v0.2.0 tree after all final-review edits (typecheck, lint, 174 tests, build, data/images/licences/repo audits) |
+| Branch / commit | `feature/v0.2-location-first` at local v0.2.0 release-candidate commits (base `53c3361` + final-review commit), based on `main` `a8d9b5b` / tag `v0.1.0-rc.1` |
 | Push / merge / tag | **NOT DONE — BLOCKED on explicit owner approval** |
 | CI on GitHub for v0.2.0 | **NOT TESTED** — no push occurred, so `.github/workflows/ci.yml` has not run on v0.2.0 |
 | Pages deployment of v0.2.0 | **NOT DONE — BLOCKED on owner approval**; live site remains v0.1.0-rc.1 (HTTP 200 verified 2026-12-31) |
@@ -203,9 +255,9 @@ Status labels used: **VERIFIED** (ran and observed pass), **FAILED** (ran and fa
 1. **Google Places API — BLOCKED (intentionally not implemented).** It requires a paid Google Cloud billing account and API key, conflicting with the RM0 non-negotiable. `src/lib/placeProviders.ts` keeps `GOOGLE_PLACES_ENABLED = false` with no key, no billing and no network call. Enabling it needs explicit owner approval and a budget change. **NOT TESTED** against Google Places.
 2. **Publishing v0.2.0 — BLOCKED on owner approval.** No push, merge to `main`, tag, CI run, Pages deploy or post-deploy live smoke has happened. v0.1.0-rc.1 remains live.
 3. **Browser coverage — partially NOT TESTED.** E2E, Lighthouse, screenshots and live smoke ran on Chrome only. Firefox and Safari/iOS were not tested; mobile checks are Chrome device emulation (390×844, touch, DPR 2), not physical hardware.
-4. **Live production Overpass / Nominatim behaviour through full UI — partially NOT TESTED.** Automated E2E uses deterministic fixtures; the live smoke used a bounded 400 m Overpass query and a single Nominatim reverse call. The app's full 3 km query latency and Nominatim latency on real mobile networks were not measured.
-5. **Generated Google Maps links on physical devices — NOT TESTED.** Format and location-awareness are verified in unit/integration/E2E tests and the live smoke URL check; tapping the links on a real phone and desktop browser was not performed here.
-6. **Lighthouse return-user home/Nearby — NOT TESTED.** The 100/100/100/100 run measured the fresh-visit app entry (onboarding gate) because Lighthouse has no seeded profile. No regression claim is made for the returning-user dashboard beyond the automated tests and build sizes above.
+4. **Live production Overpass / Nominatim behaviour through full UI — partially NOT TESTED.** Automated E2E still uses deterministic Overpass fixtures. The exact production 3 km query was sent live 3 times (KL, Petaling Jaya, Kuala Terengganu, 35 s apart) via `npm run check:live-nearby` and the recorded responses were re-rendered in the final-review screenshots, but clicking through the live query inside the production browser UI on a real mobile network was not performed. Nominatim was live-called once with rounded coordinates; real-mobile latency was not measured.
+5. **Generated Google Maps links on physical devices — NOT TESTED.** Format and location-awareness are verified in unit/integration/E2E tests and against 9 actual returned establishments from the live 3 km responses; the first KL link pair returned HTTP 200 on HEAD. Tapping the links on a real phone was not performed here.
+6. **Lighthouse returning-user performance — VERIFIED with known limitations.** Fresh-profile home entry scores 100/100/100/100. Seeded returning-user home scores **86** Performance (TBT 570 ms is the only sub-100 audit; FCP/LCP 0.8 s, CLS 0.036) and seeded `/berdekatan` scores **90** (TBT 410 ms, CLS 0.047) after eagerly bundling `NearbyPage` (which removed a 0.26 CLS from the lazy Suspense/footer shift). The remaining TBT on the seeded home is recorded as a known performance limitation, not hidden; no further aggressive code-splitting/deferral was attempted in this review.
 7. **Halal coverage is inherently limited.** No `verified_halal` establishments are sourced; OSM `diet:halal=yes` coverage is sparse and community-reported. Strict Halal mode in place mode can often return zero results — the UI explains this and offers JAKIM/Google Maps fallbacks rather than lowering the bar.
 8. **Geolocation quality.** GPS accuracy depends on device/browser; inaccurate fixes (>~1 km) are flagged in UI copy. Only coarse 2-dp coordinates are stored and sent.
 9. **Data is a curated guide, not an authority.** Dish prices are estimates; halal guidance describes typical recipes and excludes variable dishes from strict mode; descriptions and translations are simplified and may need native-speaker polish. Corrections are welcome via issue templates.
@@ -213,7 +265,7 @@ Status labels used: **VERIFIED** (ran and observed pass), **FAILED** (ran and fa
 11. **Dev-only npm advisories.** 4 moderate advisories remain in the build toolchain (`glob`/`minimatch`); runtime dependencies have 0 vulnerabilities. Not forced because of the breaking workbox-build downgrade.
 12. **PWA install prompts on physical Android/iOS devices** were not tested; offline behaviour was verified in Playwright with real service worker registration.
 13. **Legacy `/peta` map page** remains on its v0.1 interaction model (explicit search, default 2000 m radius, local dish fallback) now using the single Overpass endpoint; it is secondary under “More” and was not redesigned in v0.2.
-14. **Visual review** of all 19 new screenshots by the owner is still pending; automated dimension and overflow checks passed.
+14. **Visual review** of the 12 final-review full-page captures was performed and two issues were fixed (Nearby card wall → progressive reveal; sticky-header capture artifact). Owner sign-off on the screenshots is still pending; the earlier 19 viewport captures were not individually aesthetically reviewed.
 
 Historical baseline (v0.1.0-rc.1, published): 166 dishes, 83 photos + 83 fallbacks, 122 Vitest tests / 9 files, 31 Playwright tests, Lighthouse 96–100, 236/236 sources, live at <https://v3xxxx.github.io/danexlab-makanapamy/>. Legacy v0.1 report details are preserved in git history of this file at commit `a8d9b5b`.
 
@@ -225,10 +277,12 @@ npm run verify
 node scripts/verify-sources.mjs --offline
 node scripts/verify-sources.mjs
 npm run smoke:live
-E2E_REUSE_SERVER=0 npx playwright test --reporter=line
+npm run check:live-nearby      # 3 live Overpass requests; add --offline to re-parse recorded JSON
+npm run test:e2e
 npm run screenshots:before
 npm run screenshots
-node scripts/lighthouse.mjs --no-build
+npm run screenshots:review    # 11-state full-page captures + mobile viewport companion
+node scripts/lighthouse.mjs --no-build   # fresh-home, returning-home, returning-nearby
 npm audit --omit=dev
 npm audit
 ```

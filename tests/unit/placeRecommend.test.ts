@@ -6,6 +6,7 @@ import {
   pickEstablishment,
   scoreEstablishment,
   sortEstablishments,
+  withPreciseDistances,
   type EstablishmentFilters,
 } from '@/lib/placeRecommend';
 import type { NearbyPlace } from '@/lib/places';
@@ -31,6 +32,18 @@ const PLACES: NearbyPlace[] = [
 ];
 
 const ALL: EstablishmentFilters = { preference: 'all', allowReportedHalal: false };
+
+describe('precise in-memory origin distances', () => {
+  it('recomputes approximate distance from a transient precise origin without mutating cached places', () => {
+    const placeAt = place({ id: 'near-jalan', name: 'Near Jalan', lat: 3.1405, lon: 101.687, distanceM: 338 });
+    const coarse = [placeAt];
+    const precise = withPreciseDistances(coarse, { lat: 3.139612, lon: 101.686912 });
+    expect(precise[0]!.distanceM).toBe(99);
+    expect(coarse[0]!.distanceM).toBe(338);
+    expect(withPreciseDistances(coarse, null)).toBe(coarse);
+    expect(withPreciseDistances(coarse, { lat: Number.NaN, lon: 101.69 })).toBe(coarse);
+  });
+});
 
 describe('establishment eligibility', () => {
   it('never infers halal status and enforces preference strictly', () => {

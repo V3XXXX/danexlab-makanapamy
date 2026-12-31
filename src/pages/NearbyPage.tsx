@@ -1,23 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ChevronDown, ExternalLink, LoaderCircle, LocateFixed, MapPin, RefreshCw, Search, UtensilsCrossed,
+  ChevronDown, ExternalLink, LoaderCircle, LocateFixed, MapPin, RefreshCw, Search, ShieldCheck, UtensilsCrossed,
 } from 'lucide-react';
 import type { PlaceKind } from '@/lib/places';
 import {
   fetchNearbyPlaces, PlacesUnavailableError, PLACE_RADIUS_OPTIONS, type PlacesErrorCode, type PlacesResult,
 } from '@/lib/places';
 import {
-  eligibleEstablishments, sortEstablishments, type EstablishmentFilters, type PlaceSort,
+  eligibleEstablishments, sortEstablishments, withPreciseDistances, type EstablishmentFilters, type PlaceSort,
 } from '@/lib/placeRecommend';
 import { buildGoogleMapsSearchUrl } from '@/lib/mapsLinks';
-import { halalEmptyExplanation } from '@/lib/halal';
+import { OFFICIAL_HALAL_URL, halalEmptyExplanation } from '@/lib/halal';
 import { useApp } from '@/context/AppContext';
 import type { CopyKey } from '@/lib/i18n';
 import { LocationControls } from '@/components/LocationControls';
 import { EstablishmentCard } from '@/components/EstablishmentCard';
 
 type KindFilter = 'all' | PlaceKind;
+
+/** Nearby results are revealed progressively so a 60-place response is not an endless card wall. */
+const PAGE_SIZE = 12;
 
 const KIND_OPTIONS: Array<{ value: KindFilter; key: CopyKey }> = [
   { value: 'all', key: 'near.filterAll' },
@@ -40,7 +43,7 @@ const ERROR_KEYS: Record<PlacesErrorCode, CopyKey> = {
 
 export function NearbyPage() {
   const {
-    t, lang, location, setLocation, dietaryPreference, allowReportedHalal, setAllowReportedHalal, showToast,
+    t, lang, location, preciseCoords, setLocation, dietaryPreference, allowReportedHalal, setAllowReportedHalal, showToast,
   } = useApp();
   const [radius, setRadius] = useState<number>(3000);
   const [kind, setKind] = useState<KindFilter>('all');
@@ -51,6 +54,7 @@ export function NearbyPage() {
   const [error, setError] = useState<PlacesErrorCode | null>(null);
   const [searched, setSearched] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
+  const [visibleState, setVisibleState] = useState<{ signature: string; count: number }>({ signature: '', count: PAGE_SIZE });
   const runIdRef = useRef(0);
 
   const filters = useMemo<EstablishmentFilters>(() => ({
@@ -62,9 +66,18 @@ export function NearbyPage() {
 
   const places = useMemo(() => {
     if (!result) return [];
-    const eligible = eligibleEstablishments(result.places, filters);
+    // Distance uses the in-memory precise origin when available; query/cache stay coarse (2 d.p.).
+    const withDistances = withPreciseDistances(result.places, preciseCoords);
+    const eligible = eligibleEstablishments(withDistances, filters);
     return sortEstablishments(eligible, filters, sort);
-  }, [result, filters, sort]);
+  }, [result, filters, sort, preciseCoords]);
+  // Reset progressive reveal whenever the result, location or filters change without an effect.
+  const listSignature = result
+    ? `${result.fetchedAt}|${result.center.lat}|${result.center.lon}|${result.radiusM}|${dietaryPreference}|${allowReportedHalal}|${cuisine}|${kind}|${sort}`
+    : '';
+  const visibleCount = visibleState.signature === listSignature ? visibleState.count : PAGE_SIZE;
+  const visiblePlaces = places.slice(0, visibleCount);
+  const hiddenCount = places.length - visiblePlaces.length;
 
   const runSearch = useCallback(async (force = false) => {
     if (!location) return;
@@ -141,8 +154,8 @@ export function NearbyPage() {
           <div id="nearby-location-panel" className="mt-4 border-t-2 border-[var(--c-line)] pt-4">
             <LocationControls
               current={location}
-              onLocation={(next) => {
-                setLocation(next);
+              onLocation={(next, precise) => {
+                setLocation(next, precise ?? null);
                 invalidate();
                 if (next) setLocationOpen(false);
               }}
@@ -340,6 +353,15 @@ export function NearbyPage() {
                     {t('near.tryGmaps')}
                   </a>
                 </div>
+                {dietaryPreference === 'halal' ? (
+                  <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-relaxed text-[var(--c-muted)]">
+                    <ShieldCheck size={14} className="shrink-0" aria-hidden="true" />
+                    <span>{t('near.jakimNote')}</span>
+                    <a href={OFFICIAL_HALAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2 hover:text-[var(--c-hot-text)]" data-testid="nearby-jakim-link">
+                      halal.gov.my
+                    </a>
+                  </p>
+                ) : null}
                 {usedFilters ? (
                   <p className="mt-3 font-mono text-[11px] text-[var(--c-muted)]">
                     {lang === 'ms'
@@ -349,13 +371,30 @@ export function NearbyPage() {
                 ) : null}
               </div>
             ) : (
-              <ol className="space-y-3" data-testid="nearby-list">
-                {places.map((place, index) => (
-                  <li key={place.id}>
-                    <EstablishmentCard place={place} index={index} variant="list" />
-                  </li>
-                ))}
-              </ol>
+              <>
+                <ol className="space-y-3" data-testid="nearby-list">
+                  {visiblePlaces.map((place, index) => (
+                    <li key={place.id}>
+                      <EstablishmentCard place={place} index={index} variant="list" />
+                    </li>
+                  ))}
+                </ol>
+                {hiddenCount > 0 ? (
+                  <div className="mt-4 flex flex-col items-center gap-2">
+                    <p className="font-mono text-[11px] text-[var(--c-muted)]" data-testid="nearby-showing">
+                      {t('near.showingCount', { shown: visiblePlaces.length, total: places.length })}
+                    </p>
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      onClick={() => setVisibleState({ signature: listSignature, count: visibleCount + PAGE_SIZE })}
+                      data-testid="nearby-show-more"
+                    >
+                      {t('near.showMore')}
+                    </button>
+                  </div>
+                ) : null}
+              </>
             )}
 
             <p className="flex flex-wrap items-center gap-x-2 text-xs leading-relaxed text-[var(--c-muted)]">

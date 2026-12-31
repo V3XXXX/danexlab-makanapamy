@@ -194,4 +194,28 @@ describe('NearbyPage real establishment discovery', () => {
     const saved = readStored<Array<{ name: string }>>(STORAGE_KEYS.savedPlaces);
     expect(saved).toHaveLength(1);
   });
+
+  it('reveals large nearby result sets progressively instead of rendering every card at once', async () => {
+    seedOnboarding({ location: SAMPLE_LOCATION });
+    const many = {
+      elements: Array.from({ length: 17 }, (_, index) => ({
+        type: 'node',
+        id: 300 + index,
+        lat: 3.1405 + index * 0.0002,
+        lon: 101.687 + index * 0.0002,
+        tags: { name: `Warung ${index + 1}`, amenity: 'restaurant' },
+      })),
+    };
+    overpassFetch(async () => mockResponse(many));
+    const user = userEvent.setup();
+    renderPage(<NearbyPage />, { route: '/berdekatan', path: '/berdekatan' });
+    await user.click(screen.getByTestId('nearby-search'));
+    const list = await screen.findByTestId('nearby-list');
+    expect(screen.getByTestId('nearby-count')).toHaveTextContent('17');
+    expect(within(list).getAllByRole('listitem')).toHaveLength(12);
+    expect(screen.getByTestId('nearby-showing')).toHaveTextContent('Menunjukkan 12 daripada 17 tempat');
+    await user.click(screen.getByTestId('nearby-show-more'));
+    expect(within(list).getAllByRole('listitem')).toHaveLength(17);
+    expect(screen.queryByTestId('nearby-show-more')).not.toBeInTheDocument();
+  });
 });

@@ -3,7 +3,7 @@ import type { DietaryPreference, Food, Lang, SavedEstablishment, Theme } from '@
 import { COPY, foodName, otherLang, t as translate, type CopyKey } from '@/lib/i18n';
 import { STORAGE_KEYS, readJson, readStringSet, writeJson } from '@/lib/storage';
 import { getFood } from '@/data/foods';
-import { readSavedLocation, writeSavedLocation, type SavedLocation } from '@/lib/location';
+import { readSavedLocation, writeSavedLocation, type PreciseCoords, type SavedLocation } from '@/lib/location';
 
 export interface AppContextValue {
   lang: Lang;
@@ -23,11 +23,21 @@ export interface AppContextValue {
   /** True once the user has completed (or explicitly skipped) location + dietary onboarding. */
   onboardingComplete: boolean;
   location: SavedLocation | null;
+  /**
+   * Precise GPS coordinates kept in memory only (never persisted or sent) after an explicit
+   * locate action, used solely for approximate nearby distance calculations.
+   */
+  preciseCoords: PreciseCoords | null;
   dietaryPreference: DietaryPreference;
   allowReportedHalal: boolean;
   savedPlaces: SavedEstablishment[];
-  completeOnboarding: (location: SavedLocation | null, preference: DietaryPreference, allowReportedHalal: boolean) => void;
-  setLocation: (location: SavedLocation | null) => void;
+  completeOnboarding: (
+    location: SavedLocation | null,
+    preference: DietaryPreference,
+    allowReportedHalal: boolean,
+    preciseCoords?: PreciseCoords | null,
+  ) => void;
+  setLocation: (location: SavedLocation | null, preciseCoords?: PreciseCoords | null) => void;
   setDietaryPreference: (preference: DietaryPreference) => void;
   setAllowReportedHalal: (allow: boolean) => void;
   toggleSavedPlace: (place: SavedEstablishment) => boolean;
@@ -85,6 +95,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [onboardingComplete, setOnboardingComplete] = useState<boolean>(readOnboardingComplete);
   const [location, setLocationState] = useState<SavedLocation | null>(readSavedLocation);
+  // Deliberately not initialised from storage: precise coordinates only live for this session.
+  const [preciseCoords, setPreciseCoordsState] = useState<PreciseCoords | null>(null);
   const [dietaryPreference, setDietaryPreferenceState] = useState<DietaryPreference>(readDietaryPreference);
   const [allowReportedHalal, setAllowReportedHalalState] = useState<boolean>(() => readJson<unknown>(STORAGE_KEYS.allowReportedHalal, false) === true);
   const [savedPlaces, setSavedPlaces] = useState<SavedEstablishment[]>(readSavedPlaces);
@@ -151,9 +163,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [passport, lang, showToast],
   );
 
-  const setLocation = useCallback((next: SavedLocation | null) => {
+  const setLocation = useCallback((next: SavedLocation | null, precise: PreciseCoords | null = null) => {
     setLocationState(next);
     writeSavedLocation(next);
+    setPreciseCoordsState(next && next.source === 'gps' ? precise : null);
   }, []);
 
   const setDietaryPreference = useCallback((next: DietaryPreference) => {
@@ -166,9 +179,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     writeJson(STORAGE_KEYS.allowReportedHalal, allow);
   }, []);
 
-  const completeOnboarding = useCallback((nextLocation: SavedLocation | null, preference: DietaryPreference, allowReported: boolean) => {
+  const completeOnboarding = useCallback((
+    nextLocation: SavedLocation | null,
+    preference: DietaryPreference,
+    allowReported: boolean,
+    precise: PreciseCoords | null = null,
+  ) => {
     writeJson(STORAGE_KEYS.onboarding, { completed: true, version: 2, completedAt: Date.now() });
-    setLocation(nextLocation);
+    setLocation(nextLocation, precise);
     setDietaryPreference(preference);
     setAllowReportedHalal(allowReported);
     setOnboardingComplete(true);
@@ -190,6 +208,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     writeSavedLocation(null);
     setOnboardingComplete(false);
     setLocationState(null);
+    setPreciseCoordsState(null);
     setDietaryPreferenceState('all');
     setAllowReportedHalalState(false);
   }, []);
@@ -211,13 +230,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       lang, setLang, toggleLang, t, theme, toggleTheme,
       favourites, isFavourite, toggleFavourite,
       passport, hasTried, toggleTried, showToast,
-      onboardingComplete, location, dietaryPreference, allowReportedHalal, savedPlaces,
+      onboardingComplete, location, preciseCoords, dietaryPreference, allowReportedHalal, savedPlaces,
       completeOnboarding, setLocation, setDietaryPreference, setAllowReportedHalal, toggleSavedPlace,
       resetOnboarding, clearSavedFoods, clearSavedPlaces,
     }),
     [
       lang, setLang, toggleLang, t, theme, toggleTheme, favourites, isFavourite, toggleFavourite,
-      passport, hasTried, toggleTried, showToast, onboardingComplete, location, dietaryPreference,
+      passport, hasTried, toggleTried, showToast, onboardingComplete, location, preciseCoords, dietaryPreference,
       allowReportedHalal, savedPlaces, completeOnboarding, setLocation, setDietaryPreference,
       setAllowReportedHalal, toggleSavedPlace, resetOnboarding, clearSavedFoods, clearSavedPlaces,
     ],
