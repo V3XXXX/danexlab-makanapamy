@@ -49,9 +49,11 @@ function splitMoodsAndDietary(moodsRaw, dietaryRaw) {
  * `alsoStates`: '*' = all 16 states/FTs (nationwide staple); array = extra associations.
  * Prices are coarse, clearly-labelled estimates in MYR, not verified menu prices.
  */
-export const d = (id, nameMs, nameEn, descMs, descEn, state, alsoStates, category, min, max, meals, weather, moods, dietary, community, spice, warmth, query, wiki) => {
+export const d = (id, nameMs, nameEn, descMs, descEn, state, alsoStates, category, min, max, meals, weather, moods, dietary, community, spice, warmth, query, wiki, cuisine = 'malaysia', halalGuidance = null) => {
   const { moods: normalizedMoods, dietary: normalizedDietary } = splitMoodsAndDietary(moods, dietary);
   return {
+    ...(cuisine !== 'malaysia' ? { cuisine } : {}),
+    ...(halalGuidance ? { halalGuidance } : {}),
     id,
     nameMs,
     nameEn,

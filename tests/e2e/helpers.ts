@@ -13,6 +13,8 @@ export interface Food {
   state: string;
   states: string[];
   category: string;
+  cuisine: string;
+  halalGuidance: string;
   priceMin: number;
   priceMax: number;
   meals: string[];
@@ -46,6 +48,8 @@ export interface StubOptions {
   weather?: WeatherStub;
   overpass?: OverpassStub;
   tiles?: TileStub;
+  /** Optional custom Overpass JSON payload (overrides the default two-place body when overpass is "ok"). */
+  overpassBody?: unknown;
 }
 
 export function openMeteoBody(weather: Exclude<WeatherStub, 'fail'>) {
@@ -86,11 +90,11 @@ export function overpassBody() {
 
 /**
  * Stub every third-party HTTP dependency with CORS headers:
- * Open-Meteo (weather), the three Overpass mirrors, and OpenStreetMap tiles.
+ * Open-Meteo (weather), the single Overpass endpoint, and OpenStreetMap tiles.
  * Individual tests can override a route afterwards; Playwright matches the most recently added route first.
  */
 export async function stubApis(page: Page, options: StubOptions = {}): Promise<void> {
-  const { weather = 'rain', overpass = 'ok', tiles = 'ok' } = options;
+  const { weather = 'rain', overpass = 'ok', tiles = 'ok', overpassBody: customBody } = options;
 
   await page.route(/^https:\/\/api\.open-meteo\.com\//, async (route) => {
     if (weather === 'fail') {
@@ -105,7 +109,7 @@ export async function stubApis(page: Page, options: StubOptions = {}): Promise<v
     });
   });
 
-  await page.route(/^https:\/\/(overpass-api\.de|overpass\.kumi\.systems|maps\.mail\.ru)\//, async (route) => {
+  await page.route(/^https:\/\/overpass-api\.de\//, async (route) => {
     if (overpass === 'fail') {
       await route.abort('failed');
       return;
@@ -114,7 +118,7 @@ export async function stubApis(page: Page, options: StubOptions = {}): Promise<v
       status: 200,
       contentType: 'application/json',
       headers: { 'access-control-allow-origin': '*' },
-      body: JSON.stringify(overpass === 'empty' ? { elements: [] } : overpassBody()),
+      body: JSON.stringify(overpass === 'empty' ? { elements: [] } : (customBody ?? overpassBody())),
     });
   });
 
@@ -154,7 +158,29 @@ export async function seedStorage(page: Page, values: Record<string, unknown>, o
   );
 }
 
-export async function gotoApp(page: Page, hash = '#/'): Promise<void> {
+export interface GotoOptions {
+  /** Set to false to exercise first-visit onboarding instead of seeding a completed profile. */
+  onboarding?: boolean;
+  /** Seed a saved coarse location (default Kuala Lumpur) so place mode and the location chip have data. */
+  location?: boolean;
+  preference?: 'halal' | 'non_halal' | 'all';
+  allowReportedHalal?: boolean;
+}
+
+export const E2E_LOCATION = {
+  source: 'manual', label: 'Kuala Lumpur', lat: 3.14, lon: 101.69,
+  state: 'kuala_lumpur', locationId: 'kuala-lumpur', savedAt: 1_700_000_000_000,
+};
+
+export async function gotoApp(page: Page, hash = '#/', options: GotoOptions = {}): Promise<void> {
+  if (options.onboarding !== false) {
+    await seedStorage(page, {
+      'onboarding.v2': { completed: true, version: 2, completedAt: 1_700_000_000_000 },
+      'dietaryPreference.v2': options.preference ?? 'all',
+      'allowReportedHalal.v2': options.allowReportedHalal ?? false,
+      ...(options.location === false ? {} : { 'location.v2': E2E_LOCATION }),
+    });
+  }
   await page.goto(hash, { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('main')).toBeVisible();
 }
@@ -253,3 +279,31 @@ export async function bodyText(page: Page): Promise<string> {
 }
 
 export { expect };
+
+
+/** Richer Overpass fixture with explicit dietary tags and a recognised chain brand. */
+export function nearbyOverpassBody() {
+  return {
+    elements: [
+      {
+        type: 'node', id: 201, lat: 3.1405, lon: 101.687,
+        tags: {
+          name: 'KFC Bukit Bintang', amenity: 'fast_food', brand: 'KFC', 'diet:halal': 'yes',
+          opening_hours: 'Mo-Su 10:00-22:00', 'addr:street': 'Jalan Bukit Bintang',
+        },
+      },
+      {
+        type: 'node', id: 202, lat: 3.141, lon: 101.688,
+        tags: { name: "McDonald's Bukit Bintang", amenity: 'fast_food', brand: "McDonald's", 'diet:halal': 'no' },
+      },
+      {
+        type: 'node', id: 203, lat: 3.142, lon: 101.689,
+        tags: { name: 'Kopi Corner', amenity: 'cafe', opening_hours: 'Mo-Su 08:00-22:00' },
+      },
+      {
+        type: 'node', id: 204, lat: 3.143, lon: 101.69,
+        tags: { name: 'Sushi Zen', amenity: 'restaurant', cuisine: 'japanese', 'diet:halal': 'yes' },
+      },
+    ],
+  };
+}

@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test, type Page } from '@playwright/test';
 import {
   displayedDish, expect, expectNoHorizontalOverflow, externalRequests, FOOD_BY_ID, FOODS, formatMYR, gotoApp,
   isLightChoice, roll, reroll, stubApis, trackPage, waitForLiveWeather,
@@ -6,8 +6,15 @@ import {
 
 const TREAT_CATEGORIES = ['snek', 'kuih', 'pencuci_mulut', 'minuman'];
 
+async function openAdvanced(page: Page): Promise<void> {
+  const details = page.getByTestId('advanced-filters');
+  const isOpen = await details.evaluate((node) => (node as HTMLDetailsElement).open);
+  if (!isOpen) await details.locator('summary').click();
+  await expect(details).toHaveAttribute('open', '');
+}
+
 test.describe('Home — decision engine, modes and filters', () => {
-  test('rolls a deterministic, rule-based recommendation with only Open-Meteo as a third party', async ({ page }) => {
+  test('renders the clean location-first hero and rolls a deterministic, rule-based recommendation with only Open-Meteo as a third party', async ({ page }) => {
     // Use the real animation for this test so the roulette and its skip control are observable.
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await stubApis(page);
@@ -15,14 +22,28 @@ test.describe('Home — decision engine, modes and filters', () => {
 
     await gotoApp(page);
     const origin = new URL(page.url()).origin;
-    await expect(page.getByTestId('hero-roll')).toBeVisible();
-    await expect(page.getByTestId('hero-stats')).toContainText(String(FOODS.length));
-    await expect(page.getByTestId('hero-stats')).toContainText('16');
+    const cta = page.getByTestId('hero-roll');
+    await expect(cta).toBeVisible();
+    await expect(cta).toContainText('Pilih makanan aku');
+    await expect(page.getByRole('heading', { level: 1, name: 'Lapar, tapi tak tahu nak makan apa?' })).toBeVisible();
+    await expect(page.getByText('Kami pilihkan. Kau pergi makan je.')).toBeVisible();
+    await expect(page.getByTestId('mode-dish')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('mode-place')).toHaveAttribute('aria-pressed', 'false');
+    // Clean landing: no catalogue/passport stats clutter; discovery chips and budget bands are present.
+    await expect(page.getByTestId('hero-stats')).toHaveCount(0);
+    await expect(page.getByTestId('cuisine-discovery')).toBeVisible();
+    for (const band of ['under5', '5to10', '10to20', '20to40', 'free']) {
+      await expect(page.getByTestId(`budget-${band}`)).toBeVisible();
+    }
+    await expect(page.getByTestId('budget-free')).toHaveAttribute('aria-pressed', 'true');
+    // Advanced filters + weather are collapsed by default, but weather still loads.
+    await expect(page.getByTestId('advanced-filters')).not.toHaveAttribute('open', '');
+    await expect(page.locator('body')).not.toContainText(String(FOODS.length));
     await waitForLiveWeather(page);
     await expect(page.getByTestId('weather-kind')).toHaveText('Hujan');
 
     // Roulette plays, can be skipped, and leaves a settled result card.
-    await page.getByTestId('hero-roll').click();
+    await cta.click();
     await expect(page.getByTestId('roulette')).toBeVisible();
     await expect(page.getByTestId('roulette').getByRole('img')).toHaveCount(1);
     await expect(page.locator('.reel-tile').first()).toBeVisible();
@@ -37,6 +58,18 @@ test.describe('Home — decision engine, modes and filters', () => {
     await expect(card).toContainText('Anggaran');
     await expect(page.locator(`img[src="${food.image}"]`).first()).toBeVisible();
 
+    // Official Google Maps search link for the recommended dish (location-aware when a location exists).
+    const gmaps = card.getByTestId('dish-gmaps-search');
+    const gmapsHref = decodeURIComponent((await gmaps.getAttribute('href')) ?? '');
+    expect(gmapsHref).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
+    expect(gmapsHref).toContain(food.nameMs);
+    expect(gmapsHref).toContain('near 3.14,101.69');
+    expect(gmapsHref).not.toMatch(/key=|token/i);
+    await expect(gmaps).toHaveAttribute('target', '_blank');
+    await expect(gmaps).toHaveAttribute('rel', /noopener/);
+    await expect(page.getByTestId('dish-gmaps-nearby')).toHaveCount(1);
+    await expect(page.getByTestId('dish-nearby-link')).toHaveAttribute('href', '#/berdekatan');
+
     // No third-party asset or font requests; the only external call is Open-Meteo weather.
     const external = externalRequests(tracker.requests, origin);
     expect(external.length).toBeGreaterThan(0);
@@ -46,15 +79,19 @@ test.describe('Home — decision engine, modes and filters', () => {
     await expectNoHorizontalOverflow(page);
   });
 
-  test('each mode is a hard rule on the actual displayed dish and toggles off', async ({ page }) => {
+  test('each mode is a hard rule on the actual displayed dish, resets shown results and toggles off', async ({ page }) => {
     await stubApis(page, { weather: 'rain' });
     await gotoApp(page);
     await waitForLiveWeather(page);
+    await openAdvanced(page);
     await roll(page);
 
     // Mode Pokai: RM6 cap, no alcohol.
     await page.getByTestId('mode-pokai').click();
     await expect(page.getByTestId('mode-pokai')).toHaveAttribute('aria-pressed', 'true');
+    // Changing a rule invalidates the shown result instead of displaying a stale dish.
+    await expect(page.getByTestId('recommendation-card')).toHaveCount(0);
+    await roll(page);
     let food = await displayedDish(page);
     expect(food.priceMin).toBeLessThanOrEqual(6);
     expect(food.dietary).not.toContain('contains-alcohol');
@@ -62,6 +99,7 @@ test.describe('Home — decision engine, modes and filters', () => {
     // Mode Student: RM10 cap, no alcohol.
     await page.getByTestId('mode-student').click();
     await expect(page.getByTestId('mode-student')).toHaveAttribute('aria-pressed', 'true');
+    await roll(page);
     food = await displayedDish(page);
     expect(food.priceMin).toBeLessThanOrEqual(10);
     expect(food.dietary).not.toContain('contains-alcohol');
@@ -69,6 +107,7 @@ test.describe('Home — decision engine, modes and filters', () => {
     // Mode Baru Gaji: a proper treat (priceMax >= RM15), not a snack/drink-only category.
     await page.getByTestId('mode-baru-gaji').click();
     await expect(page.getByTestId('mode-baru-gaji')).toHaveAttribute('aria-pressed', 'true');
+    await roll(page);
     food = await displayedDish(page);
     expect(food.priceMax).toBeGreaterThanOrEqual(15);
     expect(TREAT_CATEGORIES).not.toContain(food.category);
@@ -76,12 +115,14 @@ test.describe('Home — decision engine, modes and filters', () => {
     // Mode Hujan: only rainy-weather dishes.
     await page.getByTestId('mode-hujan').click();
     await expect(page.getByTestId('mode-hujan')).toHaveAttribute('aria-pressed', 'true');
+    await roll(page);
     food = await displayedDish(page);
     expect(food.weather).toContain('hujan');
 
     // Mode Diet Esok: lighter options, never fried or alcoholic.
     await page.getByTestId('mode-diet-esok').click();
     await expect(page.getByTestId('mode-diet-esok')).toHaveAttribute('aria-pressed', 'true');
+    await roll(page);
     food = await displayedDish(page);
     expect(isLightChoice(food)).toBe(true);
     expect(food.dietary).not.toContain('fried');
@@ -89,13 +130,15 @@ test.describe('Home — decision engine, modes and filters', () => {
     // Mode Cuaca: follows live rainy weather, so only rainy dishes qualify.
     await page.getByTestId('mode-cuaca').click();
     await expect(page.getByTestId('mode-cuaca')).toHaveAttribute('aria-pressed', 'true');
+    await roll(page);
     food = await displayedDish(page);
     expect(food.weather).toContain('hujan');
 
-    // Toggling the active mode off leaves a result on screen and a fresh reroll still works.
+    // Toggling the active mode off clears it; a fresh roll still works.
     await page.getByTestId('mode-cuaca').click();
     await expect(page.getByTestId('mode-cuaca')).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.getByTestId('recommendation-card')).toBeVisible();
+    await expect(page.getByTestId('recommendation-card')).toHaveCount(0);
+    await roll(page);
     await reroll(page);
     expect(FOOD_BY_ID.has((await displayedDish(page)).id)).toBe(true);
   });
@@ -104,8 +147,9 @@ test.describe('Home — decision engine, modes and filters', () => {
     await stubApis(page);
     await gotoApp(page);
     await waitForLiveWeather(page);
+    await openAdvanced(page);
 
-    // Drinks + Perlis + late-night has zero matches in the 166-dish catalogue.
+    // Drinks + Perlis + late-night has zero matches in the catalogue.
     await page.getByTestId('filter-category').selectOption('minuman');
     await page.getByTestId('filter-state').selectOption('perlis');
     await page.getByTestId('filter-meal').selectOption('lewat_malam');
@@ -122,7 +166,7 @@ test.describe('Home — decision engine, modes and filters', () => {
     // The empty state is announced, not just visual.
     await expect(empty).toHaveAttribute('role', 'status');
 
-    // Relaxing the meal window keeps the other constraints and yields a Perlis drink.
+    // Relaxing the meal window keeps the other constraints and yields a Perlis drink immediately.
     await page.getByTestId('relax-meal').click();
     await expect(page.getByTestId('recommendation-card')).toBeVisible();
     await expect(empty).toHaveCount(0);
@@ -144,6 +188,7 @@ test.describe('Home — decision engine, modes and filters', () => {
     const requests: string[] = [];
     page.on('request', (request) => requests.push(request.url()));
     await gotoApp(page);
+    await openAdvanced(page);
 
     const widget = page.getByTestId('weather-widget');
     await expect(widget.getByText('Cuaca tak dapat disemak sekarang')).toBeVisible();

@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { expect, roll, seedStorage } from './helpers';
+import { E2E_LOCATION, expect, roll, seedStorage } from './helpers';
 
 // This is the one spec that runs with the real service worker (other specs block it for deterministic stubs).
 test.use({ serviceWorkers: 'allow' });
@@ -8,6 +8,10 @@ test.describe('PWA — service worker, manifest and offline use', () => {
   test('registers a scoped service worker, precaches the app and works offline on deep hash routes', async ({ page, context }) => {
     const weatherKey = 'weather:3.14,101.69';
     await seedStorage(page, {
+      'onboarding.v2': { completed: true, version: 2, completedAt: 1_700_000_000_000 },
+      'dietaryPreference.v2': 'all',
+      'allowReportedHalal.v2': false,
+      'location.v2': E2E_LOCATION,
       favourites: ['nasi-lemak', 'teh-tarik'],
       passport: ['nasi-lemak'],
       [weatherKey]: {
@@ -106,6 +110,13 @@ test.describe('PWA — service worker, manifest and offline use', () => {
 
     await page.goto('./#/tentang', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Krisis kecil');
+
+    // Nearby page works offline as a shell, but never presents stale nearby results as live.
+    await page.goto('./#/berdekatan', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { level: 1, name: 'Nak makan dekat mana?' })).toBeVisible();
+    await page.getByTestId('nearby-search').click();
+    await expect(page.getByTestId('nearby-error')).toContainText('luar talian');
+    await expect(page.getByTestId('nearby-list')).toHaveCount(0);
 
     // Back online: the offline notice disappears.
     await context.setOffline(false);

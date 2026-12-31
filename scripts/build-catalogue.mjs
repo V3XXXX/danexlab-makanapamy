@@ -50,8 +50,14 @@ const foods = DISHES.map((dish, index) => {
   delete rest.wiki;
   const { wiki } = dish;
   const { page: wikiPage } = wikipediaParts(wiki);
+  const cuisine = dish.cuisine ?? 'malaysia';
+  const nonHalalTags = ['contains-pork', 'contains-wild-boar', 'contains-alcohol'];
+  const halalGuidance = dish.halalGuidance
+    ?? (dish.dietary.some((tag) => nonHalalTags.includes(tag)) ? 'contains_non_halal' : 'no_non_halal_ingredients');
   return {
     ...rest,
+    cuisine,
+    halalGuidance,
     community,
     image: hasPhoto ? credit.image : 'food/fallback.svg',
     imageAlt: `${dish.nameMs} — ${dish.nameEn}`,

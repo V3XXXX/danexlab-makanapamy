@@ -1,8 +1,16 @@
-import { test } from '@playwright/test';
+import { test, type Page } from '@playwright/test';
 import { expect, expectNoHorizontalOverflow, gotoApp, stubApis, trackPage } from './helpers';
 
+async function openMore(page: Page) {
+  const menuButton = page.getByRole('button', { name: 'Buka menu' });
+  await menuButton.click();
+  const secondary = page.getByRole('navigation', { name: 'Navigasi sekunder' });
+  await expect(secondary).toBeVisible();
+  return secondary;
+}
+
 test.describe('App shell, navigation and global UI', () => {
-  test('desktop navigation moves between all routes with aria-current and no third-party calls', async ({ page }) => {
+  test('desktop navigation moves between four primary destinations and secondary routes with aria-current and no third-party calls', async ({ page }) => {
     await stubApis(page);
     const tracker = trackPage(page);
     await gotoApp(page, '#/');
@@ -10,32 +18,54 @@ test.describe('App shell, navigation and global UI', () => {
     const origin = new URL(page.url()).origin;
 
     const nav = page.getByRole('navigation', { name: 'Navigasi utama' });
-    await expect(nav.getByRole('link', { name: 'Cari Makan' })).toHaveAttribute('aria-current', 'page');
+    await expect(nav.getByRole('link')).toHaveCount(4);
+    await expect(nav.getByRole('link', { name: 'Utama' })).toHaveAttribute('aria-current', 'page');
+    // Location-first header chip reflects the seeded location and links to Settings.
+    await expect(page.getByTestId('location-chip')).toContainText('Kuala Lumpur');
+    await expect(page.getByTestId('location-chip')).toHaveAttribute('href', '#/tetapan');
 
-    await nav.getByRole('link', { name: 'Katalog' }).click();
+    await nav.getByRole('link', { name: 'Jelajah' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Satu negara. Banyak alasan untuk makan.' })).toBeVisible();
     await expect(page).toHaveURL(/#\/katalog$/);
-    await expect(nav.getByRole('link', { name: 'Katalog' })).toHaveAttribute('aria-current', 'page');
+    await expect(nav.getByRole('link', { name: 'Jelajah' })).toHaveAttribute('aria-current', 'page');
 
-    await nav.getByRole('link', { name: 'Peta' }).click();
-    await expect(page.getByTestId('map-controls')).toBeVisible();
-    await expect(page.locator('.leaflet-container')).toBeVisible();
-    await expect(page).toHaveURL(/#\/peta$/);
-    await expect(nav.getByRole('link', { name: 'Peta' })).toHaveAttribute('aria-current', 'page');
+    await nav.getByRole('link', { name: 'Berdekatan' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Nak makan dekat mana?' })).toBeVisible();
+    await expect(page).toHaveURL(/#\/berdekatan$/);
+    await expect(nav.getByRole('link', { name: 'Berdekatan' })).toHaveAttribute('aria-current', 'page');
 
     await nav.getByRole('link', { name: 'Simpanan' }).click();
     await expect(page.getByTestId('fav-empty')).toBeVisible();
     await expect(page).toHaveURL(/#\/simpanan$/);
+    await expect(nav.getByRole('link', { name: 'Simpanan' })).toHaveAttribute('aria-current', 'page');
 
-    await nav.getByRole('link', { name: 'Pasport' }).click();
+    // Secondary destinations live under "More": Map, Passport, About and Settings.
+    let secondary = await openMore(page);
+    for (const label of ['Peta', 'Pasport', 'Tentang', 'Tetapan']) {
+      await expect(secondary.getByRole('link', { name: label })).toBeVisible();
+    }
+    await secondary.getByRole('link', { name: 'Peta' }).click();
+    await expect(page.getByTestId('map-controls')).toBeVisible();
+    await expect(page.locator('.leaflet-container')).toBeVisible();
+    await expect(page).toHaveURL(/#\/peta$/);
+    await expect(page.getByRole('navigation', { name: 'Navigasi sekunder' })).toHaveCount(0);
+
+    secondary = await openMore(page);
+    await secondary.getByRole('link', { name: 'Pasport' }).click();
     await expect(page.getByTestId('passport-summary')).toBeVisible();
     await expect(page).toHaveURL(/#\/pasport$/);
 
-    await nav.getByRole('link', { name: 'Tentang' }).click();
+    secondary = await openMore(page);
+    await secondary.getByRole('link', { name: 'Tentang' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Krisis kecil');
     await expect(page).toHaveURL(/#\/tentang$/);
 
-    await nav.getByRole('link', { name: 'Cari Makan' }).click();
+    secondary = await openMore(page);
+    await secondary.getByRole('link', { name: 'Tetapan' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Tetapan' })).toBeVisible();
+    await expect(page).toHaveURL(/#\/tetapan$/);
+
+    await nav.getByRole('link', { name: 'Utama' }).click();
     await expect(page.getByTestId('hero-roll')).toBeVisible();
     await expect(page).toHaveURL(/#\/$/);
 

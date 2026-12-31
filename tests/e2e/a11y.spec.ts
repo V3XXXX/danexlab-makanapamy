@@ -17,7 +17,7 @@ async function seriousViolations(page: Page) {
 }
 
 test.describe('Accessibility — axe scans and keyboard operation', () => {
-  test('key pages have no serious or critical axe violations (home, catalogue, favourites, passport, about, 404)', async ({ page }) => {
+  test('key pages have no serious or critical axe violations (home, catalogue, nearby, favourites, passport, settings, about, 404)', async ({ page }) => {
     await stubApis(page);
     const checks: Array<{ name: string; hash: string; ready: () => Promise<void> }> = [
       {
@@ -37,6 +37,14 @@ test.describe('Accessibility — axe scans and keyboard operation', () => {
         },
       },
       {
+        name: 'nearby with results',
+        hash: '#/berdekatan',
+        ready: async () => {
+          await page.getByTestId('nearby-search').click();
+          await expect(page.getByTestId('nearby-list')).toBeVisible();
+        },
+      },
+      {
         name: 'favourites empty',
         hash: '#/simpanan',
         ready: async () => {
@@ -48,6 +56,13 @@ test.describe('Accessibility — axe scans and keyboard operation', () => {
         hash: '#/pasport',
         ready: async () => {
           await expect(page.getByTestId('passport-summary')).toBeVisible();
+        },
+      },
+      {
+        name: 'settings',
+        hash: '#/tetapan',
+        ready: async () => {
+          await expect(page.getByRole('heading', { level: 1, name: 'Tetapan' })).toBeVisible();
         },
       },
       {
@@ -146,5 +161,27 @@ test.describe('Accessibility — axe scans and keyboard operation', () => {
     await page.keyboard.press('Escape');
     await expect(modal).toHaveCount(0);
     await expect(details).toBeFocused();
+  });
+
+
+  test('first-visit onboarding steps and Halal opt-in have no serious or critical axe violations', async ({ page }) => {
+    await stubApis(page);
+    await gotoApp(page, '#/', { onboarding: false });
+    await expect(page.getByTestId('onboarding')).toBeVisible();
+    // Step 1: location choice without any geolocation prompt.
+    let violations = await seriousViolations(page);
+    expect(violations, `axe on onboarding step 1: ${JSON.stringify(violations, null, 2)}`).toEqual([]);
+
+    await page.getByTestId('onboarding-manual').selectOption('kuala-lumpur');
+    await page.getByTestId('onboarding-location-continue').click();
+    await expect(page.getByTestId('onboarding')).toHaveAttribute('data-step', '2');
+    // Step 2 before choosing (finish disabled).
+    violations = await seriousViolations(page);
+    expect(violations, `axe on onboarding step 2: ${JSON.stringify(violations, null, 2)}`).toEqual([]);
+
+    await page.getByTestId('onboarding-diet-halal').check();
+    await expect(page.getByTestId('onboarding-allow-reported')).toBeVisible();
+    violations = await seriousViolations(page);
+    expect(violations, `axe on onboarding step 2 with Halal opt-in: ${JSON.stringify(violations, null, 2)}`).toEqual([]);
   });
 });

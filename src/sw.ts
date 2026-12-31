@@ -40,14 +40,14 @@ registerRoute(
   }),
 );
 
-// Weather and Overpass calls are handled by the app (LocalStorage cache + explicit fallbacks),
-// never by the service worker. Keep them strictly network-only.
+// Weather, Overpass and Nominatim calls are handled by the app (LocalStorage cache + explicit
+// fallbacks), never by the service worker. Keep them strictly network-only so a stale response
+// is never silently replayed as live by the SW.
 registerRoute(
   ({ url }) =>
     url.hostname === 'api.open-meteo.com' ||
     url.hostname === 'overpass-api.de' ||
-    url.hostname === 'overpass.kumi.systems' ||
-    url.hostname === 'maps.mail.ru',
+    url.hostname === 'nominatim.openstreetmap.org',
   new NetworkOnly(),
 );
 

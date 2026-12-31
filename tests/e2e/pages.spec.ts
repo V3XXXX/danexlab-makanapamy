@@ -226,8 +226,10 @@ test.describe('Favourites, passport, about and local persistence', () => {
     await page.getByRole('button', { name: 'Switch to English EN' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-MY');
     await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
-    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toContainText('Catalogue');
-    await expect(page.getByTestId('hero-roll')).toContainText('Roll');
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toContainText('Explore');
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toContainText('Nearby');
+    await expect(page.getByTestId('hero-roll')).toContainText('Pick my food');
+    await expect(page.getByRole('heading', { level: 1, name: 'Hungry, but not sure what to eat?' })).toBeVisible();
     expect(await readStored<string>(page, 'lang')).toBe('en');
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();

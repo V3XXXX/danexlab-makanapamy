@@ -33,7 +33,7 @@ MakanApaMY is honest about how it was built. This page explains what AI did, wha
 | Wrong or dead reference URL | `npm run fetch:sources` schema check plus live HTTP reachability check over every unique URL; 404 pages replaced with relevant existing articles |
 | Wrong image licence or missing credit | Automated Commons licence allow-list, credit/metadata checks, `audit:images`, `audit:repo` coverage check of all photos in `docs/CREDITS.md` |
 | Price mistaken for a real menu price | Every price labelled as an estimate; README, About page and UI disclaimers |
-| AI hallucinated code or regressions | Typecheck, ESLint, 122 unit/integration tests, 31 Playwright E2E tests, axe scans, build and offline PWA test |
+| AI hallucinated code or regressions | Typecheck, ESLint, 172 unit/integration tests (14 files), 57 Playwright E2E tests, axe scans, build and offline PWA test (v0.2.0 local RC; v0.1.0-rc.1 baseline was 122 tests / 31 E2E) |
 | Privacy or secret leak | Strict CSP, no analytics, no runtime AI, `audit:repo` scans for credentials, emails and machine paths |
 
 ## Tools

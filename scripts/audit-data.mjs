@@ -21,6 +21,11 @@ const DIETARY = [
   'contains-seafood', 'contains-egg', 'contains-dairy', 'contains-gluten', 'contains-alcohol',
   'spicy', 'fried', 'grilled', 'soup', 'cooling',
 ];
+const CUISINES = [
+  'malaysia', 'fast_food', 'western', 'japanese', 'korean', 'chinese', 'indian', 'thai', 'indonesian',
+  'middle_eastern', 'italian', 'vietnamese', 'cafe', 'bakery', 'dessert', 'seafood', 'vegetarian',
+];
+const HALAL_GUIDANCE = ['contains_non_halal', 'variable', 'no_non_halal_ingredients', 'unknown'];
 const FALLBACK = 'food/fallback.svg';
 const LICENSE_PATTERN = /^(CC0\b|Public domain\b|PD\b|CC[ -]BY(?:[ -]SA)?(?:\s+\d(?:\.\d)?)?(?:\s+[A-Za-z]{2,5})?$)/i;
 
@@ -75,6 +80,12 @@ for (const food of foods) {
   }
   if (!CATEGORIES.includes(food.category)) fail(`${where}: invalid category ${food.category}`);
   else categoryCount.set(food.category, (categoryCount.get(food.category) ?? 0) + 1);
+  if (!CUISINES.includes(food.cuisine)) fail(`${where}: invalid cuisine ${food.cuisine}`);
+  if (!HALAL_GUIDANCE.includes(food.halalGuidance)) fail(`${where}: invalid halalGuidance ${food.halalGuidance}`);
+  if (food.halalGuidance === 'no_non_halal_ingredients'
+    && ['contains-pork', 'contains-wild-boar', 'contains-alcohol'].some((tag) => food.dietary.includes(tag))) {
+    fail(`${where}: no_non_halal_ingredients conflicts with non-halal dietary tags`);
+  }
   if (statePrimary.has(food.state)) statePrimary.set(food.state, (statePrimary.get(food.state) ?? 0) + 1);
 
   if (!Number.isInteger(food.priceMin) || !Number.isInteger(food.priceMax)) fail(`${where}: prices must be integer MYR estimates`);

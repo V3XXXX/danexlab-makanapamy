@@ -1,7 +1,7 @@
 {
   "name": "danexlab-makanapamy",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MakanApaMY — a free, bilingual, rule-based Malaysian food discovery PWA by DanexLab. Solving Malaysia's most unnecessary national crisis.",
   "author": "Danish Asyraf (DanexLab)",
   "license": "MIT",
@@ -34,7 +34,9 @@
     "prepare:fonts": "node scripts/prepare-fonts.mjs",
     "prepare:icons": "node scripts/prepare-icons.mjs",
     "screenshots": "node scripts/screenshots.mjs",
-    "lighthouse": "node scripts/lighthouse.mjs"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "smoke:live": "node scripts/smoke-v02.mjs",
+    "screenshots:before": "node scripts/screenshots-before.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^6.0.2",

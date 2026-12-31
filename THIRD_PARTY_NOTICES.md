@@ -53,4 +53,4 @@ The dish descriptions, scoring rules, UI copy, original fallback bowl illustrati
 
 ---
 
-MakanApaMY ialah projek asal Danish Asyraf (DanexLab) di bawah Lesen MIT. Data cuaca daripada Open-Meteo (CC BY 4.0), data peta dan tempat daripada OpenStreetMap contributors (ODbL), foto daripada Wikimedia Commons mengikut lesen masing-masing, dan fon di bawah SIL OFL 1.1. Senarai penuh lesen berada dalam fail ini dan `docs/LICENCE_INVENTORY.md`.
+MakanApaMY ialah projek asal Danish Asyraf (DanexLab) di bawah Lesen MIT. Data cuaca daripada Open-Meteo (CC BY 4.0), data peta dan tempat daripada OpenStreetMap contributors (ODbL), geokod songsang oleh Nominatim (data OpenStreetMap, ODbL), pautan carian/arah menggunakan skema URL rasmi Google Maps (tiada API key, tiada panggilan Google Places), foto daripada Wikimedia Commons mengikut lesen masing-masing, dan fon di bawah SIL OFL 1.1. Senarai penuh lesen berada dalam fail ini dan `docs/LICENCE_INVENTORY.md`.

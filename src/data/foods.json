@@ -53,6 +53,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Lemak — Nasi Lemak",
     "imageCredit": {
@@ -106,6 +108,8 @@
     ],
     "spice": 2,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Kerabu — Nasi Kerabu",
     "imageCredit": {
@@ -158,6 +162,8 @@
     ],
     "spice": 1,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/nasi-dagang.webp",
     "imageAlt": "Nasi Dagang — Nasi Dagang",
     "imageCredit": {
@@ -214,6 +220,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/nasi-tumpang.webp",
     "imageAlt": "Nasi Tumpang — Nasi Tumpang",
     "imageCredit": {
@@ -274,6 +282,8 @@
     ],
     "spice": 3,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/nasi-kandar.webp",
     "imageAlt": "Nasi Kandar — Nasi Kandar",
     "imageCredit": {
@@ -328,6 +338,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/nasi-minyak.webp",
     "imageAlt": "Nasi Minyak — Ghee Rice",
     "imageCredit": {
@@ -385,6 +397,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Ambeng — Nasi Ambeng",
     "imageCredit": {
@@ -436,6 +450,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/nasi-ulam.webp",
     "imageAlt": "Nasi Ulam — Herb Rice",
     "imageCredit": {
@@ -492,6 +508,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Kukus — Steamed Rice with Chicken",
     "imageCredit": {
@@ -542,6 +560,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Berlauk — Rice with Village Sides",
     "imageCredit": {
@@ -595,6 +615,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Kak Wok — Kak Wok Rice",
     "imageCredit": {
@@ -660,6 +682,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/nasi-impit.webp",
     "imageAlt": "Nasi Impit — Compressed Rice Cakes",
     "imageCredit": {
@@ -717,6 +741,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Bubur Lambuk — Spiced Rice Porridge",
     "imageCredit": {
@@ -784,6 +810,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/bubur-ayam.webp",
     "imageAlt": "Bubur Ayam — Chicken Rice Porridge",
     "imageCredit": {
@@ -840,6 +868,8 @@
     ],
     "spice": 1,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/lontong.webp",
     "imageAlt": "Lontong — Lontong",
     "imageCredit": {
@@ -909,6 +939,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Briyani — Biryani",
     "imageCredit": {
@@ -960,6 +992,8 @@
     ],
     "spice": 1,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/nasi-briyani-gam.webp",
     "imageAlt": "Nasi Briyani Gam — Briyani Gam Johor",
     "imageCredit": {
@@ -1028,6 +1062,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/nasi-ayam-hainan.webp",
     "imageAlt": "Nasi Ayam Hainan — Hainanese Chicken Rice",
     "imageCredit": {
@@ -1082,6 +1118,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Ayam Bebola Melaka — Melaka Chicken Rice Balls",
     "imageCredit": {
@@ -1135,6 +1173,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Ganja — Nasi Ganja",
     "imageCredit": {
@@ -1190,6 +1230,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/char-siew-fan.webp",
     "imageAlt": "Nasi Char Siew — Char Siu Rice",
     "imageCredit": {
@@ -1248,6 +1290,8 @@
     ],
     "spice": 0,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Nasi Ayam Periuk Tanah — Claypot Chicken Rice",
     "imageCredit": {
@@ -1300,6 +1344,8 @@
     ],
     "spice": 1,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Bubur Pedas — Sarawak Spicy Porridge",
     "imageCredit": {
@@ -1350,6 +1396,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/pulut-mempelam.webp",
     "imageAlt": "Pulut Mempelam — Mango Sticky Rice",
     "imageCredit": {
@@ -1410,6 +1458,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Mee Rebus — Mee Rebus",
     "imageCredit": {
@@ -1464,6 +1514,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/mee-bandung-muar.webp",
     "imageAlt": "Mee Bandung Muar — Muar Mee Bandung",
     "imageCredit": {
@@ -1518,6 +1570,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/mee-siput-muar.webp",
     "imageAlt": "Mee Siput Muar — Muar Mee Siput",
     "imageCredit": {
@@ -1574,6 +1628,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/laksa-johor.webp",
     "imageAlt": "Laksa Johor — Laksa Johor",
     "imageCredit": {
@@ -1630,6 +1686,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/laksa-kedah.webp",
     "imageAlt": "Laksa Kedah — Kedah Laksa",
     "imageCredit": {
@@ -1685,6 +1743,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Laksa Perlis — Perlis Laksa",
     "imageCredit": {
@@ -1738,6 +1798,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/laksa-penang.webp",
     "imageAlt": "Laksa Pulau Pinang — Penang Assam Laksa",
     "imageCredit": {
@@ -1796,6 +1858,8 @@
     ],
     "spice": 2,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/laksa-sarawak.webp",
     "imageAlt": "Laksa Sarawak — Sarawak Laksa",
     "imageCredit": {
@@ -1852,6 +1916,8 @@
     ],
     "spice": 1,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Laksam — Laksam",
     "imageCredit": {
@@ -1922,6 +1988,8 @@
     ],
     "spice": 2,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Mee Kari — Mee Kari (Curry Noodles)",
     "imageCredit": {
@@ -1980,6 +2048,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/char-kway-teow.webp",
     "imageAlt": "Char Kway Teow — Char Kway Teow",
     "imageCredit": {
@@ -2035,6 +2105,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Koay Teow Th’ng — Koay Teow Thng",
     "imageCredit": {
@@ -2090,6 +2162,8 @@
     ],
     "spice": 2,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/hokkien-mee-penang.webp",
     "imageAlt": "Hokkien Mee Pulau Pinang — Penang Hokkien Mee",
     "imageCredit": {
@@ -2146,6 +2220,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Hokkien Mee Kuala Lumpur — KL Hokkien Mee",
     "imageCredit": {
@@ -2201,6 +2277,8 @@
     ],
     "spice": 1,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Pan Mee — Pan Mee",
     "imageCredit": {
@@ -2257,6 +2335,8 @@
     ],
     "spice": 2,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Curry Mee — Curry Mee",
     "imageCredit": {
@@ -2313,6 +2393,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Wan Tan Mee — Wonton Mee",
     "imageCredit": {
@@ -2366,6 +2448,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Mi Daging Ngau Lam — Beef Noodles",
     "imageCredit": {
@@ -2420,6 +2504,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/ipoh-hor-fun.webp",
     "imageAlt": "Ipoh Hor Fun — Ipoh Hor Fun",
     "imageCredit": {
@@ -2475,6 +2561,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Kai Si Hor Fun — Kai Si Hor Fun",
     "imageCredit": {
@@ -2528,6 +2616,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/kolo-mee.webp",
     "imageAlt": "Kolo Mee — Kolo Mee",
     "imageCredit": {
@@ -2583,6 +2673,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/kampua-mee.webp",
     "imageAlt": "Kampua Mee — Kampua Mee",
     "imageCredit": {
@@ -2638,6 +2730,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/tuaran-mee.webp",
     "imageAlt": "Mi Tuaran — Tuaran Mee",
     "imageCredit": {
@@ -2713,6 +2807,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/mee-goreng-mamak.webp",
     "imageAlt": "Mee Goreng Mamak — Mamak Fried Noodles",
     "imageCredit": {
@@ -2787,6 +2883,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Maggi Goreng — Maggi Goreng",
     "imageCredit": {
@@ -2841,6 +2939,8 @@
     ],
     "spice": 1,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/mee-udang.webp",
     "imageAlt": "Mee Udang — Prawn Mee",
     "imageCredit": {
@@ -2896,6 +2996,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Mee Celup — Mee Celup",
     "imageCredit": {
@@ -2950,6 +3052,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/char-koay-kak.webp",
     "imageAlt": "Char Koay Kak — Char Koay Kak",
     "imageCredit": {
@@ -3008,6 +3112,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Mi Sup Daging Babi — Pork Noodle Soup",
     "imageCredit": {
@@ -3060,6 +3166,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Kompia — Kompia",
     "imageCredit": {
@@ -3131,6 +3239,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Roti Canai — Roti Canai",
     "imageCredit": {
@@ -3200,6 +3310,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Roti Tisu — Tissue Roti",
     "imageCredit": {
@@ -3268,6 +3380,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Murtabak — Murtabak",
     "imageCredit": {
@@ -3337,6 +3451,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/tosai.webp",
     "imageAlt": "Tosai — Dosa",
     "imageCredit": {
@@ -3408,6 +3524,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/poori.webp",
     "imageAlt": "Poori — Poori",
     "imageCredit": {
@@ -3480,6 +3598,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/capati.webp",
     "imageAlt": "Capati — Chapati",
     "imageCredit": {
@@ -3551,6 +3671,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Naan — Naan",
     "imageCredit": {
@@ -3617,6 +3739,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/idli.webp",
     "imageAlt": "Idli — Idli",
     "imageCredit": {
@@ -3689,6 +3813,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/vadai.webp",
     "imageAlt": "Vadai — Vadai",
     "imageCredit": {
@@ -3750,6 +3876,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/banana-leaf-rice.webp",
     "imageAlt": "Nasi Daun Pisang — Banana Leaf Rice",
     "imageCredit": {
@@ -3820,6 +3948,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/putu-mayam.webp",
     "imageAlt": "Putu Mayam — Putu Mayam",
     "imageCredit": {
@@ -3875,6 +4005,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/appam.webp",
     "imageAlt": "Appam — Appam",
     "imageCredit": {
@@ -3946,6 +4078,8 @@
     ],
     "spice": 2,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/pani-puri.webp",
     "imageAlt": "Pani Puri — Pani Puri",
     "imageCredit": {
@@ -4017,6 +4151,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/ayam-tandoori.webp",
     "imageAlt": "Ayam Tandoori — Tandoori Chicken",
     "imageCredit": {
@@ -4087,6 +4223,8 @@
     ],
     "spice": 3,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/ayam-varuval.webp",
     "imageAlt": "Ayam Varuval — Chicken Varuval",
     "imageCredit": {
@@ -4160,6 +4298,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Roti Bakar — Kaya Toast",
     "imageCredit": {
@@ -4227,6 +4367,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/telur-separuh-masak.webp",
     "imageAlt": "Telur Separuh Masak — Half-Boiled Eggs",
     "imageCredit": {
@@ -4299,6 +4441,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/roti-john.webp",
     "imageAlt": "Roti John — Roti John",
     "imageCredit": {
@@ -4370,6 +4514,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/apam-balik.webp",
     "imageAlt": "Apam Balik — Apam Balik",
     "imageCredit": {
@@ -4428,6 +4574,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/roti-jala.webp",
     "imageAlt": "Roti Jala — Roti Jala",
     "imageCredit": {
@@ -4485,6 +4633,8 @@
     ],
     "spice": 1,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Kacang Pool — Kacang Pool",
     "imageCredit": {
@@ -4539,6 +4689,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/rendang-daging.webp",
     "imageAlt": "Rendang Daging — Beef Rendang",
     "imageCredit": {
@@ -4595,6 +4747,8 @@
     ],
     "spice": 3,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/daging-salai-masak-lemak.webp",
     "imageAlt": "Daging Salai Masak Lemak Cili Api — Smoked Beef in Turmeric Chilli Coconut",
     "imageCredit": {
@@ -4652,6 +4806,8 @@
     ],
     "spice": 3,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/ayam-masak-lemak-cili-api.webp",
     "imageAlt": "Ayam Masak Lemak Cili Api — Chicken in Turmeric Chilli Coconut",
     "imageCredit": {
@@ -4709,6 +4865,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Ayam Percik — Ayam Percik",
     "imageCredit": {
@@ -4760,6 +4918,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/rendang-tok.webp",
     "imageAlt": "Rendang Tok — Rendang Tok",
     "imageCredit": {
@@ -4818,6 +4978,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Gulai Tempoyak Ikan Patin — Patin Fish in Fermented Durian Gravy",
     "imageCredit": {
@@ -4874,6 +5036,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Ikan Bakar — Grilled Fish",
     "imageCredit": {
@@ -4929,6 +5093,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/asam-pedas-melaka.webp",
     "imageAlt": "Asam Pedas Melaka — Melaka Asam Pedas",
     "imageCredit": {
@@ -4989,6 +5155,8 @@
     ],
     "spice": 3,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/kari-kepala-ikan.webp",
     "imageAlt": "Kari Kepala Ikan — Fish Head Curry",
     "imageCredit": {
@@ -5059,6 +5227,8 @@
     ],
     "spice": 1,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/sup-kambing.webp",
     "imageAlt": "Sup Kambing — Mutton Soup",
     "imageCredit": {
@@ -5119,6 +5289,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Bak Kut Teh — Bak Kut Teh",
     "imageCredit": {
@@ -5171,6 +5343,8 @@
     ],
     "spice": 0,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Ayam Pongteh — Chicken Pongteh",
     "imageCredit": {
@@ -5225,6 +5399,8 @@
     ],
     "spice": 0,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Babi Pongteh — Pork Pongteh",
     "imageCredit": {
@@ -5279,6 +5455,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/curry-kapitan.webp",
     "imageAlt": "Kari Kapitan — Curry Kapitan",
     "imageCredit": {
@@ -5334,6 +5512,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Inche Kabin — Inche Kabin",
     "imageCredit": {
@@ -5385,6 +5565,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Jiu Hu Char — Jiu Hu Char",
     "imageCredit": {
@@ -5439,6 +5621,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Otak-Otak — Otak-Otak",
     "imageCredit": {
@@ -5494,6 +5678,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/satay.webp",
     "imageAlt": "Satay — Satay",
     "imageCredit": {
@@ -5551,6 +5737,8 @@
     ],
     "spice": 2,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Satay Celup — Satay Celup",
     "imageCredit": {
@@ -5617,6 +5805,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Sambal Udang — Sambal Prawns",
     "imageCredit": {
@@ -5686,6 +5876,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Sotong Goreng Tepung — Crispy Fried Squid",
     "imageCredit": {
@@ -5742,6 +5934,8 @@
     ],
     "spice": 1,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/yong-tau-foo.webp",
     "imageAlt": "Yong Tau Foo — Yong Tau Foo",
     "imageCredit": {
@@ -5799,6 +5993,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/chee-cheong-fun.webp",
     "imageAlt": "Chee Cheong Fun — Rice Noodle Rolls",
     "imageCredit": {
@@ -5854,6 +6050,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Oh Chien — Oyster Omelette",
     "imageCredit": {
@@ -5906,6 +6104,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/lor-bak.webp",
     "imageAlt": "Lor Bak — Lor Bak",
     "imageCredit": {
@@ -5961,6 +6161,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/pekasam.webp",
     "imageAlt": "Pekasam — Pekasam",
     "imageCredit": {
@@ -6015,6 +6217,8 @@
     ],
     "spice": 2,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/sambal-hitam-pahang.webp",
     "imageAlt": "Sambal Hitam Pahang — Pahang Black Sambal",
     "imageCredit": {
@@ -6070,6 +6274,8 @@
     ],
     "spice": 1,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/ketupat-sotong.webp",
     "imageAlt": "Ketupat Sotong — Squid Stuffed with Glutinous Rice",
     "imageCredit": {
@@ -6126,6 +6332,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Sata — Sata",
     "imageCredit": {
@@ -6178,6 +6386,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Pai Tee — Pai Tee",
     "imageCredit": {
@@ -6228,6 +6438,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/itek-tim.webp",
     "imageAlt": "Itek Tim — Itek Tim",
     "imageCredit": {
@@ -6282,6 +6494,8 @@
     ],
     "spice": 2,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/hinava.webp",
     "imageAlt": "Hinava — Hinava",
     "imageCredit": {
@@ -6337,6 +6551,8 @@
     ],
     "spice": 0,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Pinasakan Sada — Pinasakan Sada",
     "imageCredit": {
@@ -6388,6 +6604,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Sinalau Bakas — Smoked Wild Boar",
     "imageCredit": {
@@ -6438,6 +6656,8 @@
     ],
     "spice": 1,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Sup Tulang Gearbox — Gearbox Bone Soup",
     "imageCredit": {
@@ -6487,6 +6707,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Keropok Amplang — Amplang Fish Crackers",
     "imageCredit": {
@@ -6539,6 +6761,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/penyaram.webp",
     "imageAlt": "Penyaram — Penyaram",
     "imageCredit": {
@@ -6593,6 +6817,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/kelupis.webp",
     "imageAlt": "Kelupis — Kelupis",
     "imageCredit": {
@@ -6646,6 +6872,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Bosou — Bosou",
     "imageCredit": {
@@ -6697,6 +6925,8 @@
     ],
     "spice": 3,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Sambal Tuhau — Sambal Tuhau",
     "imageCredit": {
@@ -6745,6 +6975,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Lihing — Lihing",
     "imageCredit": {
@@ -6793,6 +7025,8 @@
     ],
     "spice": 0,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Manok Pansuh — Chicken Cooked in Bamboo",
     "imageCredit": {
@@ -6842,6 +7076,8 @@
     ],
     "spice": 2,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/umai.webp",
     "imageAlt": "Umai — Umai",
     "imageCredit": {
@@ -6899,6 +7135,8 @@
     ],
     "spice": 2,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Midin Goreng Belacan — Stir-Fried Midin with Belacan",
     "imageCredit": {
@@ -6949,6 +7187,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Ikan Terubuk Masin — Salted Terubuk Fish",
     "imageCredit": {
@@ -7000,6 +7240,8 @@
     ],
     "spice": 0,
     "warmth": 3,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Sup Terung Dayak — Terung Dayak Soup",
     "imageCredit": {
@@ -7047,6 +7289,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "contains_non_halal",
     "image": "food/fallback.svg",
     "imageAlt": "Tuak — Tuak",
     "imageCredit": {
@@ -7098,6 +7342,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/kek-lapis-sarawak.webp",
     "imageAlt": "Kek Lapis Sarawak — Sarawak Layer Cake",
     "imageCredit": {
@@ -7168,6 +7414,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Pisang Goreng — Fried Banana Fritters",
     "imageCredit": {
@@ -7234,6 +7482,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/cekodok-pisang.webp",
     "imageAlt": "Cekodok Pisang — Banana Fritters",
     "imageCredit": {
@@ -7304,6 +7554,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/karipap.webp",
     "imageAlt": "Karipap — Curry Puff",
     "imageCredit": {
@@ -7373,6 +7625,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Popia Goreng — Fried Spring Rolls",
     "imageCredit": {
@@ -7439,6 +7693,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/tauhu-sumbat.webp",
     "imageAlt": "Tauhu Sumbat — Stuffed Tofu",
     "imageCredit": {
@@ -7508,6 +7764,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/kuih-lapis.webp",
     "imageAlt": "Kuih Lapis — Layered Rice Cake",
     "imageCredit": {
@@ -7577,6 +7835,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/onde-onde.webp",
     "imageAlt": "Onde-Onde — Onde-Onde",
     "imageCredit": {
@@ -7646,6 +7906,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/seri-muka.webp",
     "imageAlt": "Seri Muka — Seri Muka",
     "imageCredit": {
@@ -7704,6 +7966,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/kuih-koci.webp",
     "imageAlt": "Kuih Koci — Kuih Koci",
     "imageCredit": {
@@ -7760,6 +8024,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Kuih Lopes — Kuih Lopes",
     "imageCredit": {
@@ -7813,6 +8079,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Pulut Inti — Pulut Inti",
     "imageCredit": {
@@ -7868,6 +8136,8 @@
     ],
     "spice": 1,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Pulut Panggang — Grilled Glutinous Rice",
     "imageCredit": {
@@ -7934,6 +8204,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/bahulu.webp",
     "imageAlt": "Bahulu — Bahulu",
     "imageCredit": {
@@ -8004,6 +8276,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/kuih-bangkit.webp",
     "imageAlt": "Kuih Bangkit — Kuih Bangkit",
     "imageCredit": {
@@ -8060,6 +8334,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/dodol.webp",
     "imageAlt": "Dodol — Dodol",
     "imageCredit": {
@@ -8116,6 +8392,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/wajik.webp",
     "imageAlt": "Wajik — Wajik",
     "imageCredit": {
@@ -8171,6 +8449,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Tapai Pulut — Fermented Glutinous Rice",
     "imageCredit": {
@@ -8237,6 +8517,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Kuih Ketayap — Pandan Crepe with Coconut",
     "imageCredit": {
@@ -8302,6 +8584,8 @@
     ],
     "spice": 0,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Pengat Pisang — Banana in Coconut Milk",
     "imageCredit": {
@@ -8368,6 +8652,8 @@
     ],
     "spice": 0,
     "warmth": 2,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Bubur Kacang Hijau — Mung Bean Porridge",
     "imageCredit": {
@@ -8434,6 +8720,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/tau-fu-fah.webp",
     "imageAlt": "Tau Fu Fah — Tofu Pudding",
     "imageCredit": {
@@ -8491,6 +8779,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Cendol Melaka — Melaka Cendol",
     "imageCredit": {
@@ -8544,6 +8834,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Cendol Pulau Pinang — Penang Cendol",
     "imageCredit": {
@@ -8610,6 +8902,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/ais-kacang.webp",
     "imageAlt": "Ais Kacang — Ais Kacang",
     "imageCredit": {
@@ -8679,6 +8973,8 @@
     ],
     "spice": 1,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Rojak Buah — Fruit Rojak",
     "imageCredit": {
@@ -8748,6 +9044,8 @@
     ],
     "spice": 2,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/rojak-mamak.webp",
     "imageAlt": "Rojak Mamak — Mamak Rojak",
     "imageCredit": {
@@ -8807,6 +9105,8 @@
     ],
     "spice": 2,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Pasembur — Pasembur",
     "imageCredit": {
@@ -8859,6 +9159,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/keropok-lekor.webp",
     "imageAlt": "Keropok Lekor — Keropok Lekor",
     "imageCredit": {
@@ -8913,6 +9215,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Emping — Emping",
     "imageCredit": {
@@ -8964,6 +9268,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Heong Peah — Heong Peah",
     "imageCredit": {
@@ -9015,6 +9321,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Tau Sar Piah — Tau Sar Piah",
     "imageCredit": {
@@ -9080,6 +9388,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Kuih Bulan — Mooncake",
     "imageCredit": {
@@ -9133,6 +9443,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/yee-sang.webp",
     "imageAlt": "Yee Sang — Yee Sang",
     "imageCredit": {
@@ -9187,6 +9499,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/puding-diraja.webp",
     "imageAlt": "Puding Diraja — Pahang Royal Pudding",
     "imageCredit": {
@@ -9244,6 +9558,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/durian.webp",
     "imageAlt": "Durian — Durian",
     "imageCredit": {
@@ -9316,6 +9632,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/teh-tarik.webp",
     "imageAlt": "Teh Tarik — Teh Tarik",
     "imageCredit": {
@@ -9386,6 +9704,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/kopi-o.webp",
     "imageAlt": "Kopi O — Kopi O",
     "imageCredit": {
@@ -9454,6 +9774,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Milo Dinosaur — Milo Dinosaur",
     "imageCredit": {
@@ -9520,6 +9842,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Sirap Bandung — Sirap Bandung",
     "imageCredit": {
@@ -9573,6 +9897,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Air Mata Kucing — Air Mata Kucing",
     "imageCredit": {
@@ -9640,6 +9966,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Limau Ais — Iced Lime Juice",
     "imageCredit": {
@@ -9706,6 +10034,8 @@
     ],
     "spice": 0,
     "warmth": 0,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Teh O Ais Limau — Iced Lemon Tea",
     "imageCredit": {
@@ -9772,6 +10102,8 @@
     ],
     "spice": 0,
     "warmth": 1,
+    "cuisine": "malaysia",
+    "halalGuidance": "no_non_halal_ingredients",
     "image": "food/fallback.svg",
     "imageAlt": "Teh O — Teh O",
     "imageCredit": {
@@ -9785,6 +10117,2523 @@
       {
         "label": "Wikipedia search: Teh O",
         "url": "https://en.wikipedia.org/w/index.php?search=Teh%20O%20Malaysian%20food"
+      }
+    ]
+  },
+  {
+    "cuisine": "fast_food",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "fried-chicken",
+    "nameMs": "Ayam Goreng Rangup",
+    "nameEn": "Crispy Fried Chicken",
+    "descMs": "Ayam diperap, disalut tepung dan digoreng hingga rangup; menu wajib di kebanyakan kedai makan pantas.",
+    "descEn": "Chicken marinated, coated in seasoned flour and fried until crisp; a fast-food menu staple.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "lauk",
+    "priceMin": 8,
+    "priceMax": 18,
+    "meals": [
+      "tengah_hari",
+      "malam",
+      "lewat_malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "berat"
+    ],
+    "dietary": [
+      "fried",
+      "contains-gluten",
+      "contains-egg"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 1,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Ayam Goreng Rangup — Crispy Fried Chicken",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Fried chicken",
+        "url": "https://en.wikipedia.org/wiki/Fried_chicken"
+      }
+    ]
+  },
+  {
+    "cuisine": "fast_food",
+    "halalGuidance": "variable",
+    "id": "beef-burger",
+    "nameMs": "Burger Daging",
+    "nameEn": "Beef Burger",
+    "descMs": "Roti burger lembut dengan pati daging lembu panggang, keju dan sayur; sesetengah kedai menambah bacon atau lemak babi.",
+    "descEn": "Soft bun with a grilled beef patty, cheese and vegetables; some outlets add bacon or pork fat, so recipes vary.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "roti",
+    "priceMin": 9,
+    "priceMax": 22,
+    "meals": [
+      "tengah_hari",
+      "malam",
+      "lewat_malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "berat"
+    ],
+    "dietary": [
+      "contains-beef",
+      "contains-gluten",
+      "contains-dairy"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Burger Daging — Beef Burger",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Hamburger",
+        "url": "https://en.wikipedia.org/wiki/Hamburger"
+      }
+    ]
+  },
+  {
+    "cuisine": "fast_food",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "chicken-burger",
+    "nameMs": "Burger Ayam",
+    "nameEn": "Chicken Burger",
+    "descMs": "Pati ayam bergoreng atau dipanggang dalam roti burger dengan salad dan sos; pilihan pantas yang jarang mengecewakan.",
+    "descEn": "Fried or grilled chicken patty in a bun with lettuce and sauce; a quick option that rarely disappoints.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "roti",
+    "priceMin": 8,
+    "priceMax": 18,
+    "meals": [
+      "tengah_hari",
+      "malam",
+      "lewat_malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "berat"
+    ],
+    "dietary": [
+      "fried",
+      "contains-gluten",
+      "contains-egg"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Burger Ayam — Chicken Burger",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Chicken sandwich",
+        "url": "https://en.wikipedia.org/wiki/Chicken_sandwich"
+      }
+    ]
+  },
+  {
+    "cuisine": "italian",
+    "halalGuidance": "variable",
+    "id": "pizza",
+    "nameMs": "Pizza",
+    "nameEn": "Pizza",
+    "descMs": "Roti pizza nipis atau tebal dengan sos tomato, keju mozzarella dan topping pilihan; topping pepperoni atau ham menjadikannya non-halal.",
+    "descEn": "Thin or thick pizza base with tomato sauce, mozzarella and chosen toppings; pepperoni or ham toppings make it non-halal, so recipes vary.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "roti",
+    "priceMin": 15,
+    "priceMax": 38,
+    "meals": [
+      "tengah_hari",
+      "malam",
+      "lewat_malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "berat"
+    ],
+    "dietary": [
+      "contains-gluten",
+      "contains-dairy"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Pizza — Pizza",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Pizza",
+        "url": "https://en.wikipedia.org/wiki/Pizza"
+      }
+    ]
+  },
+  {
+    "cuisine": "italian",
+    "halalGuidance": "variable",
+    "id": "spaghetti-bolognese",
+    "nameMs": "Spaghetti Bolognese",
+    "nameEn": "Spaghetti Bolognese",
+    "descMs": "Spaghetti dengan sos tomato dan daging cincang; sesetengah resipi menggunakan wain atau daging babi, jadi statusnya berbeza.",
+    "descEn": "Spaghetti with tomato and minced meat sauce; some recipes use wine or pork, so dietary status varies by kitchen.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "mi",
+    "priceMin": 12,
+    "priceMax": 28,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berat"
+    ],
+    "dietary": [
+      "contains-gluten",
+      "contains-dairy",
+      "contains-beef"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 2,
+    "image": "food/fallback.svg",
+    "imageAlt": "Spaghetti Bolognese — Spaghetti Bolognese",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Spaghetti bolognese",
+        "url": "https://en.wikipedia.org/wiki/Spaghetti_bolognese"
+      }
+    ]
+  },
+  {
+    "cuisine": "italian",
+    "halalGuidance": "variable",
+    "id": "lasagna",
+    "nameMs": "Lasagna",
+    "nameEn": "Lasagna",
+    "descMs": "Lapisan pasta, sos tumis dan keju yang dibakar hingga keperangan; isi daging atau sayur berbeza antara dapur.",
+    "descEn": "Layers of pasta, tomato sauce and cheese baked until golden; meat or vegetable fillings differ between kitchens, so status varies.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "lauk",
+    "priceMin": 15,
+    "priceMax": 32,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berat"
+    ],
+    "dietary": [
+      "contains-gluten",
+      "contains-dairy",
+      "contains-beef"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 2,
+    "image": "food/fallback.svg",
+    "imageAlt": "Lasagna — Lasagna",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Lasagna",
+        "url": "https://en.wikipedia.org/wiki/Lasagna"
+      }
+    ]
+  },
+  {
+    "cuisine": "western",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "chicken-chop",
+    "nameMs": "Chicken Chop",
+    "nameEn": "Chicken Chop",
+    "descMs": "Dada ayam tebal dipanggang atau digoreng, dihidang dengan kentang dan sos; hidangan barat klasik di restoran tempatan.",
+    "descEn": "Thick chicken breast grilled or fried, served with potatoes and gravy; a Western classic at local restaurants.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "lauk",
+    "priceMin": 12,
+    "priceMax": 26,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berat"
+    ],
+    "dietary": [
+      "grilled",
+      "contains-gluten",
+      "contains-dairy"
+    ],
+    "community": [
+      "Melayu",
+      "Cina"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Chicken Chop — Chicken Chop",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia search: Chicken Chop",
+        "url": "https://en.wikipedia.org/w/index.php?search=Chicken%20Chop%20Malaysian%20food"
+      }
+    ]
+  },
+  {
+    "cuisine": "western",
+    "halalGuidance": "variable",
+    "id": "fish-and-chips",
+    "nameMs": "Fish and Chips",
+    "nameEn": "Fish and Chips",
+    "descMs": "Ikan putih berbalut adunan digoreng hingga keemasan dengan kentang goreng; adunan bir sesetengah tempat menjadikannya tidak halal.",
+    "descEn": "White fish in batter fried golden with chips; some batters use beer, which makes this dish variable for halal diets.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "lauk",
+    "priceMin": 12,
+    "priceMax": 28,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "berat"
+    ],
+    "dietary": [
+      "fried",
+      "contains-seafood",
+      "contains-gluten"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Fish and Chips — Fish and Chips",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Fish and chips",
+        "url": "https://en.wikipedia.org/wiki/Fish_and_chips"
+      }
+    ]
+  },
+  {
+    "cuisine": "western",
+    "halalGuidance": "variable",
+    "id": "steak",
+    "nameMs": "Steak",
+    "nameEn": "Steak",
+    "descMs": "Potongan daging lembu panggang mengikut suhu pilihan, biasanya dihidang dengan sos dan sisi; sumber daging dan sos berbeza.",
+    "descEn": "Grilled beef cut cooked to order, usually with sauce and sides; meat sourcing and sauces (sometimes wine-based) vary.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "lauk",
+    "priceMin": 30,
+    "priceMax": 50,
+    "meals": [
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berat"
+    ],
+    "dietary": [
+      "grilled",
+      "contains-beef",
+      "contains-dairy"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 2,
+    "image": "food/fallback.svg",
+    "imageAlt": "Steak — Steak",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Steak",
+        "url": "https://en.wikipedia.org/wiki/Steak"
+      }
+    ]
+  },
+  {
+    "cuisine": "japanese",
+    "halalGuidance": "variable",
+    "id": "sushi",
+    "nameMs": "Sushi",
+    "nameEn": "Sushi",
+    "descMs": "Nasi cuka yang digulung atau ditindih dengan ikan, telur atau sayur; inti mentah dan jenis ikan berbeza mengikut musim.",
+    "descEn": "Vinegared rice rolled or topped with fish, egg or vegetables; fillings and raw fish vary by outlet and season.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "lauk",
+    "priceMin": 12,
+    "priceMax": 38,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "panas"
+    ],
+    "moods": [
+      "ringan",
+      "berat"
+    ],
+    "dietary": [
+      "contains-seafood",
+      "contains-egg"
+    ],
+    "community": [
+      "Melayu",
+      "Cina"
+    ],
+    "spice": 0,
+    "warmth": 0,
+    "image": "food/fallback.svg",
+    "imageAlt": "Sushi — Sushi",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Sushi",
+        "url": "https://en.wikipedia.org/wiki/Sushi"
+      }
+    ]
+  },
+  {
+    "cuisine": "japanese",
+    "halalGuidance": "variable",
+    "id": "ramen",
+    "nameMs": "Ramen",
+    "nameEn": "Ramen",
+    "descMs": "Mi gandum dalam kuah sup kaya dengan telur dan hirisan daging; kuah babi atau ayam berbeza di setiap kedai.",
+    "descEn": "Wheat noodles in rich broth with egg and sliced meat; pork or chicken broth differs by shop, so status varies.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "mi",
+    "priceMin": 12,
+    "priceMax": 30,
+    "meals": [
+      "tengah_hari",
+      "malam",
+      "lewat_malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berkuah",
+      "berat"
+    ],
+    "dietary": [
+      "soup",
+      "contains-gluten",
+      "contains-egg"
+    ],
+    "community": [
+      "Cina",
+      "Jepun"
+    ],
+    "spice": 1,
+    "warmth": 3,
+    "image": "food/fallback.svg",
+    "imageAlt": "Ramen — Ramen",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Ramen",
+        "url": "https://en.wikipedia.org/wiki/Ramen"
+      }
+    ]
+  },
+  {
+    "cuisine": "japanese",
+    "halalGuidance": "variable",
+    "id": "udon",
+    "nameMs": "Udon",
+    "nameEn": "Udon",
+    "descMs": "Mi gandum tebal dalam kuah dashi yang jernih, biasanya dengan telur dan tempura; dashi ikan atau stok ayam berbeza.",
+    "descEn": "Thick wheat noodles in clear dashi broth, often with egg and tempura; dashi or stock base varies between outlets.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "mi",
+    "priceMin": 10,
+    "priceMax": 24,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berkuah",
+      "ringan"
+    ],
+    "dietary": [
+      "soup",
+      "contains-gluten",
+      "contains-egg"
+    ],
+    "community": [
+      "Cina",
+      "Jepun"
+    ],
+    "spice": 0,
+    "warmth": 2,
+    "image": "food/fallback.svg",
+    "imageAlt": "Udon — Udon",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Udon",
+        "url": "https://en.wikipedia.org/wiki/Udon"
+      }
+    ]
+  },
+  {
+    "cuisine": "japanese",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "chicken-katsu",
+    "nameMs": "Chicken Katsu",
+    "nameEn": "Chicken Katsu",
+    "descMs": "Ayam berbalut tepung panko yang digoreng rangup, dihidang dengan nasi, kobis dan sos; hidangan Jepun yang mesra pelajar.",
+    "descEn": "Panko-crumbed chicken fried until crisp, served with rice, cabbage and sauce; a student-friendly Japanese comfort dish.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "nasi",
+    "priceMin": 13,
+    "priceMax": 26,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "berat"
+    ],
+    "dietary": [
+      "fried",
+      "contains-gluten",
+      "contains-egg"
+    ],
+    "community": [
+      "Melayu",
+      "Cina"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Chicken Katsu — Chicken Katsu",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia search: Chicken Katsu",
+        "url": "https://en.wikipedia.org/w/index.php?search=Chicken%20Katsu%20Malaysian%20food"
+      }
+    ]
+  },
+  {
+    "cuisine": "korean",
+    "halalGuidance": "variable",
+    "id": "bibimbap",
+    "nameMs": "Bibimbap",
+    "nameEn": "Bibimbap",
+    "descMs": "Nasi panas dengan sayur, telur dan daging dalam mangkuk, digaul dengan sos cili gochujang; isi daging boleh ditukar.",
+    "descEn": "Hot rice topped with vegetables, egg and meat in a bowl, mixed with gochujang chilli paste; the meat component varies.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "nasi",
+    "priceMin": 14,
+    "priceMax": 28,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berat",
+      "pedas"
+    ],
+    "dietary": [
+      "contains-egg",
+      "spicy"
+    ],
+    "community": [
+      "Melayu",
+      "Cina"
+    ],
+    "spice": 1,
+    "warmth": 2,
+    "image": "food/fallback.svg",
+    "imageAlt": "Bibimbap — Bibimbap",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Bibimbap",
+        "url": "https://en.wikipedia.org/wiki/Bibimbap"
+      }
+    ]
+  },
+  {
+    "cuisine": "korean",
+    "halalGuidance": "variable",
+    "id": "tteokbokki",
+    "nameMs": "Tteokbokki",
+    "nameEn": "Tteokbokki",
+    "descMs": "Kek beras kenyal direbus dalam sos gochujang manis pedas bersama tauhu dan kek ikan; kek ikan berbeza mengikut jenama.",
+    "descEn": "Chewy rice cakes simmered in sweet-spicy gochujang sauce with fish cakes and tofu; fish cake content varies by brand.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "snek",
+    "priceMin": 10,
+    "priceMax": 22,
+    "meals": [
+      "tengah_hari",
+      "malam",
+      "snek"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "pedas",
+      "rangup"
+    ],
+    "dietary": [
+      "spicy"
+    ],
+    "community": [
+      "Cina",
+      "Korea"
+    ],
+    "spice": 2,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Tteokbokki — Tteokbokki",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Tteok-bokki",
+        "url": "https://en.wikipedia.org/wiki/Tteok-bokki"
+      }
+    ]
+  },
+  {
+    "cuisine": "korean",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "korean-fried-chicken",
+    "nameMs": "Ayam Goreng Korea",
+    "nameEn": "Korean Fried Chicken",
+    "descMs": "Ayam digoreng dua kali hingga sangat rangup dan disalut sos pedas atau madu; hidangan kongsi yang popular pada waktu malam.",
+    "descEn": "Double-fried chicken with an extra-crisp crust, glazed in spicy or honey sauce; a popular late-night sharing dish.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "lauk",
+    "priceMin": 15,
+    "priceMax": 34,
+    "meals": [
+      "malam",
+      "lewat_malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "pedas",
+      "berat"
+    ],
+    "dietary": [
+      "fried",
+      "contains-gluten",
+      "spicy"
+    ],
+    "community": [
+      "Cina",
+      "Korea"
+    ],
+    "spice": 2,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Ayam Goreng Korea — Korean Fried Chicken",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Korean fried chicken",
+        "url": "https://en.wikipedia.org/wiki/Korean_fried_chicken"
+      }
+    ]
+  },
+  {
+    "cuisine": "chinese",
+    "halalGuidance": "variable",
+    "id": "dim-sum",
+    "nameMs": "Dim Sum",
+    "nameEn": "Dim Sum",
+    "descMs": "Hidangan kecil dikukus atau digoreng seperti dumpling, siu mai dan pau; inti babi, ayam atau sayur berbeza di setiap restoran.",
+    "descEn": "Small steamed or fried bites such as dumplings, siu mai and buns; fillings vary between pork, chicken and vegetables.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "snek",
+    "priceMin": 10,
+    "priceMax": 26,
+    "meals": [
+      "sarapan",
+      "tengah_hari",
+      "snek"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "ringan",
+      "tradisional"
+    ],
+    "dietary": [
+      "contains-gluten",
+      "contains-seafood"
+    ],
+    "community": [
+      "Cina"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Dim Sum — Dim Sum",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Dim sum",
+        "url": "https://en.wikipedia.org/wiki/Dim_sum"
+      }
+    ]
+  },
+  {
+    "cuisine": "thai",
+    "halalGuidance": "variable",
+    "id": "tom-yum",
+    "nameMs": "Tom Yam",
+    "nameEn": "Tom Yum",
+    "descMs": "Sup Thai masam pedas dengan serai, lengkuas dan limau nipis, biasanya bersama udang atau ayam; sos ikan dan stok berbeza.",
+    "descEn": "Hot-and-sour Thai soup with lemongrass, galangal and lime, usually with prawns or chicken; fish sauce and stock vary.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "sup",
+    "priceMin": 10,
+    "priceMax": 26,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berkuah",
+      "pedas"
+    ],
+    "dietary": [
+      "soup",
+      "contains-seafood",
+      "spicy"
+    ],
+    "community": [
+      "Cina",
+      "Siam"
+    ],
+    "spice": 2,
+    "warmth": 3,
+    "image": "food/fallback.svg",
+    "imageAlt": "Tom Yam — Tom Yum",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Tom yum",
+        "url": "https://en.wikipedia.org/wiki/Tom_yum"
+      }
+    ]
+  },
+  {
+    "cuisine": "thai",
+    "halalGuidance": "variable",
+    "id": "pad-thai",
+    "nameMs": "Pad Thai",
+    "nameEn": "Pad Thai",
+    "descMs": "Mi beras digoreng dengan telur, tauhu dan kacang tanah dalam sos masam manis; sos ikan dan udang kering boleh berbeza.",
+    "descEn": "Rice noodles stir-fried with egg, tofu and peanuts in a sweet-tart sauce; fish sauce and dried shrimp vary by stall.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "mi",
+    "priceMin": 10,
+    "priceMax": 24,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "berat"
+    ],
+    "dietary": [
+      "fried",
+      "contains-egg",
+      "contains-seafood"
+    ],
+    "community": [
+      "Cina",
+      "Siam"
+    ],
+    "spice": 1,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Pad Thai — Pad Thai",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Pad thai",
+        "url": "https://en.wikipedia.org/wiki/Pad_thai"
+      }
+    ]
+  },
+  {
+    "cuisine": "japanese",
+    "halalGuidance": "variable",
+    "id": "onigiri",
+    "nameMs": "Onigiri",
+    "nameEn": "Onigiri",
+    "descMs": "Bebola nasi Jepun yang dibalut rumpai laut dengan inti seperti tuna, salmon atau telur; inti berbeza mengikut kedai.",
+    "descEn": "Japanese rice balls wrapped in seaweed with fillings such as tuna, salmon or egg; fillings vary by shop.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "snek",
+    "priceMin": 5,
+    "priceMax": 12,
+    "meals": [
+      "sarapan",
+      "snek"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "ringan"
+    ],
+    "dietary": [
+      "contains-seafood",
+      "contains-egg"
+    ],
+    "community": [
+      "Jepun"
+    ],
+    "spice": 0,
+    "warmth": 0,
+    "image": "food/fallback.svg",
+    "imageAlt": "Onigiri — Onigiri",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Onigiri",
+        "url": "https://en.wikipedia.org/wiki/Onigiri"
+      }
+    ]
+  },
+  {
+    "cuisine": "indonesian",
+    "halalGuidance": "variable",
+    "id": "nasi-goreng",
+    "nameMs": "Nasi Goreng",
+    "nameEn": "Nasi Goreng",
+    "descMs": "Nasi digoreng dengan kicap manis, telur dan sayur; sesetengah gerai menambah daging babi atau udang kering, jadi resipi berbeza.",
+    "descEn": "Fried rice with sweet soy sauce, egg and vegetables; some stalls add pork or dried shrimp, so recipes vary.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "nasi",
+    "priceMin": 7,
+    "priceMax": 18,
+    "meals": [
+      "sarapan",
+      "tengah_hari",
+      "malam",
+      "lewat_malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "pedas",
+      "berat",
+      "tradisional"
+    ],
+    "dietary": [
+      "contains-egg"
+    ],
+    "community": [
+      "Melayu",
+      "Cina"
+    ],
+    "spice": 1,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Nasi Goreng — Nasi Goreng",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Nasi goreng",
+        "url": "https://en.wikipedia.org/wiki/Nasi_goreng"
+      }
+    ]
+  },
+  {
+    "cuisine": "indonesian",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "ayam-penyet",
+    "nameMs": "Ayam Penyet",
+    "nameEn": "Ayam Penyet",
+    "descMs": "Ayam goreng yang dipenyetkan bersama sambal terasi, dihidang dengan nasi, tempe dan timun; pedas dan memuaskan.",
+    "descEn": "Fried chicken smashed with sambal terasi, served with rice, tempeh and cucumber; spicy and satisfying.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "nasi",
+    "priceMin": 9,
+    "priceMax": 20,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "pedas",
+      "berat"
+    ],
+    "dietary": [
+      "fried",
+      "spicy",
+      "contains-seafood"
+    ],
+    "community": [
+      "Melayu",
+      "Jawa"
+    ],
+    "spice": 2,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Ayam Penyet — Ayam Penyet",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Ayam penyet",
+        "url": "https://en.wikipedia.org/wiki/Ayam_penyet"
+      }
+    ]
+  },
+  {
+    "cuisine": "vietnamese",
+    "halalGuidance": "variable",
+    "id": "pho",
+    "nameMs": "Pho",
+    "nameEn": "Pho",
+    "descMs": "Mi beras dalam kuah sup lembu atau ayam yang direneh lama dengan herba dan limau nipis; kuah lembu dan stok babi berbeza.",
+    "descEn": "Rice noodles in slow-simmered beef or chicken broth with herbs and lime; beef and pork-bone stocks vary by shop.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "mi",
+    "priceMin": 12,
+    "priceMax": 26,
+    "meals": [
+      "sarapan",
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berkuah",
+      "ringan"
+    ],
+    "dietary": [
+      "soup",
+      "contains-beef"
+    ],
+    "community": [
+      "Vietnam"
+    ],
+    "spice": 0,
+    "warmth": 3,
+    "image": "food/fallback.svg",
+    "imageAlt": "Pho — Pho",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Pho",
+        "url": "https://en.wikipedia.org/wiki/Pho"
+      }
+    ]
+  },
+  {
+    "cuisine": "vietnamese",
+    "halalGuidance": "variable",
+    "id": "banh-mi",
+    "nameMs": "Banh Mi",
+    "nameEn": "Banh Mi",
+    "descMs": "Baguette rangup dengan inti daging, pate, acar dan herba; pate babi atau ayam menjadikan resipi ini berbeza antara kedai.",
+    "descEn": "Crisp baguette filled with meat, pate, pickles and herbs; pork or chicken pate makes the recipe vary between shops.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "roti",
+    "priceMin": 8,
+    "priceMax": 18,
+    "meals": [
+      "sarapan",
+      "tengah_hari",
+      "snek"
+    ],
+    "weather": [
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "ringan"
+    ],
+    "dietary": [
+      "contains-gluten",
+      "contains-pork"
+    ],
+    "community": [
+      "Vietnam"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Banh Mi — Banh Mi",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Bánh mì",
+        "url": "https://en.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC"
+      }
+    ]
+  },
+  {
+    "cuisine": "middle_eastern",
+    "halalGuidance": "variable",
+    "id": "shawarma",
+    "nameMs": "Shawarma",
+    "nameEn": "Shawarma",
+    "descMs": "Daging berempah dipanggang berputar dan dibalut dalam pita bersama sayur dan sos; daging lembu, ayam atau campuran berbeza.",
+    "descEn": "Spiced meat roasted on a spit and wrapped in pita with vegetables and sauce; beef, chicken or mixed meat varies.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "roti",
+    "priceMin": 9,
+    "priceMax": 20,
+    "meals": [
+      "tengah_hari",
+      "malam",
+      "lewat_malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "berat"
+    ],
+    "dietary": [
+      "contains-gluten",
+      "contains-beef"
+    ],
+    "community": [
+      "Arab"
+    ],
+    "spice": 1,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Shawarma — Shawarma",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Shawarma",
+        "url": "https://en.wikipedia.org/wiki/Shawarma"
+      }
+    ]
+  },
+  {
+    "cuisine": "middle_eastern",
+    "halalGuidance": "variable",
+    "id": "kebab",
+    "nameMs": "Kebab",
+    "nameEn": "Kebab",
+    "descMs": "Daging atau ayam bakar yang ditusuk dengan sayur dan sos dalam roti pita; jenis daging dan adunan berempah berbeza.",
+    "descEn": "Grilled meat or chicken skewers with vegetables and sauce in pita; the meat choice and spice mix vary.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "roti",
+    "priceMin": 9,
+    "priceMax": 22,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "berat"
+    ],
+    "dietary": [
+      "grilled",
+      "contains-gluten",
+      "contains-beef"
+    ],
+    "community": [
+      "Arab"
+    ],
+    "spice": 1,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Kebab — Kebab",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Kebab",
+        "url": "https://en.wikipedia.org/wiki/Kebab"
+      }
+    ]
+  },
+  {
+    "cuisine": "middle_eastern",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "falafel",
+    "nameMs": "Falafel",
+    "nameEn": "Falafel",
+    "descMs": "Bebola kacang kuda dan herba yang digoreng rangup, dihidang dengan hummus atau dalam pita; mesra vegetarian dan vegan.",
+    "descEn": "Crisp fried chickpea-and-herb balls served with hummus or in pita; vegetarian and vegan friendly.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "snek",
+    "priceMin": 6,
+    "priceMax": 16,
+    "meals": [
+      "tengah_hari",
+      "snek",
+      "malam"
+    ],
+    "weather": [
+      "panas"
+    ],
+    "moods": [
+      "rangup",
+      "ringan"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "vegan-friendly",
+      "fried",
+      "contains-gluten"
+    ],
+    "community": [
+      "Arab"
+    ],
+    "spice": 1,
+    "warmth": 0,
+    "image": "food/fallback.svg",
+    "imageAlt": "Falafel — Falafel",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Falafel",
+        "url": "https://en.wikipedia.org/wiki/Falafel"
+      }
+    ]
+  },
+  {
+    "cuisine": "middle_eastern",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "hummus",
+    "nameMs": "Hummus",
+    "nameEn": "Hummus",
+    "descMs": "Puri kacang kuda dengan tahini, minyak zaitun dan limau; pembuka selera ringan yang biasa dimakan bersama roti pita.",
+    "descEn": "Chickpea purée with tahini, olive oil and lemon; a light mezze dip usually eaten with pita bread.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "snek",
+    "priceMin": 6,
+    "priceMax": 15,
+    "meals": [
+      "snek",
+      "tengah_hari"
+    ],
+    "weather": [
+      "panas"
+    ],
+    "moods": [
+      "ringan",
+      "sihat"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "vegan-friendly"
+    ],
+    "community": [
+      "Arab"
+    ],
+    "spice": 0,
+    "warmth": 0,
+    "image": "food/fallback.svg",
+    "imageAlt": "Hummus — Hummus",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Hummus",
+        "url": "https://en.wikipedia.org/wiki/Hummus"
+      }
+    ]
+  },
+  {
+    "cuisine": "indian",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "butter-chicken",
+    "nameMs": "Ayam Mentega",
+    "nameEn": "Butter Chicken",
+    "descMs": "Ayam panggang dalam sos tomato dan mentega yang lembut, beraroma rempah India; sedap dimakan bersama nasi atau naan.",
+    "descEn": "Tandoori-style chicken in a smooth tomato-butter sauce fragrant with Indian spices; great with rice or naan.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "lauk",
+    "priceMin": 14,
+    "priceMax": 30,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "berat",
+      "tradisional"
+    ],
+    "dietary": [
+      "contains-dairy"
+    ],
+    "community": [
+      "India"
+    ],
+    "spice": 1,
+    "warmth": 2,
+    "image": "food/fallback.svg",
+    "imageAlt": "Ayam Mentega — Butter Chicken",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Butter chicken",
+        "url": "https://en.wikipedia.org/wiki/Butter_chicken"
+      }
+    ]
+  },
+  {
+    "cuisine": "indian",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "garlic-naan",
+    "nameMs": "Naan Bawang Putih",
+    "nameEn": "Garlic Naan",
+    "descMs": "Roti naan lembut yang dibakar dalam ketuhar tanah liat dengan mentega dan bawang putih; sedap dicicah bersama kari.",
+    "descEn": "Soft naan baked in a clay oven with butter and garlic; perfect for scooping up curry.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "roti",
+    "priceMin": 5,
+    "priceMax": 12,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "ringan",
+      "tradisional"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "contains-gluten",
+      "contains-dairy"
+    ],
+    "community": [
+      "India"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Naan Bawang Putih — Garlic Naan",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Naan",
+        "url": "https://en.wikipedia.org/wiki/Naan"
+      }
+    ]
+  },
+  {
+    "cuisine": "cafe",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "latte",
+    "nameMs": "Latte",
+    "nameEn": "Latte",
+    "descMs": "Espresso dengan susu panas berbuih halus; minuman kafe klasik yang lembut dan tidak terlalu pahit.",
+    "descEn": "Espresso with hot steamed milk and fine foam; a smooth, mellow cafe classic.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "minuman",
+    "priceMin": 8,
+    "priceMax": 16,
+    "meals": [
+      "sarapan",
+      "snek"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "ringan",
+      "manis"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "contains-dairy"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "image": "food/fallback.svg",
+    "imageAlt": "Latte — Latte",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Latte",
+        "url": "https://en.wikipedia.org/wiki/Latte"
+      }
+    ]
+  },
+  {
+    "cuisine": "bakery",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "croissant",
+    "nameMs": "Croissant",
+    "nameEn": "Croissant",
+    "descMs": "Roti berlapis mentega yang rangup di luar dan lembut di dalam; sesuai untuk sarapan bersama kopi.",
+    "descEn": "Flaky butter-laminated pastry, crisp outside and tender inside; a breakfast partner for coffee.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "roti",
+    "priceMin": 5,
+    "priceMax": 12,
+    "meals": [
+      "sarapan",
+      "snek"
+    ],
+    "weather": [
+      "hujan",
+      "sejuk"
+    ],
+    "moods": [
+      "rangup",
+      "manis"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "contains-gluten",
+      "contains-dairy"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 0,
+    "image": "food/fallback.svg",
+    "imageAlt": "Croissant — Croissant",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Croissant",
+        "url": "https://en.wikipedia.org/wiki/Croissant"
+      }
+    ]
+  },
+  {
+    "cuisine": "bakery",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "waffles",
+    "nameMs": "Wafel",
+    "nameEn": "Waffles",
+    "descMs": "Wafel rangup dengan sos coklat, madu atau buah; pencuci mulut kafe yang biasa dikongsi bersama.",
+    "descEn": "Crisp waffles with chocolate sauce, honey or fruit; a cafe dessert often shared at the table.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "pencuci_mulut",
+    "priceMin": 8,
+    "priceMax": 18,
+    "meals": [
+      "snek",
+      "malam"
+    ],
+    "weather": [
+      "panas",
+      "hujan"
+    ],
+    "moods": [
+      "manis",
+      "rangup"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "contains-gluten",
+      "contains-egg",
+      "contains-dairy"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 0,
+    "image": "food/fallback.svg",
+    "imageAlt": "Wafel — Waffles",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Waffle",
+        "url": "https://en.wikipedia.org/wiki/Waffle"
+      }
+    ]
+  },
+  {
+    "cuisine": "dessert",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "ice-cream",
+    "nameMs": "Ais Krim",
+    "nameEn": "Ice Cream",
+    "descMs": "Ais krim sejuk yang lembut dalam pelbagai perisa; pencuci mulut ringan untuk cuaca panas atau selepas makan malam.",
+    "descEn": "Cold, creamy ice cream in assorted flavours; a cool dessert for hot days or after dinner.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "pencuci_mulut",
+    "priceMin": 5,
+    "priceMax": 15,
+    "meals": [
+      "snek",
+      "malam"
+    ],
+    "weather": [
+      "panas"
+    ],
+    "moods": [
+      "manis",
+      "ringan"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "contains-dairy",
+      "cooling"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 0,
+    "image": "food/fallback.svg",
+    "imageAlt": "Ais Krim — Ice Cream",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Ice cream",
+        "url": "https://en.wikipedia.org/wiki/Ice_cream"
+      }
+    ]
+  },
+  {
+    "cuisine": "dessert",
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "cheesecake",
+    "nameMs": "Kek Keju",
+    "nameEn": "Cheesecake",
+    "descMs": "Kek keju lembut berasaskan krim keju di atas dasar biskut; manis, padat dan biasa dihidang sejuk.",
+    "descEn": "Soft cream-cheese cake on a biscuit base; sweet, rich and usually served chilled.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "pencuci_mulut",
+    "priceMin": 10,
+    "priceMax": 24,
+    "meals": [
+      "snek",
+      "malam"
+    ],
+    "weather": [
+      "panas"
+    ],
+    "moods": [
+      "manis",
+      "ringan"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "contains-dairy",
+      "contains-egg",
+      "contains-gluten"
+    ],
+    "community": [
+      "Melayu"
+    ],
+    "spice": 0,
+    "warmth": 0,
+    "image": "food/fallback.svg",
+    "imageAlt": "Kek Keju — Cheesecake",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Cheesecake",
+        "url": "https://en.wikipedia.org/wiki/Cheesecake"
+      }
+    ]
+  },
+  {
+    "cuisine": "dessert",
+    "halalGuidance": "contains_non_halal",
+    "id": "tiramisu",
+    "nameMs": "Tiramisu",
+    "nameEn": "Tiramisu",
+    "descMs": "Pencuci mulut Itali berlapis biskut kopi dan krim mascarpone; resipi tradisional menggunakan wain atau minuman keras.",
+    "descEn": "Italian layered dessert of coffee-soaked biscuits and mascarpone cream; the traditional recipe uses wine or liqueur.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "pencuci_mulut",
+    "priceMin": 12,
+    "priceMax": 26,
+    "meals": [
+      "snek",
+      "malam"
+    ],
+    "weather": [
+      "panas"
+    ],
+    "moods": [
+      "manis",
+      "ringan"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "contains-dairy",
+      "contains-egg",
+      "contains-alcohol"
+    ],
+    "community": [
+      "Itali"
+    ],
+    "spice": 0,
+    "warmth": 0,
+    "image": "food/fallback.svg",
+    "imageAlt": "Tiramisu — Tiramisu",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia: Tiramisu",
+        "url": "https://en.wikipedia.org/wiki/Tiramisu"
+      }
+    ]
+  },
+  {
+    "halalGuidance": "no_non_halal_ingredients",
+    "id": "vegetarian-bowl",
+    "nameMs": "Mangkuk Vegetarian",
+    "nameEn": "Vegetarian Rice Bowl",
+    "descMs": "Nasi atau mi dengan tauhu, tempeh, sayur tumis dan telur atau tanpa telur; pilihan ringan untuk yang mengelak daging.",
+    "descEn": "Rice or noodles with tofu, tempeh, stir-fried vegetables and optional egg; a lighter option for meat-free days.",
+    "state": "nationwide",
+    "states": [
+      "johor",
+      "kedah",
+      "kelantan",
+      "melaka",
+      "negeri_sembilan",
+      "pahang",
+      "perak",
+      "perlis",
+      "pulau_pinang",
+      "sabah",
+      "sarawak",
+      "selangor",
+      "terengganu",
+      "kuala_lumpur",
+      "labuan",
+      "putrajaya"
+    ],
+    "category": "nasi",
+    "priceMin": 8,
+    "priceMax": 18,
+    "meals": [
+      "tengah_hari",
+      "malam"
+    ],
+    "weather": [
+      "hujan",
+      "panas"
+    ],
+    "moods": [
+      "ringan",
+      "sihat"
+    ],
+    "dietary": [
+      "vegetarian-friendly",
+      "vegan-friendly"
+    ],
+    "community": [
+      "Melayu",
+      "Cina"
+    ],
+    "spice": 0,
+    "warmth": 1,
+    "cuisine": "malaysia",
+    "image": "food/fallback.svg",
+    "imageAlt": "Mangkuk Vegetarian — Vegetarian Rice Bowl",
+    "imageCredit": {
+      "author": "DanexLab",
+      "license": "Original illustration (project licence: MIT)",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "sourceUrl": "food/fallback.svg",
+      "via": "DanexLab original"
+    },
+    "sources": [
+      {
+        "label": "Wikipedia search: Vegetarian Rice Bowl",
+        "url": "https://en.wikipedia.org/w/index.php?search=Vegetarian%20Rice%20Bowl%20Malaysian%20food"
       }
     ]
   }

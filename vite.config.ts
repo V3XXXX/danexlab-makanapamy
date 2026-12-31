@@ -13,7 +13,9 @@ const PRODUCTION_CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://tile.openstreetmap.org",
   "font-src 'self'",
-  "connect-src 'self' https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://maps.mail.ru",
+  // Only the documented free, keyless, privacy-respecting providers used by v0.2:
+  // Open-Meteo (weather), the single Overpass endpoint (nearby places) and Nominatim (explicit reverse geocode).
+  "connect-src 'self' https://api.open-meteo.com https://overpass-api.de https://nominatim.openstreetmap.org",
   "worker-src 'self'",
   "manifest-src 'self'",
   "object-src 'none'",

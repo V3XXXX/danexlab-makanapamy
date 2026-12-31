@@ -49,6 +49,8 @@ const PLACE_TYPE_KEYS: Record<PlaceKind, CopyKey> = {
   cafe: 'map.typeCafe',
   food_court: 'map.typeFoodCourt',
   hawker_stall: 'map.typeHawker',
+  bakery: 'map.typeBakery',
+  ice_cream: 'map.typeIceCream',
   other: 'map.typeOther',
 };
 

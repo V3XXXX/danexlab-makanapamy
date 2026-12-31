@@ -34,6 +34,8 @@ function food(overrides: Partial<Food> = {}): Food {
     state: 'selangor',
     states: ['selangor'],
     category: 'nasi',
+    cuisine: 'malaysia',
+    halalGuidance: 'no_non_halal_ingredients',
     priceMin: 5,
     priceMax: 9,
     meals: ['tengah_hari', 'malam'],

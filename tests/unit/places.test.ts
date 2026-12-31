@@ -25,7 +25,7 @@ function fetchStub(impl: (url: string, init?: RequestInit) => Promise<Response>)
 const CENTER = { lat: 3.139, lon: 101.6869 };
 
 describe('overpass query hygiene', () => {
-  it('clamps and rounds radius to 500m steps inside 0.5–5 km', () => {
+  it('clamps and rounds radius to 500m steps inside 0.5–10 km', () => {
     expect(clampRadius(0)).toBe(PLACE_RADIUS_MIN);
     expect(clampRadius(-50)).toBe(500);
     expect(clampRadius(499)).toBe(500);
@@ -33,6 +33,8 @@ describe('overpass query hygiene', () => {
     expect(clampRadius(1200)).toBe(1000);
     expect(clampRadius(3000)).toBe(3000);
     expect(clampRadius(99_999)).toBe(PLACE_RADIUS_MAX);
+    expect(PLACE_RADIUS_MAX).toBe(10_000);
+    expect(clampRadius(9999)).toBe(10_000);
     expect(clampRadius(Number.NaN)).toBe(3000);
     expect(clampRadius(Number.POSITIVE_INFINITY)).toBe(3000);
   });
@@ -50,11 +52,11 @@ describe('overpass query hygiene', () => {
 
   it('builds stable cache keys from rounded coordinates and radius', () => {
     expect(placesCacheKey(3.139123, 101.6869, 1234)).toBe('places:3.14,101.69,1000');
-    expect(placesCacheKey(3.139, 101.6869, 9999)).toBe('places:3.14,101.69,5000');
+    expect(placesCacheKey(3.139, 101.6869, 9999)).toBe('places:3.14,101.69,10000');
   });
 
-  it('offers three public, keyless HTTPS Overpass endpoints', () => {
-    expect(OVERPASS_ENDPOINTS).toHaveLength(3);
+  it('uses a single public, keyless HTTPS Overpass endpoint and does not rotate mirrors', () => {
+    expect(OVERPASS_ENDPOINTS).toHaveLength(1);
     for (const endpoint of OVERPASS_ENDPOINTS) {
       expect(endpoint).toMatch(/^https:\/\//);
       expect(endpoint).toMatch(/\/api\/interpreter$/);
@@ -184,10 +186,90 @@ describe('parseOverpassElements', () => {
       expect((places[index]?.distanceM ?? 0)).toBeGreaterThanOrEqual(places[index - 1]?.distanceM ?? 0);
     }
   });
+  it('builds a bounded query for restaurants, fast food, cafes, food courts, hawker stalls, bakeries and ice cream', () => {
+    const query = buildOverpassQuery(3.139, 101.6869, 10_000);
+    for (const kind of ['restaurant', 'fast_food', 'cafe', 'food_court', 'hawker_stall', 'ice_cream']) {
+      expect(query).toContain(kind);
+    }
+    expect(query).toContain('shop');
+    expect(query).toContain('bakery');
+    expect(query).toContain('(around:10000,3.14,101.69)');
+    expect(query).toContain(`out center ${PLACE_RESULT_LIMIT * 2};`);
+  });
+
+  it('recognises chain brands and dietary status only from actual OSM tags', () => {
+    const payload = {
+      elements: [
+        {
+          type: 'node', id: 21, lat: 3.1391, lon: 101.6869,
+          tags: { name: "KFC Bukit Bintang", amenity: 'fast_food', brand: 'KFC', 'diet:halal': 'yes', opening_hours: 'Mo-Su 10:00-22:00' },
+        },
+        {
+          type: 'node', id: 22, lat: 3.1392, lon: 101.687,
+          tags: { name: "McDonald's Jalan Bukit Bintang", amenity: 'fast_food', 'diet:halal': 'no' },
+        },
+        {
+          type: 'node', id: 23, lat: 3.1393, lon: 101.6871,
+          tags: { name: 'Some Corner Cafe', amenity: 'cafe' },
+        },
+        {
+          type: 'node', id: 24, lat: 3.1394, lon: 101.6872,
+          tags: { name: 'Roti Bakery', shop: 'bakery' },
+        },
+        {
+          type: 'node', id: 25, lat: 3.1395, lon: 101.6873,
+          tags: { name: 'Ais Krim Sedap', amenity: 'ice_cream' },
+        },
+        {
+          type: 'node', id: 26, lat: 3.1396, lon: 101.6874,
+          tags: { name: 'Nasi Padang', amenity: 'restaurant', 'diet:halal': 'yes', 'halal:certified': 'yes' },
+        },
+      ],
+    };
+    const places = parseOverpassElements(payload, CENTER.lat, CENTER.lon, 1000);
+    const byName = (name: string) => places.find((place) => place.name === name);
+    const kfc = byName('KFC Bukit Bintang');
+    expect(kfc).toMatchObject({ brand: 'KFC', kind: 'fast_food', dietaryStatus: 'reported_halal' });
+    expect(kfc?.dietaryEvidence).toContain('diet:halal=yes');
+    // OSM tags are community reports only, never official verification.
+    expect(byName('Nasi Padang')?.dietaryStatus).toBe('reported_halal');
+    expect(byName("McDonald's Jalan Bukit Bintang")).toMatchObject({ brand: "McDonald's", dietaryStatus: 'non_halal' });
+    expect(byName('Some Corner Cafe')).toMatchObject({ dietaryStatus: 'unknown' });
+    expect(byName('Some Corner Cafe')?.brand).toBeUndefined();
+    expect(byName('Roti Bakery')?.kind).toBe('bakery');
+    expect(byName('Ais Krim Sedap')?.kind).toBe('ice_cream');
+  });
+
+  it('does not infer brand or halal status from names or cuisine alone', () => {
+    const payload = {
+      elements: [
+        { type: 'node', id: 31, lat: 3.1391, lon: 101.6869, tags: { name: 'Kedai Kopi Cina', amenity: 'restaurant', cuisine: 'chinese' } },
+        { type: 'node', id: 32, lat: 3.1392, lon: 101.687, tags: { name: 'Restoran India Muslim', amenity: 'restaurant', cuisine: 'indian' } },
+        { type: 'node', id: 33, lat: 3.1393, lon: 101.6871, tags: { name: 'Not KFC6 Store', amenity: 'fast_food' } },
+      ],
+    };
+    const places = parseOverpassElements(payload, CENTER.lat, CENTER.lon, 1000);
+    for (const place of places) {
+      expect(place.dietaryStatus).toBe('unknown');
+      expect(place.brand).toBeUndefined();
+    }
+  });
+
+  it('deduplicates the same normalized name at nearly the same location across OSM element types', () => {
+    const payload = {
+      elements: [
+        { type: 'node', id: 41, lat: 3.1391, lon: 101.6869, tags: { name: 'Kopi Corner', amenity: 'cafe' } },
+        { type: 'way', id: 42, center: { lat: 3.139101, lon: 101.686901 }, tags: { name: '  kopi   corner ', amenity: 'cafe' } },
+      ],
+    };
+    const places = parseOverpassElements(payload, CENTER.lat, CENTER.lon, 1000);
+    expect(places).toHaveLength(1);
+    expect(places[0]?.id).toBe('node/41');
+  });
 });
 
 describe('fetchNearbyPlaces', () => {
-  it('rotates endpoints after an HTTP failure, caches the eventual success and posts a bounded query', async () => {
+  it('uses an explicitly injected fallback endpoint after an HTTP failure, caches success and posts a bounded query', async () => {
     const payload = overpassPayload();
     const fetchImpl = fetchStub(async (url) => {
       if (url.includes('first')) return mockResponse({}, { ok: false, status: 504 });
@@ -226,7 +308,7 @@ describe('fetchNearbyPlaces', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
-  it('tries every endpoint and reports the last failure when there is no cache', async () => {
+  it('tries explicitly injected endpoints and reports the last failure when there is no cache', async () => {
     const fetchImpl = fetchStub(async () => mockResponse({}, { ok: false, status: 503 }));
     const error = await fetchNearbyPlaces(CENTER.lat, CENTER.lon, 1000, {
       fetchImpl,

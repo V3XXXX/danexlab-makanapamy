@@ -121,7 +121,7 @@ describe('MapPage privacy and explicit search flow', () => {
     expect(screen.getByTestId('map-results')).toHaveTextContent('0 tempat makan dijumpai');
   });
 
-  it('shows a calm error with the local dish list when every Overpass endpoint fails, and retries on demand', async () => {
+  it('shows a calm error with the local dish list when the Overpass request fails, and retries only on demand', async () => {
     const fetchMock = overpassFetch(async () => {
       throw new TypeError('Failed to fetch');
     });
@@ -133,13 +133,14 @@ describe('MapPage privacy and explicit search flow', () => {
     expect(error).toHaveAttribute('role', 'alert');
     expect(error).toHaveTextContent(COPY.ms['map.errorTitle']);
     expect(error).toHaveTextContent(COPY.ms['map.errorBody']);
-    // Three public Overpass endpoints were attempted in order before giving up.
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    // Only the single configured Overpass endpoint is called; there is no automatic mirror rotation.
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('overpass-api.de');
     expect(screen.getByTestId('map-local-dishes')).toBeInTheDocument();
     expect(screen.queryByTestId('map-results')).not.toBeInTheDocument();
 
     await user.click(within(error).getByRole('button', { name: COPY.ms['map.retry'] }));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(6));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(await screen.findByTestId('map-error')).toBeInTheDocument();
   });
 

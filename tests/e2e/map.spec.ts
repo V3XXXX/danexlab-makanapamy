@@ -1,7 +1,7 @@
 import { test, type Page, type Request } from '@playwright/test';
 import { expect, expectNoHorizontalOverflow, gotoApp, stubApis, trackPage } from './helpers';
 
-const OVERPASS_HOSTS = ['overpass-api.de', 'overpass.kumi.systems', 'maps.mail.ru'];
+const OVERPASS_HOSTS = ['overpass-api.de'];
 
 function trackOverpass(page: Page): Request[] {
   const requests: Request[] = [];
@@ -115,7 +115,7 @@ test.describe('Map — privacy gate, Overpass, fallbacks and geolocation', () =>
     expect(tracker.pageErrors).toEqual([]);
   });
 
-  test('tries all three Overpass mirrors, shows a calm error, keeps local ideas, and retries on demand', async ({ page }) => {
+  test('uses the single Overpass endpoint, shows a calm error, keeps local ideas, and retries on demand', async ({ page }) => {
     await stubApis(page, { overpass: 'fail' });
     const overpass = trackOverpass(page);
     await gotoApp(page, '#/peta');
@@ -127,13 +127,13 @@ test.describe('Map — privacy gate, Overpass, fallbacks and geolocation', () =>
     await expect(error).toHaveAttribute('role', 'alert');
     await expect(error).toContainText('Overpass tak dapat dihubungi buat masa ini.');
     await expect(error).toContainText('Pangkalan data Overpass awam kadang-kadang sibuk');
-    expect(overpass.map((request) => new URL(request.url()).host)).toEqual(OVERPASS_HOSTS);
+    expect(overpass.map((request) => new URL(request.url()).host)).toEqual(['overpass-api.de']);
     await expect(page.getByTestId('map-results')).toHaveCount(0);
     // Local recipe ideas remain available with the honest non-search disclaimer.
     await expect(page.getByTestId('map-local-dishes')).toBeVisible();
 
     await error.getByRole('button', { name: 'Cuba lagi' }).click();
-    await expect.poll(() => overpass.length).toBe(6);
+    await expect.poll(() => overpass.length).toBe(2);
     await expect(error).toContainText('Overpass tak dapat dihubungi buat masa ini.');
     await expect(page.getByTestId('map-results')).toHaveCount(0);
   });

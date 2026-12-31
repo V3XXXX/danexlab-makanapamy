@@ -1,4 +1,5 @@
 import type { DietFilters, Food, ModeId, Recommendation, RecommendationFilters } from '@/types';
+import { dishAllowedByPreference } from './halal';
 
 export const EMPTY_DIET: DietFilters = {
   vegetarian: false,
@@ -11,12 +12,16 @@ export const EMPTY_DIET: DietFilters = {
 export const DEFAULT_FILTERS: RecommendationFilters = {
   mode: null,
   budgetMax: null,
+  budgetMin: null,
   meal: null,
   state: null,
   mood: null,
   category: null,
   diet: EMPTY_DIET,
   weather: null,
+  dietaryPreference: 'all',
+  allowReportedHalal: false,
+  cuisine: null,
 };
 
 export const MODE_BUDGET_CAPS: Partial<Record<ModeId, number>> = {
@@ -86,6 +91,9 @@ export function isEligible(food: Food, filters: RecommendationFilters): boolean 
 
   if (food.category === DRINK_CATEGORY && filters.category !== DRINK_CATEGORY) return false;
   if (filters.category && food.category !== filters.category) return false;
+  if (filters.cuisine && food.cuisine !== filters.cuisine) return false;
+  // Mandatory dietary preference is a hard filter; never relaxed to increase result count.
+  if (!dishAllowedByPreference(food, filters.dietaryPreference)) return false;
   if (filters.meal && !food.meals.includes(filters.meal)) return false;
   if (filters.state && food.state !== filters.state && !food.states.includes(filters.state)) return false;
   if (filters.mood && !food.moods.includes(filters.mood)) return false;
@@ -93,6 +101,7 @@ export function isEligible(food: Food, filters: RecommendationFilters): boolean 
 
   const cap = effectiveBudget(filters);
   if (cap != null && food.priceMin > cap) return false;
+  if (filters.budgetMin != null && food.priceMax < filters.budgetMin) return false;
 
   if (mode === 'pokai' || mode === 'student') {
     if (food.dietary.includes('contains-alcohol')) return false;
@@ -117,6 +126,9 @@ export function scoreFood(food: Food, filters: RecommendationFilters, seed = 'ma
   if (cap != null) {
     if (food.priceMax <= cap) score += 22;
     else score += 6;
+  }
+  if (filters.budgetMin != null) {
+    score += food.priceMin >= filters.budgetMin ? 10 : 2;
   }
 
   if (mode === 'pokai') {
@@ -149,7 +161,11 @@ export function scoreFood(food: Food, filters: RecommendationFilters, seed = 'ma
   }
   if (filters.mood && food.moods.includes(filters.mood)) score += 18;
   if (filters.category && food.category === filters.category) score += 14;
+  if (filters.cuisine && food.cuisine === filters.cuisine) score += 18;
   if (hasDietFilters(filters.diet)) score += 8;
+  if (filters.dietaryPreference === 'halal') {
+    if (food.dietary.includes('vegetarian-friendly') || food.dietary.includes('vegan-friendly')) score += 2;
+  }
 
   if (weather && food.weather.includes(weather)) {
     score += 12;
@@ -182,11 +198,18 @@ export function explainReasons(food: Food, filters: RecommendationFilters): stri
   if (filters.mode) reasons.push(modeReason[filters.mode] ?? 'modeGeneric');
 
   const cap = effectiveBudget(filters);
-  if (cap != null && food.priceMax <= cap) reasons.push('budgetFit');
+  if (
+    cap != null
+    && food.priceMax <= cap
+    && (filters.budgetMin == null || food.priceMin >= filters.budgetMin)
+  ) reasons.push('budgetFit');
   if (filters.meal && food.meals.includes(filters.meal)) reasons.push('mealMatch');
   if (filters.state && (food.state === filters.state || food.states.includes(filters.state))) reasons.push('stateMatch');
   if (filters.mood && food.moods.includes(filters.mood)) reasons.push('moodMatch');
   if (filters.category && food.category === filters.category) reasons.push('categoryMatch');
+  if (filters.cuisine && food.cuisine === filters.cuisine) reasons.push('cuisineMatch');
+  if (filters.dietaryPreference === 'halal') reasons.push('halalPreference');
+  if (filters.dietaryPreference === 'non_halal') reasons.push('nonHalalPreference');
   if (hasDietFilters(filters.diet) && passesDiet(food, filters.diet)) reasons.push('dietMatch');
   if (filters.weather && food.weather.includes(filters.weather)) reasons.push('weatherMatch');
   if (reasons.length === 0) reasons.push('balancedPick');
@@ -276,14 +299,17 @@ export interface Relaxation {
 export function getRelaxations(filters: RecommendationFilters): Relaxation[] {
   const out: Relaxation[] = [];
   if (filters.mode) out.push({ key: 'mode', filters: { ...filters, mode: null } });
-  if (filters.budgetMax != null && !(filters.mode && filters.mode in MODE_BUDGET_CAPS)) {
-    out.push({ key: 'budget', filters: { ...filters, budgetMax: null } });
+  if (filters.budgetMin != null || (filters.budgetMax != null && !(filters.mode && filters.mode in MODE_BUDGET_CAPS))) {
+    out.push({ key: 'budget', filters: { ...filters, budgetMax: null, budgetMin: null } });
   }
   if (filters.meal) out.push({ key: 'meal', filters: { ...filters, meal: null } });
   if (filters.state) out.push({ key: 'state', filters: { ...filters, state: null } });
   if (filters.mood) out.push({ key: 'mood', filters: { ...filters, mood: null } });
   if (filters.category) out.push({ key: 'category', filters: { ...filters, category: null } });
+  if (filters.cuisine) out.push({ key: 'cuisine', filters: { ...filters, cuisine: null } });
   if (hasDietFilters(filters.diet)) out.push({ key: 'diet', filters: { ...filters, diet: EMPTY_DIET } });
+  // Dietary preference (halal/non-halal) is intentionally NOT relaxable here; the UI asks the
+  // user to change it in settings/dietary control with explicit understanding.
   return out;
 }
 
@@ -291,11 +317,12 @@ export function getRelaxations(filters: RecommendationFilters): Relaxation[] {
 export function activeFilterKeys(filters: RecommendationFilters): string[] {
   const keys: string[] = [];
   if (filters.mode) keys.push('mode');
-  if (filters.budgetMax != null) keys.push('budget');
+  if (filters.budgetMax != null || filters.budgetMin != null) keys.push('budget');
   if (filters.meal) keys.push('meal');
   if (filters.state) keys.push('state');
   if (filters.mood) keys.push('mood');
   if (filters.category) keys.push('category');
+  if (filters.cuisine) keys.push('cuisine');
   if (filters.diet.vegetarian) keys.push('vegetarian');
   if (filters.diet.vegan) keys.push('vegan');
   if (filters.diet.noPork) keys.push('noPork');

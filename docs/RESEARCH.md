@@ -25,11 +25,21 @@ Sources: <https://open-meteo.com/en/terms>, <https://open-meteo.com/en/docs>, li
 Sources: <https://wiki.openstreetmap.org/wiki/Overpass_API>, OSM copyright <https://www.openstreetmap.org/copyright>.
 
 - Public Overpass instances are **best-effort and rate-limited**; OSM wiki asks clients to use POST, keep queries small, set timeouts, identify the app, and never auto-poll. Data © OpenStreetMap contributors, **ODbL**; attribution shown.
-- No key or account. CORS is enabled by the main instances, but availability varies — hence fallback endpoints and a curated offline list.
-- Query shape (bounded, around point, 3 km default):
-  `[out:json][timeout:12];nwr["amenity"~"restaurant|fast_food|cafe|food_court|hawker_stall"](around:RADIUS,LAT,LON);out center tags 40;` (with radius cap and result cap).
-- Endpoints tried in order: `https://overpass-api.de/api/interpreter`, `https://overpass.kumi.systems/api/interpreter`, `https://maps.mail.ru/osm/tools/overpass/api/interpreter`.
-- Implementation: 12 s timeout per endpoint, 10 min cache keyed on 2-dp coordinates + radius, 10 s minimum retry guard, string sanitisation/length caps, graceful fallback to cached data, then to a small static list of well-known areas with an honest banner. Nearby results are never invented.
+- No key or account. CORS is enabled by the main endpoint, but availability varies.
+- **v0.2 decision (single endpoint, no mirror rotation):** only `https://overpass-api.de/api/interpreter` is used. This follows the owner requirement for a single endpoint and avoids surprising third-party hosts in the CSP/service worker.
+- Query shape (bounded POST, around point, 3 km default, 500–10000 m clamp, 60 result cap): `[out:json][timeout:12];` with `nwr["amenity"~"restaurant|fast_food|cafe|food_court|hawker_stall|ice_cream"](around:RADIUS,LAT,LON);` and `nwr["shop"~"bakery|pastry|confectionery|ice_cream"](around:RADIUS,LAT,LON);` then `out center tags 60;`.
+- Implementation: 12 s timeout, 10 min cache keyed on 2-dp coordinates + radius, throttle/in-flight dedupe, dedupe by OSM id and normalised name+coarse location, brand and dietary status only from actual OSM tags (`diet:halal=yes` = community-reported `reported_halal`, `diet:halal=no` = `non_halal`, otherwise `unknown`), string sanitisation/length caps. Cached data is returned with a stale flag when offline and labelled as stale cache in the UI, never as live. Failure shows a calm error with Google Maps search fallback and manual retry; nearby results are never invented.
+
+## 3b. Nominatim reverse geocoding (v0.2)
+
+- Endpoint: `https://nominatim.openstreetmap.org/reverse` with `format=jsonv2&lat=&lon=&zoom=14&addressdetails=1&accept-language=ms,en`.
+- Only called **after an explicit “use current location” click** succeeds; coordinates rounded to 2 decimal places; no autocomplete or search; identifying User-Agent; response cached 30 days (`geocode.reverse`, max 20 entries).
+- Public Nominatim usage policy: max 1 request/second, no heavy use, attribution required. The app makes at most one request per explicit GPS fix and falls back to a generic “Lokasi semasa” label if unavailable.
+
+## 3c. Google Maps links and Google Places (v0.2)
+
+- **Official keyless Google Maps URLs** are used for search (`https://www.google.com/maps/search/?api=1&query=...`) and directions (`https://www.google.com/maps/dir/?api=1&destination=lat,lon`). They open Google Maps in a new tab only when the user clicks; the app makes no request to Google itself and needs no API key. Coordinates use 2-dp precision; queries fall back to a `Malaysia` scope when no location is stored.
+- **Google Places API is intentionally NOT integrated.** It requires a Google Cloud billing account and API key, conflicting with the RM0 rule. `src/lib/placeProviders.ts` keeps a disabled adapter (`GOOGLE_PLACES_ENABLED = false`); enabling it requires explicit owner approval and a paid budget decision.
 
 ## 4. Wikimedia Commons (food photography)
 

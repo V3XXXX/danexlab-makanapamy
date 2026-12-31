@@ -1,144 +1,203 @@
 # Architecture — MakanApaMY
 
+_Updated for v0.2.0 (location-first, dual-mode, single Overpass endpoint, Google Maps URL hybrid)._
+
 ## 1. Overview
 
-MakanApaMY is a **client-only static PWA**. All product logic, data, and assets ship in the built bundle. External network calls are limited to three optional, keyless, CORS-enabled public services:
+MakanApaMY is a **client-only static PWA**. All product logic, data and assets ship in the built bundle. External network calls are limited to free, keyless, CORS-enabled public services:
 
 ```text
 Browser (React SPA, hash routes)
-├── Local JSON catalogue (src/data/foods.json, bundled) ──► deterministic engine
-├── LocalStorage (danex.makanapamy.v1.*) ──► prefs / favourites / passport / caches
-├── Service Worker ──► precache app shell + runtime cache
-├── Open-Meteo ──► current weather (lat/lon or chosen city), 20-min cache, fallback manual weather
-├── Wikimedia Commons assets ──► downloaded at build/prep time (not runtime); credits bundled
-├── Overpass API ──► nearby eateries (explicit permission), 10-min cache, endpoint rotation, offline fallback
-└── OSM tile servers ──► Leaflet map tiles, required attribution
+├── Local JSON catalogue (src/data/foods.json, 203 dishes) ──► deterministic dish engine
+├── Local town list (src/data/locations.ts, ~47 towns)      ──► manual coarse location
+├── LocalStorage (danex.makanapamy.v1.*)
+│     onboarding.v2 · location.v2 · dietaryPreference.v2 · allowReportedHalal.v2
+│     favourites · passport · savedPlaces.v2 · weather/places/geocode caches
+├── Service Worker ──► precache app shell + local assets; APIs strictly network-only
+├── Browser Geolocation (permission, explicit click only) ──► coordinates rounded to 2 d.p.
+├── Open-Meteo ──► weather widget (optional, 20-min cache, manual fallback)
+├── Nominatim ──► reverse geocode after explicit GPS fix only (30-day cache, no autocomplete)
+├── Overpass API (single endpoint overpass-api.de) ──► real nearby establishments
+├── OSM tile servers ──► Leaflet map tiles on /peta (required attribution)
+└── Official Google Maps URLs (navigation only, on click) ──► search + directions
 ```
 
-No backend, no database, no API keys, no analytics.
+No backend, no database, no API keys, no analytics, no runtime AI. **Google Places is not called** (`GOOGLE_PLACES_ENABLED = false`) because it requires a paid billing account and conflicts with RM0.
 
 ## 2. Stack decisions
 
 | Layer | Choice | Why |
 | --- | --- | --- |
 | Build | Vite 8 + React 19 + TypeScript strict | Fast static build, top-level `base: './'` support |
-| Styling | Tailwind CSS 4 (`@tailwindcss/vite`) + CSS variables | Tokenised DanexLab palette, easy dark/light themes |
+| Styling | Tailwind CSS 4 (`@tailwindcss/vite`) + CSS variables | Tokenised DanexLab palette, light/dark themes |
 | Icons | Lucide React | Lightweight, tree-shaken, consistent |
-| Motion | `motion` (Motion for React) | Roulette and reveal choreography, respects reduced motion |
-| Routing | `react-router-dom` HashRouter | Static/subpath/offline-safe deep links |
-| Maps | Leaflet 1.9 + OSM raster tiles | No key, open data, mature |
+| Motion | `motion` (Motion for React) | Roulette/reveal choreography, respects reduced motion |
+| Routing | `react-router-dom` HashRouter | Static/subpath/offline-safe deep links; old routes preserved |
+| Maps | Leaflet 1.9 + OSM raster tiles (legacy `/peta` view) | No key, open data, mature |
 | PWA | vite-plugin-pwa (injectManifest) + custom `src/sw.ts` | Precached hashed assets, runtime caching, offline shell |
-| Tests | Vitest + Testing Library + Playwright (Chrome channel) | Unit, integration, real-browser E2E |
-| Assets | Sharp + Node scripts | WebP conversion, icon generation, audits |
+| Tests | Vitest + Testing Library + Playwright (Chrome) | Unit, integration, real-browser E2E |
+| Assets | Sharp + Node scripts | WebP conversion, icon generation, audits, screenshots |
 
-## 3. Directory layout
+## 3. Routes and navigation
 
-```text
-.
-├── .github/workflows/ci.yml, pages.yml           # CI; Pages deploy is manual-dispatch/owner-gated
-├── .opencode/agents/*.md                         # project-local Danex agents
-├── .opencode/skills/                             # project-local audit skills
-├── docs/                                         # research, design, credits, QA, release checklist
-├── docs_dev/                                     # planning + progress checkpoints
-├── public/                                       # fonts, food images, icons, manifest assets
-├── scripts/                                      # fetch-images, prepare-data, icons, audits, screenshots
-├── src/
-│   ├── components/                               # brand, layout, cards, roulette, share card, map
-│   ├── data/                                     # foods.json + typed accessors + static options
-│   ├── lib/                                      # engine, mode presets, i18n, weather, places, storage, format
-│   ├── pages/                                    # Home, Catalog, MapPage, Favourites, Passport, About
-│   ├── sw.ts                                     # injectManifest service worker
-│   ├── App.tsx, main.tsx, index.css
-├── tests/                                        # unit/integration + e2e + fixtures
-└── ...
-```
+| Route | Page | Primary nav? |
+| --- | --- | --- |
+| `#/` | Home — onboarding gate, mode A dish / mode B place | Yes: Utama / Home |
+| `#/katalog` | Catalogue (203 dishes, search/filter/sort/paginate) | Yes: Jelajah / Explore |
+| `#/berdekatan` | Nearby — real establishment discovery (Overpass) | Yes: Berdekatan / Nearby |
+| `#/simpanan` | Saved favourites + saved places | Yes: Simpanan / Saved |
+| `#/peta` | Legacy Leaflet map with nearby search | Secondary “More” |
+| `#/pasport` | Food Passport | Secondary “More” |
+| `#/tetapan` | Settings — location, dietary, local data, privacy | Secondary “More” |
+| `#/tentang` | About, credits, AI disclosure | Secondary “More” |
+| `*` | Bilingual 404 | — |
+
+Mobile has a four-item bottom nav; secondary destinations and language/theme toggles live in the menu. First visit anywhere shows the two-step onboarding gate (`onboarding.v2`), re-openable via Settings → reset onboarding.
 
 ## 4. Data model
 
+### Food (dish catalogue)
+
 ```ts
-type Lang = 'ms' | 'en';
-type Meal = 'sarapan' | 'tengah_hari' | 'malam' | 'snek' | 'lewat_malam';
-type WeatherTag = 'hujan' | 'panas' | 'sejuk';
-type Mood = 'pedas' | 'berkuah' | 'rangup' | 'manis' | 'sihat' | 'berat' | 'ringan' | 'tradisional';
-type DietaryTag = 'vegetarian-friendly' | 'vegan-friendly' | 'contains-pork' | 'contains-beef' | 'contains-seafood' | 'contains-egg' | 'contains-dairy' | 'spicy' | 'no-beef' | 'no-pork' | 'grilled' | 'fried' | 'soup';
+type Cuisine = 'malaysia' | 'fast_food' | 'italian' | 'western' | 'japanese' | 'korean' | 'chinese' | 'thai'
+  | 'indonesian' | 'vietnamese' | 'middle_eastern' | 'indian' | 'cafe' | 'bakery' | 'dessert';
+type HalalGuidance = 'no_non_halal_ingredients' | 'contains_non_halal' | 'variable' | 'unknown';
+type DietaryPreference = 'halal' | 'non_halal' | 'all';
 
 interface Food {
   id: string; nameMs: string; nameEn: string; descMs: string; descEn: string;
-  state: string;                      // primary association or 'Seluruh Malaysia'
-  states: string[];                   // filterable associations ('*' = nationwide)
+  state: string; states: string[];            // 'Seluruh Malaysia' + '*' for nationwide
   category: Category; priceMin: number; priceMax: number; // estimated MYR
   meals: Meal[]; weather: WeatherTag[]; moods: Mood[]; dietary: DietaryTag[];
+  cuisine: Cuisine;                            // existing v0.1 dishes default 'malaysia'
+  halalGuidance?: HalalGuidance;               // derived when absent (pork/wild-boar/alcohol → contains_non_halal)
   image: string; imageAlt: string;
   imageCredit: { author: string; license: string; licenseUrl: string; sourceUrl: string; via: 'Wikimedia Commons' };
   sources: { label: string; url: string }[];
-  community: string[];                // e.g. ['Melayu'], ['Cina','Peranakan']
-  spice?: 0|1|2|3; warmth?: 0|1|2|3;  // engine signals
+  community: string[]; spice?: 0|1|2|3; warmth?: 0|1|2|3;
 }
 ```
 
-`foods.json` is validated by `npm run audit:data` (count, uniqueness, schema, valid states/meals/dietary, prices positive and ordered, attribution complete, local image exists, sources present).
+Current catalogue: **203 dishes** across 15 cuisines: 167 Malaysian (incl. vegetarian bowl) + 36 international/fast-food/café/bakery/dessert. Halal guidance distribution: `no_non_halal_ingredients` 162, `contains_non_halal` 21, `variable` 20. Photos: 83 Wikimedia Commons WebP + 120 fallback illustration. `npm run audit:data` validates unique IDs, bilingual copy, states, category, ordered positive prices, attribution, local images, sources, cuisine enum and halal guidance completeness/derivation; `scripts/verify-sources.mjs` validates 286 references across 272 unique URLs.
+
+### Location
+
+```ts
+type SavedLocation = {
+  source: 'gps' | 'manual';
+  label: string;              // e.g. 'Kuala Lumpur', 'George Town', reverse-geocoded area
+  lat: number; lon: number;   // rounded to 2 decimal places before storage/use
+  locationId?: string;        // manual town id
+  accuracyM?: number;         // only when source === 'gps'
+  savedAt?: number;
+};
+```
+
+Geolocation is requested only on an explicit button press. Every error path (denied, timeout, unavailable, unsupported, inaccurate) has an honest message and manual/skip alternatives. Nominatim reverse geocode runs only after a successful GPS fix with rounded coordinates and an identifying User-Agent; result cached under `geocode.reverse` for 30 days, max 20 entries.
+
+### Establishments (Overpass)
+
+```ts
+type PlaceKind = 'restaurant' | 'fast_food' | 'cafe' | 'food_court' | 'hawker_stall' | 'ice_cream' | 'bakery';
+type EstablishmentDietaryStatus = 'verified_halal' | 'reported_halal' | 'non_halal' | 'unknown';
+
+interface NearbyPlace {
+  id: string; name: string; kind: PlaceKind;
+  lat: number; lon: number;
+  cuisine?: string; brand?: string; openingHours?: string; address?: string;
+  phone?: string; website?: string;
+  dietaryStatus: EstablishmentDietaryStatus;
+  dietaryEvidence?: string;   // e.g. 'diet:halal=yes' or 'diet:halal=no'
+  cuisineTags?: string[];     // actual OSM cuisine tags only
+}
+```
+
+Dietary status is derived **only** from explicit OSM tags: `diet:halal=yes` → `reported_halal` (community-reported, never official certification), `diet:halal=no` → `non_halal`, otherwise `unknown`. No `verified_halal` entries are currently sourced. Status is never inferred from names, brands, cuisine, ethnicity or missing tags. Price/menu/open-now are absent by design.
+
+### LocalStorage keys
+
+All under prefix `danex.makanapamy.v1.`:
+
+| Key | Purpose |
+| --- | --- |
+| `onboarding.v2` | `{ completed: true, version: 2, completedAt }` |
+| `location.v2` | `SavedLocation` or null |
+| `dietaryPreference.v2` | `'halal' \| 'non_halal' \| 'all'` |
+| `allowReportedHalal.v2` | boolean, only effective in Halal mode; reset when leaving Halal |
+| `favourites`, `passport` | v0.1 saved dish ids |
+| `savedPlaces.v2` | `SavedEstablishment[]` |
+| `weather.cache`, `places.cache.*`, `geocode.reverse` | bounded API caches |
+| language/theme keys | v0.1 preferences |
 
 ## 5. Recommendation engine
 
-Pure functions in `src/lib/recommend.ts`:
+### Dish mode (`src/lib/recommend.ts`)
 
-1. **Filter** by max budget (`priceMin <= maxPrice` OR `priceMin <= budget` with `budgetFit` score; strict for modes), meal, state, mood, dietary avoidances (`no-pork` excludes `contains-pork`; `vegetarian` keeps `vegetarian-friendly`/`vegan-friendly`), category, search.
-2. **Score** remaining dishes: budget fit (does priceMin–priceMax sit comfortably inside budget), mode boost, meal match, state match, mood match, weather match, dietary confidence, small deterministic jitter seeded by `seed`.
-3. **Sort** descending score then id for stable ties. Return top matches with localised reasons.
-4. `pickRandom(pool, rng)` and roulette reel builder are deterministic with injected RNG (tests use seeded RNG; UI uses crypto-driven seed).
+1. **Hard filters (never relaxed):** dietary preference — `halal` keeps only `no_non_halal_ingredients` (plus `variable` only when `allowReportedHalal` is explicitly on; `contains_non_halal`/`unknown` excluded); `non_halal` keeps only `contains_non_halal`; `all` keeps everything. Dietary tag exclusions, meal, state and category.
+2. **Soft filters (relaxable):** budget band (`under5`, `5to10`, `10to20`, `20to40`, `free`), cuisine, mood, weather; `budgetMin` overlap check `food.priceMax < budgetMin` excludes. Empty-state relaxations are listed explicitly and keep dietary preference intact.
+3. **Scoring:** budget fit, mode boost, meal/state/mood/weather match, dietary confidence, deterministic seeded jitter. Ties broken by id.
+4. **Result invalidation:** any change to mode, dietary preference, budget, radius, cuisine or advanced filter clears the shown result; empty-state relax buttons keep the relaxed result visible.
 
-Modes are presets of `{maxPrice, meal, moods, dietary, weatherMode, label}`:
+Legacy six modes (pokai, student, baru-gaji, hujan, diet-esok, cuaca) remain available under advanced filters; weather comes from Open-Meteo with a manual fallback.
 
-| Mode | Intent | Rules |
-| --- | --- | --- |
-| `pokai` | Wallet is on life support | maxPrice ≤ RM6, filling snacks/rice/noodles, cheap fit weighted |
-| `student` | Student budget + filling + nearby campus vibes | maxPrice ≤ RM10, heavy/filling, quick, no alcohol |
-| `baru-gaji` | Payday treat | minPrice ≥ RM10 preferred, “berat”/seafood/celebratory, no budget cap |
-| `hujan` | Rainy-day comfort | soup/warm/berkuah, weather `hujan` match, hot drinks acceptable |
-| `diet-esok` | “Diet esok, hari ini balas dendam” | lighter options: `sihat`, `ringan`, vegetarian-friendly, non-fried; humorous disclaimer that it is not medical advice |
-| `cuaca` | Weather-smart | Uses detected/selected weather condition → rain/soup mode, hot → cooling/light, cool → warm |
+### Place mode and Nearby (`src/lib/placeRecommend.ts`, `src/lib/places.ts`)
 
-Weather, mode, budget, meal, state, mood and dietary filters compose; if no dish matches all strict constraints, the UI explains which constraint(s) emptied the pool and offers one-tap relaxations (never silently ignores user constraints).
+- Overpass query covers `amenity=restaurant|fast_food|cafe|food_court|hawker_stall|ice_cream` and `shop=bakery|pastry|confectionery|ice_cream` within 1/3/5/10 km (500–10000 m clamp, default 3000, limit 60).
+- Single endpoint `https://overpass-api.de/api/interpreter`, POST form body, 12 s timeout, 10 min cache keyed by rounded 2-dp coords + radius, throttle, dedupe by OSM id and normalised name + coarse location. No mirror rotation.
+- Haversine distance is approximate (UI labels it with ≈). Sorting: Recommended, Nearest, Cuisine, Dietary. Kind/cuisine filters run locally on cached results without refetching.
+- Halal mode: only `reported_halal` (after explicit opt-in) or `verified_halal`; unknown and non-halal excluded; empty state explains insufficiency, links to official JAKIM directory and offers Google Maps search. Non-Halal: only `non_halal`. All: everything with status badges.
+- Failure/empty/offline states are explicit. Offline with no cache throws without network; offline with cache returns `source: 'cache', stale: true` and the UI labels it as stale cache, never as live. Changing location or radius invalidates displayed results; refresh is manual.
+
+### Google Maps links (`src/lib/mapsLinks.ts`)
+
+- Search: `https://www.google.com/maps/search/?api=1&query=<term> [near <lat>,<lon> | Malaysia]`; coordinates rounded to 2 d.p.; `Malaysia` fallback used when no location is stored.
+- Directions: `https://www.google.com/maps/dir/?api=1&destination=<lat>,<lon>` — destination only, no origin/travel mode claims at runtime; optional `travelMode` argument exists for tests only.
+- Terms cover dish/cuisine/brand/establishment or generic `restoran`/`restaurant`. No API key, token, embedded map or Google script.
 
 ## 6. Network resilience
 
 | Service | Timeout | Cache | Fallback |
 | --- | --- | --- | --- |
-| Open-Meteo | 6s AbortController | 20 min LocalStorage per rounded coord/city; max 12 entries | Manual weather selector (Hujan/Panas/Sejuk) + cached reading + explainer |
-| Overpass | 12s per endpoint | 10 min LocalStorage per rounded 2-dp location + radius; 2 MB cap | Rotate 3 endpoints, then cached result, then curated “contoh kawasan” static list + error explainer |
-| OSM tiles | browser | SW stale-while-revalidate limited cache | App + nearby list still usable; map shows graceful tile error note |
+| Open-Meteo | 6 s AbortController | 20 min per rounded coord/city, max 12 entries | Manual weather selector + cached reading + explainer |
+| Overpass (single endpoint) | 12 s | 10 min per rounded 2-dp location + radius | In-memory session reuse + LocalStorage cache (labelled, stale-labelled when offline) + calm error with Google Maps search fallback and manual retry; no mirror rotation |
+| Nominatim reverse geocode | 8 s | 30 days, max 20 entries | GPS coordinates remain usable with generic “Lokasi semasa” label and manual override |
+| OSM tiles | browser | SW stale-while-revalidate bounded cache | App + nearby list remain usable; map shows graceful tile error note |
 
-Throttling: in-flight dedupe + minimum interval between identical calls; user-triggered only (no background polling).
+Throttling: in-flight dedupe, user-triggered only, no background polling.
 
 ## 7. Privacy and security
 
-- Coordinates never leave the browser except to `api.open-meteo.com` (rounded to 2 dp before weather request) and Overpass query (rounded to 2 dp) for nearby places.
-- No third-party scripts, no analytics, no cookies, no fingerprinting.
-- Share card generated fully client-side on Canvas; Web Share only on explicit click.
-- Content Security Policy meta is injected into the production build by `cspPlugin()` in `vite.config.ts` (and the service worker `src/sw.ts` handling is scoped): allows only self, Open-Meteo, Overpass instances and OSM tiles; `img-src` self/data/blob/tiles; `connect-src` limited. It ships as a meta tag because GitHub Pages cannot set response headers.
-- All user-supplied search text rendered as text (React escaping); no `dangerouslySetInnerHTML` on remote data. Overpass names sanitised and length-capped.
-- External links use `rel="noopener noreferrer"`.
+- Coordinates never leave the browser except to Open-Meteo (2 dp), Overpass (2 dp) and Nominatim (2 dp, explicit GPS action only). Raw GPS precision is never stored.
+- No third-party scripts, analytics, cookies or fingerprinting.
+- Google Maps is opened only by user link clicks; no request to Google from the app itself. Google Places stays disabled.
+- Share card is generated client-side on Canvas; Web Share only on explicit click.
+- Production CSP is injected by `cspPlugin()` in `vite.config.ts`: `default-src 'self'`; `connect-src 'self' https://api.open-meteo.com https://overpass-api.de https://nominatim.openstreetmap.org`; `img-src 'self' data: blob: https://tile.openstreetmap.org`; no objects, frames or form actions.
+- Untrusted data: React escaping throughout; no `dangerouslySetInnerHTML` on remote data; Overpass names sanitised and length-capped; external links use `rel="noopener noreferrer"`.
+- No secrets, `.env` files or API keys; `npm run audit:repo` gates this.
 
 ## 8. PWA strategy
 
-- `vite-plugin-pwa` `injectManifest` with `src/sw.ts`: precache all built assets, local food images (up to sensible limit), fonts, icons, `index.html`.
-- Navigation fallback to cached `index.html`; runtime cache-first for same-origin images/fonts; network-only for APIs (app handles offline), separate bounded cache for OSM tiles.
-- `registerType: 'prompt'` with manual registration in `src/lib/pwa.ts` (`./sw.js`, scope `./`) and an in-app update prompt; manifest `start_url: './'`, `scope: './'`, relative icons. PWA works under subpath.
+- `vite-plugin-pwa` `injectManifest` with `src/sw.ts`: precaches built assets, local food images, fonts and icons (125 entries at v0.2).
+- Navigation fallback to cached `index.html`; same-origin static assets cache-first; OSM tiles in a separate bounded cache; Open-Meteo, Overpass and Nominatim are strictly NetworkOnly in the SW so stale API data is never replayed silently.
+- `registerType: 'prompt'` with manual registration in `src/lib/pwa.ts` (`./sw.js`, scope `./`); manifest `start_url: './'`, relative icons; works under subpath.
 
 ## 9. Deployment
 
-- `vite build` → static `dist/` (base `./`). Any static host subpath can serve it.
-- `.github/workflows/ci.yml`: install, typecheck, lint, test, build, data/image audits, Playwright E2E, upload artifact.
-- `.github/workflows/pages.yml`: manual `workflow_dispatch` only (owner-gated), runs `npm run verify`, uses `actions/configure-pages`, `actions/upload-pages-artifact` and `actions/deploy-pages` with `pages: write` and `id-token: write` permissions. Not executed here.
-- Subpath test: serve `dist` at `/danexlab-makanapamy/` and verify assets, hash routes, PWA manifest/SW, no 404s.
+- `vite build` → static `dist/` (base `./`). Works at any static subpath.
+- `.github/workflows/ci.yml`: install, verify (typecheck, lint, tests, build, audits), Playwright E2E against subpath build.
+- `.github/workflows/pages.yml`: manual `workflow_dispatch` only (owner-gated).
+- v0.1.0-rc.1 is live at <https://v3xxxx.github.io/danexlab-makanapamy/>. v0.2.0 is local-only on branch `feature/v0.2-location-first` pending owner approval.
 
 ## 10. Risks & mitigations
 
 | Risk | Mitigation |
 | --- | --- |
-| Commons photo mismatch or bad licence | Strict extmetadata licence allow-list, search query tuning, manual contact-sheet review, neutral fallback illustration, full credits |
-| Overpass public instances slow/down/CORS-blocked | 3 endpoints, short bounded query, cache, curated fallback list, honest UI message |
+| Halal status misread as certification | Conservative dish guidance, explicit labels, `reported_halal` evidence shown, never infer status, JAKIM link, exclude variable recipes in strict mode |
+| Overpass endpoint rate-limited or down | Single bounded POST query, 12 s timeout, 10 min cache, manual retry, Google Maps fallback, honest error; no silent mirror rotation |
+| Nominatim usage policy | Explicit GPS action only, no autocomplete/search, rounded coords, 30-day cache, max 20 entries, identifying User-Agent, fallback label |
+| Google Places expectations | Disabled by default and documented; only official keyless Maps URLs used; no key/billing |
+| Commons photo mismatch or bad licence | Strict licence allow-list, audit scripts, neutral fallback illustration, full credits |
 | Weather API blocked | Manual weather override + cache + clear error |
-| 100+ images inflate build | 960px source → 800×600 WebP q72, lazy loading, low-quality placeholder background colour |
-| Dataset claims overreach | Estimate labels, non-certification note, source links, review pass |
+| Dataset claims overreach | Estimate labels, non-certification notes, variable-recipe flags, source links, audit script |
 | Font licensing | Fontsource OFL packages, notices included |
+| Stale data shown as live | SW NetworkOnly for APIs; cache source + stale flag displayed; offline refresh explicitly labelled |

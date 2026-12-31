@@ -11,6 +11,8 @@ const MapPage = lazy(() => import('@/pages/MapPage'));
 const FavouritesPage = lazy(() => import('@/pages/FavouritesPage'));
 const PassportPage = lazy(() => import('@/pages/PassportPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
+const NearbyPage = lazy(() => import('@/pages/NearbyPage'));
+const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 function PageLoading() {
@@ -37,7 +39,9 @@ export function App() {
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="katalog" element={withSuspense(<CataloguePage />)} />
+            <Route path="berdekatan" element={withSuspense(<NearbyPage />)} />
             <Route path="peta" element={withSuspense(<MapPage />)} />
+            <Route path="tetapan" element={withSuspense(<SettingsPage />)} />
             <Route path="simpanan" element={withSuspense(<FavouritesPage />)} />
             <Route path="pasport" element={withSuspense(<PassportPage />)} />
             <Route path="tentang" element={withSuspense(<AboutPage />)} />

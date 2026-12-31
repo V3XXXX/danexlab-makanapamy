@@ -94,3 +94,27 @@ export function renderWithProviders(ui: ReactElement, options: { route?: string 
 export function seedLanguage(lang: 'ms' | 'en'): void {
   seedStorage({ [STORAGE_KEYS.lang]: lang });
 }
+
+export const SAMPLE_LOCATION = {
+  source: 'manual' as const,
+  label: 'Kuala Lumpur',
+  lat: 3.14,
+  lon: 101.69,
+  state: 'kuala_lumpur' as const,
+  locationId: 'kuala-lumpur',
+  savedAt: 1_700_000_000_000,
+};
+
+/** Seed a completed v0.2 onboarding so full-app tests bypass the first-visit flow. */
+export function seedOnboarding(options: {
+  location?: typeof SAMPLE_LOCATION | null;
+  preference?: 'halal' | 'non_halal' | 'all';
+  allowReportedHalal?: boolean;
+} = {}): void {
+  seedStorage({
+    [STORAGE_KEYS.onboarding]: { completed: true, version: 2, completedAt: 1_700_000_000_000 },
+    [STORAGE_KEYS.dietaryPreference]: options.preference ?? 'all',
+    [STORAGE_KEYS.allowReportedHalal]: options.allowReportedHalal ?? false,
+    ...(options.location ? { [STORAGE_KEYS.location]: options.location } : {}),
+  });
+}

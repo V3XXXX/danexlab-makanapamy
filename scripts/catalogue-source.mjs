@@ -10,7 +10,8 @@ import { LAUK } from './catalogue/04-lauk.mjs';
 import { BORNEO } from './catalogue/05-sabah-sarawak.mjs';
 import { SNEK_KUIH } from './catalogue/06-snek-kuih.mjs';
 import { MINUMAN } from './catalogue/07-minuman.mjs';
+import { ANTARABANGSA } from './catalogue/08-antarabangsa.mjs';
 
 export { STATES } from './catalogue/helpers.mjs';
 
-export const DISHES = [...NASI, ...MI, ...ROTI_INDIA, ...LAUK, ...BORNEO, ...SNEK_KUIH, ...MINUMAN];
+export const DISHES = [...NASI, ...MI, ...ROTI_INDIA, ...LAUK, ...BORNEO, ...SNEK_KUIH, ...MINUMAN, ...ANTARABANGSA];

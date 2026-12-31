@@ -26,8 +26,10 @@ describe('CataloguePage', () => {
     expect(resultCounts()).toEqual({ shown: 24, total: FOODS.length });
     expect(cardCount()).toBe(24);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(COPY.ms['catalog.title']);
-    expect(screen.getByText('83 foto')).toBeInTheDocument();
-    expect(screen.getByText('83 ilustrasi')).toBeInTheDocument();
+    const photoCount = FOODS.filter((food) => food.image !== 'food/fallback.svg').length;
+    const fallbackCount = FOODS.length - photoCount;
+    expect(screen.getByText(`${photoCount} foto`)).toBeInTheDocument();
+    expect(screen.getByText(`${fallbackCount} ilustrasi`)).toBeInTheDocument();
 
     await user.click(screen.getByTestId('catalog-load-more'));
     expect(resultCounts()).toEqual({ shown: 48, total: FOODS.length });
@@ -200,7 +202,7 @@ describe('CataloguePage', () => {
     renderPage(<CataloguePage />, { route: '/katalog', path: '/katalog' });
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(COPY.en['catalog.title']);
     expect(resultCounts()).toEqual({ shown: 24, total: FOODS.length });
-    expect(screen.getByTestId('catalog-results')).toHaveTextContent('24 of 166 dishes');
+    expect(screen.getByTestId('catalog-results')).toHaveTextContent(`24 of ${FOODS.length} dishes`);
 
     const search = screen.getByRole('searchbox', { name: 'Search dishes' });
     await user.type(search, 'coconut');

@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Food, Lang, Theme } from '@/types';
+import type { DietaryPreference, Food, Lang, SavedEstablishment, Theme } from '@/types';
 import { COPY, foodName, otherLang, t as translate, type CopyKey } from '@/lib/i18n';
 import { STORAGE_KEYS, readJson, readStringSet, writeJson } from '@/lib/storage';
 import { getFood } from '@/data/foods';
+import { readSavedLocation, writeSavedLocation, type SavedLocation } from '@/lib/location';
 
 export interface AppContextValue {
   lang: Lang;
@@ -19,6 +20,42 @@ export interface AppContextValue {
   hasTried: (id: string) => boolean;
   toggleTried: (id: string) => boolean;
   showToast: (message: string) => void;
+  /** True once the user has completed (or explicitly skipped) location + dietary onboarding. */
+  onboardingComplete: boolean;
+  location: SavedLocation | null;
+  dietaryPreference: DietaryPreference;
+  allowReportedHalal: boolean;
+  savedPlaces: SavedEstablishment[];
+  completeOnboarding: (location: SavedLocation | null, preference: DietaryPreference, allowReportedHalal: boolean) => void;
+  setLocation: (location: SavedLocation | null) => void;
+  setDietaryPreference: (preference: DietaryPreference) => void;
+  setAllowReportedHalal: (allow: boolean) => void;
+  toggleSavedPlace: (place: SavedEstablishment) => boolean;
+  resetOnboarding: () => void;
+  clearSavedFoods: () => void;
+  clearSavedPlaces: () => void;
+}
+
+function readDietaryPreference(): DietaryPreference {
+  const raw = readJson<unknown>(STORAGE_KEYS.dietaryPreference, 'all');
+  return raw === 'halal' || raw === 'non_halal' ? raw : 'all';
+}
+
+function readOnboardingComplete(): boolean {
+  const raw = readJson<unknown>(STORAGE_KEYS.onboarding, null);
+  return Boolean(raw && typeof raw === 'object' && (raw as { completed?: unknown }).completed === true);
+}
+
+function readSavedPlaces(): SavedEstablishment[] {
+  const raw = readJson<unknown>(STORAGE_KEYS.savedPlaces, []);
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((item): item is SavedEstablishment => Boolean(
+    item && typeof item === 'object'
+    && typeof (item as SavedEstablishment).id === 'string'
+    && typeof (item as SavedEstablishment).name === 'string'
+    && typeof (item as SavedEstablishment).lat === 'number'
+    && typeof (item as SavedEstablishment).lon === 'number',
+  ));
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -46,6 +83,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [passport, setPassport] = useState<string[]>(() => readStringSet(STORAGE_KEYS.passport));
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [onboardingComplete, setOnboardingComplete] = useState<boolean>(readOnboardingComplete);
+  const [location, setLocationState] = useState<SavedLocation | null>(readSavedLocation);
+  const [dietaryPreference, setDietaryPreferenceState] = useState<DietaryPreference>(readDietaryPreference);
+  const [allowReportedHalal, setAllowReportedHalalState] = useState<boolean>(() => readJson<unknown>(STORAGE_KEYS.allowReportedHalal, false) === true);
+  const [savedPlaces, setSavedPlaces] = useState<SavedEstablishment[]>(readSavedPlaces);
 
   const t = useCallback(
     (key: CopyKey, params?: Record<string, string | number>) => translate(lang, key, params),
@@ -109,13 +151,76 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [passport, lang, showToast],
   );
 
+  const setLocation = useCallback((next: SavedLocation | null) => {
+    setLocationState(next);
+    writeSavedLocation(next);
+  }, []);
+
+  const setDietaryPreference = useCallback((next: DietaryPreference) => {
+    setDietaryPreferenceState(next);
+    writeJson(STORAGE_KEYS.dietaryPreference, next);
+  }, []);
+
+  const setAllowReportedHalal = useCallback((allow: boolean) => {
+    setAllowReportedHalalState(allow);
+    writeJson(STORAGE_KEYS.allowReportedHalal, allow);
+  }, []);
+
+  const completeOnboarding = useCallback((nextLocation: SavedLocation | null, preference: DietaryPreference, allowReported: boolean) => {
+    writeJson(STORAGE_KEYS.onboarding, { completed: true, version: 2, completedAt: Date.now() });
+    setLocation(nextLocation);
+    setDietaryPreference(preference);
+    setAllowReportedHalal(allowReported);
+    setOnboardingComplete(true);
+  }, [setAllowReportedHalal, setDietaryPreference, setLocation]);
+
+  const toggleSavedPlace = useCallback((place: SavedEstablishment) => {
+    const exists = savedPlaces.some((item) => item.id === place.id);
+    const next = exists ? savedPlaces.filter((item) => item.id !== place.id) : [...savedPlaces, place];
+    setSavedPlaces(next);
+    writeJson(STORAGE_KEYS.savedPlaces, next);
+    showToast(exists ? `${place.name} dibuang.` : `${place.name} disimpan.`);
+    return !exists;
+  }, [savedPlaces, showToast]);
+
+  const resetOnboarding = useCallback(() => {
+    writeJson(STORAGE_KEYS.onboarding, null);
+    writeJson(STORAGE_KEYS.dietaryPreference, 'all');
+    writeJson(STORAGE_KEYS.allowReportedHalal, false);
+    writeSavedLocation(null);
+    setOnboardingComplete(false);
+    setLocationState(null);
+    setDietaryPreferenceState('all');
+    setAllowReportedHalalState(false);
+  }, []);
+
+  const clearSavedFoods = useCallback(() => {
+    setFavourites([]);
+    setPassport([]);
+    writeJson(STORAGE_KEYS.favourites, []);
+    writeJson(STORAGE_KEYS.passport, []);
+  }, []);
+
+  const clearSavedPlaces = useCallback(() => {
+    setSavedPlaces([]);
+    writeJson(STORAGE_KEYS.savedPlaces, []);
+  }, []);
+
   const value = useMemo<AppContextValue>(
     () => ({
       lang, setLang, toggleLang, t, theme, toggleTheme,
       favourites, isFavourite, toggleFavourite,
       passport, hasTried, toggleTried, showToast,
+      onboardingComplete, location, dietaryPreference, allowReportedHalal, savedPlaces,
+      completeOnboarding, setLocation, setDietaryPreference, setAllowReportedHalal, toggleSavedPlace,
+      resetOnboarding, clearSavedFoods, clearSavedPlaces,
     }),
-    [lang, setLang, toggleLang, t, theme, toggleTheme, favourites, isFavourite, toggleFavourite, passport, hasTried, toggleTried, showToast],
+    [
+      lang, setLang, toggleLang, t, theme, toggleTheme, favourites, isFavourite, toggleFavourite,
+      passport, hasTried, toggleTried, showToast, onboardingComplete, location, dietaryPreference,
+      allowReportedHalal, savedPlaces, completeOnboarding, setLocation, setDietaryPreference,
+      setAllowReportedHalal, toggleSavedPlace, resetOnboarding, clearSavedFoods, clearSavedPlaces,
+    ],
   );
 
   return (

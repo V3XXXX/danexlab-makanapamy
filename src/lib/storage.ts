@@ -9,6 +9,12 @@ export const STORAGE_KEYS = {
   weatherLastCity: 'weather.lastCity',
   mapLastArea: 'map.lastArea',
   installDismissed: 'install.dismissed',
+  onboarding: 'onboarding.v2',
+  location: 'location.v2',
+  dietaryPreference: 'dietaryPreference.v2',
+  allowReportedHalal: 'allowReportedHalal.v2',
+  savedPlaces: 'savedPlaces.v2',
+  reverseGeocode: 'geocode.reverse',
 } as const;
 
 export function storageKey(key: string): string {

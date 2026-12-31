@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
-  Bookmark, BookmarkCheck, Check, Info, RotateCcw, Share2, Sparkles, Stamp,
+  Bookmark, BookmarkCheck, Check, ExternalLink, Info, RotateCcw, Share2, Sparkles, Stamp,
 } from 'lucide-react';
 import type { ModeId } from '@/types';
 import type { PickResult } from '@/lib/recommend';
 import { useApp } from '@/context/AppContext';
 import {
-  CATEGORY_LABELS, DIETARY_LABELS, MODE_COPY, WEATHER_LABELS, foodDesc, foodName, reasonKey, stateLabel,
+  CATEGORY_LABELS, CUISINE_LABELS, DIETARY_LABELS, MODE_COPY, WEATHER_LABELS, foodDesc, foodName, reasonKey, stateLabel,
 } from '@/lib/i18n';
+import { HALAL_GUIDANCE_LABELS, dishHalalGuidance } from '@/lib/halal';
 import { formatMYR } from '@/lib/format';
 import { ShareCardModal } from '@/components/ShareCardModal';
 import { WeatherIcon } from '@/components/WeatherWidget';
@@ -18,9 +19,11 @@ interface RecommendationCardProps {
   mode: ModeId | null;
   onReroll: () => void;
   onDetails: () => void;
+  /** Official Google Maps search URL for this dish, made location-aware when a location exists. */
+  googleMapsUrl?: string;
 }
 
-export function RecommendationCard({ result, mode, onReroll, onDetails }: RecommendationCardProps) {
+export function RecommendationCard({ result, mode, onReroll, onDetails, googleMapsUrl }: RecommendationCardProps) {
   const { t, lang, isFavourite, toggleFavourite, hasTried, toggleTried } = useApp();
   const [shareOpen, setShareOpen] = useState(false);
   const reduce = useReducedMotion();
@@ -98,11 +101,17 @@ export function RecommendationCard({ result, mode, onReroll, onDetails }: Recomm
 
             <div className="mt-4 flex flex-wrap items-center gap-1.5">
               <span className="tag tag-lime">{stateLabel(food.state, lang)}</span>
+              <span className="tag">{CUISINE_LABELS[food.cuisine][lang]}</span>
               {otherStates.slice(0, 2).map((state) => (
                 <span key={state} className="tag">{stateLabel(state, lang)}</span>
               ))}
               {modeCopy ? <span className="tag">{modeCopy.title}</span> : null}
             </div>
+
+            <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--c-muted)]" data-testid="dish-halal-guidance">
+              <span className="tag">{HALAL_GUIDANCE_LABELS[dishHalalGuidance(food)][lang]}</span>
+              <span>{t('how.disclaimer')}</span>
+            </p>
 
             <div className="mt-5 rounded-lg border-2 border-[var(--c-line)] bg-[var(--c-surface-2)] p-4">
               <h3 className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
@@ -150,6 +159,18 @@ export function RecommendationCard({ result, mode, onReroll, onDetails }: Recomm
                 <Share2 size={16} aria-hidden="true" />
                 {t('result.share')}
               </button>
+              {googleMapsUrl ? (
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost btn-sm"
+                  data-testid="dish-gmaps-search"
+                >
+                  <ExternalLink size={15} aria-hidden="true" />
+                  {t('h2.ctaGmaps')}
+                </a>
+              ) : null}
               <button
                 type="button"
                 className={`btn btn-sm ${tried ? 'btn-lime' : 'btn-ghost'}`}

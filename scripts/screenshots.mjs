@@ -15,6 +15,18 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SHOTS_DIR = path.join(root, 'docs', 'screenshots');
 const SOCIAL_PREVIEW = path.join(root, 'docs', 'social-preview.png');
 const FOOD_JSON = JSON.parse(await readFile(path.join(root, 'src', 'data', 'foods.json'), 'utf8'));
+const CUISINE_COUNT = new Set(FOOD_JSON.map((food) => food.cuisine ?? 'malaysia')).size;
+
+const STORAGE_PREFIX = 'danex.makanapamy.v1.';
+const PROFILE = {
+  'onboarding.v2': { completed: true, version: 2, completedAt: 1_700_000_000_000 },
+  'dietaryPreference.v2': 'all',
+  'allowReportedHalal.v2': false,
+  'location.v2': {
+    source: 'manual', label: 'Kuala Lumpur', lat: 3.14, lon: 101.69,
+    state: 'kuala_lumpur', locationId: 'kuala-lumpur', savedAt: 1_700_000_000_000,
+  },
+};
 
 const CHROME_CANDIDATES = [
   process.env.PLAYWRIGHT_CHROME_PATH,
@@ -43,6 +55,20 @@ const TRANSPARENT_PNG = Buffer.from(
   'base64',
 );
 
+async function seedProfile(context) {
+  await context.addInitScript(({ prefix, values }) => {
+    try {
+      for (const [key, value] of Object.entries(values)) {
+        if (window.localStorage.getItem(prefix + key) === null) {
+          window.localStorage.setItem(prefix + key, JSON.stringify(value));
+        }
+      }
+    } catch {
+      // ignore storage restrictions
+    }
+  }, { prefix: STORAGE_PREFIX, values: PROFILE });
+}
+
 async function stubApis(page, { tiles = 'real' } = {}) {
   await page.route(/^https:\/\/api\.open-meteo\.com\//, (route) =>
     route.fulfill({
@@ -57,7 +83,8 @@ async function stubApis(page, { tiles = 'real' } = {}) {
       }),
     }),
   );
-  await page.route(/^https:\/\/(overpass-api\.de|overpass\.kumi\.systems|maps\.mail\.ru)\//, (route) =>
+  // Single Overpass endpoint only (no mirrors); fixture includes explicit dietary tags and a chain brand.
+  await page.route(/^https:\/\/overpass-api\.de\//, (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -65,16 +92,27 @@ async function stubApis(page, { tiles = 'real' } = {}) {
       body: JSON.stringify({
         elements: [
           {
-            type: 'node', id: 101, lat: 3.1415, lon: 101.6869,
-            tags: { name: 'Warung Nasi Lemak Ali', amenity: 'restaurant', cuisine: 'malaysian', 'addr:street': 'Jalan Ampang' },
+            type: 'node', id: 201, lat: 3.1405, lon: 101.687,
+            tags: {
+              name: 'KFC Bukit Bintang', amenity: 'fast_food', brand: 'KFC', 'diet:halal': 'yes',
+              opening_hours: 'Mo-Su 10:00-22:00', 'addr:street': 'Jalan Bukit Bintang',
+            },
           },
           {
-            type: 'node', id: 102, lat: 3.1465, lon: 101.6942,
+            type: 'node', id: 202, lat: 3.141, lon: 101.688,
+            tags: { name: "McDonald's Bukit Bintang", amenity: 'fast_food', brand: "McDonald's", 'diet:halal': 'no' },
+          },
+          {
+            type: 'node', id: 203, lat: 3.142, lon: 101.689,
             tags: { name: 'Kopi Corner', amenity: 'cafe', opening_hours: 'Mo-Su 08:00-22:00' },
           },
           {
-            type: 'node', id: 103, lat: 3.1322, lon: 101.684,
-            tags: { name: 'Gerai Mee Goreng Mak Timah', amenity: 'fast_food', cuisine: 'malaysian' },
+            type: 'node', id: 204, lat: 3.143, lon: 101.69,
+            tags: { name: 'Sushi Zen', amenity: 'restaurant', cuisine: 'japanese', 'diet:halal': 'yes' },
+          },
+          {
+            type: 'node', id: 205, lat: 3.144, lon: 101.691,
+            tags: { name: 'Roti Bakery', shop: 'bakery', opening_hours: 'Mo-Su 07:00-21:00' },
           },
         ],
       }),
@@ -97,13 +135,18 @@ function shotPath(name) {
   return path.join(SHOTS_DIR, name);
 }
 
+async function waitForLiveWeather(page) {
+  // The weather widget lives inside the collapsed "advanced" <details> on v0.2 home.
+  await page.getByTestId('weather-widget').getByText('Live Open-Meteo').waitFor({ state: 'attached' });
+}
+
 const browser = await chromium.launch({ executablePath: executablePath || undefined, headless: true });
 const server = await startSubpathServer({ port: Number(process.env.SCREENSHOT_PORT || 4187) });
 const { url: baseUrl } = server;
 console.log(`Capturing screenshots from ${baseUrl}`);
 
 try {
-  // ── Desktop screenshots ────────────────────────────────────────────────
+  // ── Desktop screenshots (1440×900) ─────────────────────────────────────
   const desktop = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     reducedMotion: 'reduce',
@@ -111,12 +154,13 @@ try {
     timezoneId: 'Asia/Kuala_Lumpur',
     deviceScaleFactor: 1,
   });
+  await seedProfile(desktop);
   const page = await desktop.newPage();
   await stubApis(page);
 
   await page.goto(`${baseUrl}#/`, { waitUntil: 'domcontentloaded' });
   await page.getByTestId('hero-roll').waitFor();
-  await page.getByTestId('weather-widget').getByText('Live Open-Meteo').waitFor();
+  await waitForLiveWeather(page);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: shotPath('home-desktop.png') });
 
@@ -126,11 +170,34 @@ try {
   await page.waitForTimeout(350);
   await page.screenshot({ path: shotPath('home-result-desktop.png') });
 
+  // v0.2 place mode: real Overpass result card with official Google Maps links.
+  await page.getByTestId('mode-place').click();
+  await page.getByTestId('hero-roll').click();
+  await page.getByTestId('place-card').waitFor();
+  await page.getByTestId('place-card').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: shotPath('home-place-desktop.png') });
+
+  // Nearby page (/berdekatan).
+  await page.goto(`${baseUrl}#/berdekatan`, { waitUntil: 'domcontentloaded' });
+  await page.getByTestId('nearby-search').waitFor();
+  await page.getByTestId('nearby-search').click();
+  await page.getByTestId('nearby-list').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: shotPath('nearby-desktop.png') });
+
   await page.goto(`${baseUrl}#/katalog`, { waitUntil: 'domcontentloaded' });
   await page.getByTestId('catalog-grid').waitFor();
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(250);
   await page.screenshot({ path: shotPath('catalogue-desktop.png') });
+
+  await page.goto(`${baseUrl}#/tetapan`, { waitUntil: 'domcontentloaded' });
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: shotPath('settings-desktop.png') });
 
   await page.goto(`${baseUrl}#/peta`, { waitUntil: 'domcontentloaded' });
   await page.getByTestId('map-controls').waitFor();
@@ -156,6 +223,7 @@ try {
     timezoneId: 'Asia/Kuala_Lumpur',
     deviceScaleFactor: 1,
   });
+  await seedProfile(passportContext);
   const passportPage = await passportContext.newPage();
   await stubApis(passportPage);
   const stamps = ['nasi-dagang', 'nasi-ayam-hainan', 'laksa-penang', 'satay', 'char-kway-teow', 'teh-tarik', 'kolo-mee']
@@ -174,6 +242,31 @@ try {
   await passportPage.screenshot({ path: shotPath('passport-desktop.png') });
   await passportContext.close();
 
+  // ── Tablet screenshots (768×1024) ──────────────────────────────────────
+  const tablet = await browser.newContext({
+    viewport: { width: 768, height: 1024 },
+    reducedMotion: 'reduce',
+    locale: 'ms-MY',
+    timezoneId: 'Asia/Kuala_Lumpur',
+    deviceScaleFactor: 1,
+  });
+  await seedProfile(tablet);
+  const tabletPage = await tablet.newPage();
+  await stubApis(tabletPage);
+  await tabletPage.goto(`${baseUrl}#/`, { waitUntil: 'domcontentloaded' });
+  await tabletPage.getByTestId('hero-roll').waitFor();
+  await waitForLiveWeather(tabletPage);
+  await tabletPage.evaluate(() => document.fonts.ready);
+  await tabletPage.screenshot({ path: shotPath('home-tablet.png') });
+
+  await tabletPage.goto(`${baseUrl}#/berdekatan`, { waitUntil: 'domcontentloaded' });
+  await tabletPage.getByTestId('nearby-search').waitFor();
+  await tabletPage.getByTestId('nearby-search').click();
+  await tabletPage.getByTestId('nearby-list').waitFor();
+  await tabletPage.waitForTimeout(250);
+  await tabletPage.screenshot({ path: shotPath('nearby-tablet.png') });
+  await tablet.close();
+
   // ── Mobile screenshots (390×844) ───────────────────────────────────────
   const mobile = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -184,11 +277,12 @@ try {
     locale: 'ms-MY',
     timezoneId: 'Asia/Kuala_Lumpur',
   });
+  await seedProfile(mobile);
   const mobilePage = await mobile.newPage();
   await stubApis(mobilePage);
   await mobilePage.goto(`${baseUrl}#/`, { waitUntil: 'domcontentloaded' });
   await mobilePage.getByTestId('hero-roll').waitFor();
-  await mobilePage.getByTestId('weather-widget').getByText('Live Open-Meteo').waitFor();
+  await waitForLiveWeather(mobilePage);
   await mobilePage.evaluate(() => document.fonts.ready);
   await mobilePage.screenshot({ path: shotPath('home-mobile.png') });
 
@@ -198,11 +292,53 @@ try {
   await mobilePage.waitForTimeout(300);
   await mobilePage.screenshot({ path: shotPath('home-result-mobile.png') });
 
+  await mobilePage.goto(`${baseUrl}#/berdekatan`, { waitUntil: 'domcontentloaded' });
+  await mobilePage.getByTestId('nearby-search').waitFor();
+  await mobilePage.getByTestId('nearby-search').tap();
+  await mobilePage.getByTestId('nearby-list').waitFor();
+  await mobilePage.waitForTimeout(250);
+  await mobilePage.screenshot({ path: shotPath('nearby-mobile.png') });
+
   await mobilePage.goto(`${baseUrl}#/katalog`, { waitUntil: 'domcontentloaded' });
   await mobilePage.getByTestId('catalog-grid').waitFor();
   await mobilePage.waitForTimeout(250);
   await mobilePage.screenshot({ path: shotPath('catalogue-mobile.png') });
   await mobile.close();
+
+  // ── Fresh-visit onboarding screenshots (no seeded profile) ─────────────
+  const onboardingDesktop = await browser.newContext({
+    viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', locale: 'ms-MY', timezoneId: 'Asia/Kuala_Lumpur',
+  });
+  const obDesktopPage = await onboardingDesktop.newPage();
+  await stubApis(obDesktopPage);
+  await obDesktopPage.goto(`${baseUrl}#/`, { waitUntil: 'domcontentloaded' });
+  await obDesktopPage.getByTestId('onboarding').waitFor();
+  await obDesktopPage.evaluate(() => document.fonts.ready);
+  await obDesktopPage.screenshot({ path: shotPath('onboarding-desktop.png') });
+  await obDesktopPage.getByTestId('onboarding-manual').selectOption('kuala-lumpur');
+  await obDesktopPage.getByTestId('onboarding-location-continue').click();
+  await obDesktopPage.getByTestId('onboarding-diet-halal').check();
+  await obDesktopPage.waitForTimeout(200);
+  await obDesktopPage.screenshot({ path: shotPath('onboarding-diet-desktop.png') });
+  await onboardingDesktop.close();
+
+  const onboardingMobile = await browser.newContext({
+    viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+    reducedMotion: 'reduce', locale: 'ms-MY', timezoneId: 'Asia/Kuala_Lumpur',
+  });
+  const obMobilePage = await onboardingMobile.newPage();
+  await stubApis(obMobilePage);
+  await obMobilePage.goto(`${baseUrl}#/`, { waitUntil: 'domcontentloaded' });
+  await obMobilePage.getByTestId('onboarding').waitFor();
+  await obMobilePage.evaluate(() => document.fonts.ready);
+  await obMobilePage.screenshot({ path: shotPath('onboarding-mobile.png') });
+  await obMobilePage.getByTestId('onboarding-manual').selectOption('kuala-lumpur');
+  await obMobilePage.getByTestId('onboarding-location-continue').tap();
+  await obMobilePage.getByTestId('onboarding-diet-halal').check();
+  await obMobilePage.waitForTimeout(200);
+  await obMobilePage.screenshot({ path: shotPath('onboarding-diet-mobile.png') });
+  await onboardingMobile.close();
+
   console.log('App screenshots written to docs/screenshots/');
 
   // ── Social preview (1280×640) ──────────────────────────────────────────
@@ -232,17 +368,17 @@ try {
   }
   .glow-lime { position: absolute; width: 520px; height: 520px; border-radius: 999px; right: -160px; top: -200px; background: radial-gradient(rgba(212,250,69,.22) 0 1.5px, transparent 1.6px); background-size: 14px 14px; }
   .chilli { position: absolute; width: 280px; height: 280px; border-radius: 999px; left: -160px; bottom: -190px; background: #ff6347; opacity: .9; }
-  .frame { position: relative; height: 100%; padding: 40px 64px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
+  .frame { position: relative; height: 100%; padding: 36px 64px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: #d4fa45; }
   .eyebrow i { width: 11px; height: 11px; background: #ff6347; border: 2px solid #141613; display: inline-block; }
-  h1 { margin: 12px 0 0; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 124px; line-height: .82; letter-spacing: -.06em; color: #f5f2e9; }
+  h1 { margin: 12px 0 0; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 112px; line-height: .82; letter-spacing: -.06em; color: #f5f2e9; }
   h1 .lime { color: #d4fa45; }
   h1 .chilli-text { color: #ff6347; }
-  .tagline { margin-top: 18px; max-width: 600px; font-size: 20px; line-height: 1.36; font-weight: 600; color: rgba(245,242,233,.88); }
-  .pills { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tagline { margin-top: 18px; max-width: 620px; font-size: 20px; line-height: 1.34; font-weight: 600; color: rgba(245,242,233,.88); }
+  .pills { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
   .pill { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 500; letter-spacing: .03em; padding: 7px 12px; border-radius: 6px; border: 2px solid rgba(245,242,233,.32); color: #f5f2e9; white-space: nowrap; }
   .pill.lime { background: #d4fa45; color: #141613; border-color: #141613; font-weight: 700; }
-  .brand-row { margin-top: 20px; display: flex; align-items: center; gap: 14px; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: rgba(245,242,233,.72); }
+  .brand-row { margin-top: 18px; display: flex; align-items: center; gap: 14px; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: rgba(245,242,233,.72); }
   .brand-row img { width: 40px; height: 40px; border-radius: 10px; }
   .photo-wrap { position: relative; justify-self: center; width: 100%; max-width: 430px; transform: rotate(2.2deg); }
   .photo-back { position: absolute; inset: 0; background: #d4fa45; border-radius: 18px; transform: translate(18px, 18px); }
@@ -262,19 +398,19 @@ try {
   <div class="chilli"></div>
   <div class="frame">
     <div>
-      <span class="eyebrow"><i></i>DanexLab · Experiment 001 · Edisi 001</span>
+      <span class="eyebrow"><i></i>DanexLab · Experiment 001 · Edisi 002</span>
       <h1>MAKAN<br><span class="lime">APA</span><br>MY<span class="chilli-text">?</span></h1>
-      <p class="tagline">Solving Malaysia's most unnecessary national crisis.<br>Cadangan makan ikut bajet, cuaca &amp; citarasa.</p>
+      <p class="tagline">Lapar, tapi tak tahu nak makan apa?<br>Kami pilihkan. Kau pergi makan je.</p>
       <div class="pills">
-        <span class="pill lime">${count} hidangan Malaysia</span>
+        <span class="pill lime">${count} hidangan · ${CUISINE_COUNT} pilihan masakan</span>
+        <span class="pill">Halal · Non-Halal · Semua</span>
         <span class="pill">BM / EN</span>
         <span class="pill">RM0 · Tiada AI</span>
-        <span class="pill">Boleh dipasang (PWA)</span>
       </div>
       <div class="brand-row"><img src="data:image/svg+xml;base64,${Buffer.from(markSvg).toString('base64')}" alt="" /><span>MakanApaMY · oleh Danish Asyraf<br>#MakanApaMY · makanapamy</span></div>
     </div>
     <div class="photo-wrap">
-      <span class="tape">Hari ini makan apa?</span>
+      <span class="tape">Lapar? Kami pilihkan.</span>
       <div class="photo-back"></div>
       <div class="photo-card">
         <img src="data:image/webp;base64,${photo}" alt="" />

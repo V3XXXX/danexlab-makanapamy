@@ -10,10 +10,10 @@ Repository metadata applied on 2026-12-31 after explicit owner approval of publi
 | Repository name | `danexlab-makanapamy` |
 | Repository URL | `https://github.com/V3XXXX/danexlab-makanapamy` |
 | Pages URL (verified) | `https://v3xxxx.github.io/danexlab-makanapamy/` |
-| Description | `MakanApaMY — free, bilingual, rule-based Malaysian food discovery PWA by DanexLab. 166 dishes, licensed Commons photos, offline, RM0, no accounts, no runtime AI.` |
+| Description | `MakanApaMY — free, bilingual, rule-based Malaysian food discovery PWA by DanexLab. 203 dishes, Halal/Non-Halal/All, real nearby places via OSM, licensed Commons photos, offline, RM0, no accounts, no runtime AI.` (update on GitHub only after owner approves v0.2.0 publication) |
 | Website | `https://v3xxxx.github.io/danexlab-makanapamy/` (set only after the live smoke check passed) |
 | Default branch | `main` |
-| Visibility | Public (owner-approved) |
+| Visibility | Public (owner-approved for v0.1.0-rc.1; v0.2.0 is local-only on `feature/v0.2-location-first` until owner approval) |
 | Licence | MIT (`LICENSE`) |
 | Topics | `bilingual`, `danexlab`, `food`, `leaflet`, `makanapamy`, `malaysia`, `malaysian-food`, `offline-first`, `open-source`, `pwa`, `react`, `tailwindcss`, `typescript`, `vite` |
 | Social preview | **Manual owner step remaining:** upload [`docs/social-preview.png`](social-preview.png) (1280×640) under **Settings → General → Social preview** — GitHub has no REST API for this |
@@ -21,7 +21,7 @@ Repository metadata applied on 2026-12-31 after explicit owner approval of publi
 
 ## About / README first lines
 
-> MakanApaMY — a free, static, bilingual (BM/EN) Malaysian food discovery and recommendation PWA by DanexLab. 166 dishes, deterministic rules, licensed Wikimedia Commons photos, installable offline. Created and maintained by Danish Asyraf. No accounts, no analytics, no runtime AI, RM0.
+> MakanApaMY — a free, static, bilingual (BM/EN) Malaysian food discovery and recommendation PWA by DanexLab. 203 dishes across 15 cuisines, Halal/Non-Halal/All preference, real nearby places from OpenStreetMap, deterministic rules, licensed Wikimedia Commons photos, installable offline. Created and maintained by Danish Asyraf. No accounts, no analytics, no runtime AI, RM0.
 
 ## Community profile
 
