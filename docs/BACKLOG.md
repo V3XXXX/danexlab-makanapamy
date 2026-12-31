@@ -63,4 +63,4 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done & verified · `[!]` blocke
 
 ## Release candidate note (2026-12-31)
 
-All backlog items are complete for local release candidate v0.1.0-rc.1. Publication, remote push and deployment were intentionally not done and require explicit owner approval (see docs/REPO_METADATA.md and docs/RELEASE_CHECKLIST.md section 9).
+Historical note: v0.1.0-rc.1 was subsequently published after explicit owner approval. **v0.2.0 Public Beta** is now published at <https://v3xxxx.github.io/danexlab-makanapamy/> from tag `v0.2.0` (2026-12-31); see `docs/QA_REPORT.md` §9/§12 and `docs/RELEASE_CHECKLIST.md` §10-11 for CI, deployment, GitHub Release, metadata and post-deploy verification.

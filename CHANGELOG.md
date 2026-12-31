@@ -4,7 +4,7 @@ All notable changes to MakanApaMY (DanexLab Experiment 001). Dates are Malaysia 
 
 ## [0.2.0] — 2026-12-31 — PUBLIC BETA (published)
 
-Status: **v0.2.0 Public Beta**, DanexLab Experiment 001, created and maintained by Danish Asyraf, operating cost RM0. Published with explicit owner approval on 2026-12-31 at <https://v3xxxx.github.io/danexlab-makanapamy/> (tag `v0.2.0`). Google Places API remains disabled (`GOOGLE_PLACES_ENABLED = false`); no paid APIs, billing, subscriptions or keys exist.
+Status: **v0.2.0 Public Beta**, DanexLab Experiment 001, created and maintained by Danish Asyraf, operating cost RM0. Published with explicit owner approval on 2026-12-31 at <https://v3xxxx.github.io/danexlab-makanapamy/> (annotated tag `v0.2.0`, release commit `215a45c`; GitHub Release <https://github.com/V3XXXX/danexlab-makanapamy/releases/tag/v0.2.0>). Google Places API remains disabled (`GOOGLE_PLACES_ENABLED = false`); no paid APIs, billing, subscriptions or keys exist.
 
 ### Added
 
@@ -51,12 +51,19 @@ Status: **v0.2.0 Public Beta**, DanexLab Experiment 001, created and maintained 
 - **Google Maps ≠ halal certification:** added a bilingual `near.halalGmapsNote` disclaimer beside Google Maps search links in strict Halal mode (dish result, place error/result/empty, Nearby error/empty/list): Google Maps search results are not official halal certification and users are directed to the JAKIM portal. Fallback queries remain generic (`restoran`/`restaurant` near area), never implying halal certification.
 - **Tests rerun after corrections:** unit/integration suite and Playwright E2E updated for exact establishment destinations and the halal disclaimer (57 E2E passed, 0 failed); full `npm run verify` passed.
 
-### Known gaps in this local candidate
+### Publication verification (2026-12-31)
+
+- **CI and deployment:** GitHub Actions CI run 52941823749 passed on `main` `215a45c`; manual Pages deployment run 52941839376 succeeded; live subpath returned HTTP 200 with production CSP meta and the new service worker (`sw.js`, 33,505 bytes).
+- **Post-deploy production smoke:** 37/37 browser checks passed against the live site (fresh onboarding, returning user, Halal/Non-Halal/All filtering, live Overpass nearby search returning 60 places in 3 km, fast-food filter, exact unrounded Google Maps directions + HTTP 200 HEAD, strict Halal empty state with JAKIM + non-certification disclaimer, opt-in community-reported Halal, offline catalogue 24/203 from service-worker cache, mobile 390 px with zero overflow, 0 console errors, 0 page errors).
+- **Service-worker upgrade v0.1.0-rc.1 → v0.2.0:** two-phase local build test passed 8/8 — old SW controlling, v0.2 SW installs as waiting with in-app update prompt, reload switches to v0.2 assets, old precache entry removed, offline reload works.
+- **Post-deploy API smoke:** `npm run smoke:live` passed 5/5; repository description/topics updated; 15 live desktop/mobile captures saved in `docs/screenshots/live-v0.2/`.
+
+### Known gaps and limitations in this Public Beta
 
 - Google Places API is intentionally not implemented (disabled placeholder only; requires owner approval and billing, contrary to RM0).
 - Automated E2E and the README screenshots use deterministic API fixtures; final-review full-page screenshots use the recorded live Overpass responses from `npm run check:live-nearby`, and a separate bounded live smoke (`npm run smoke:live`) verifies real Open-Meteo, Nominatim, Overpass and source reachability.
 - Lighthouse fresh-profile entry scores 100/100/100/100; seeded returning-user home scores 86/100/100/100 (TBT 570 ms) and seeded `/berdekatan` 90/100/100/100 (TBT 410 ms, CLS 0.047). Physical devices, Firefox and Safari were not tested.
-- Publication (push, merge to `main`, tag `v0.2.0`, CI, Pages deploy and post-deploy smoke) was verified on 2026-12-31; see `docs/QA_REPORT.md` §9 and `docs/RELEASE_CHECKLIST.md`.
+- Post-deploy smoke and service-worker upgrade were verified as above; remaining gaps: no physical-device or Firefox/Safari testing, no real-phone Google Maps tap test, social preview upload still manual, returning-user Lighthouse TBT 570 ms (Performance 86). See `docs/QA_REPORT.md` §12 and `docs/RELEASE_CHECKLIST.md`.
 
 ## [0.1.0-rc.1] — 2026-12-31 — PUBLISHED BASELINE
 

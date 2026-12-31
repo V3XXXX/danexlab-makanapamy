@@ -159,7 +159,7 @@ Findings:
 Command: `node scripts/smoke-v02.mjs` (`npm run smoke:live`). This is a limited, capped live check separate from deterministic E2E fixtures. Run on 2026-12-31; output recorded verbatim:
 
 ```text
-[PASS] Open-Meteo forecast (KL, rounded coords): HTTP 200, temp 27.5°C, code 81, humidity 83%
+[PASS] Open-Meteo forecast (KL, rounded coords): HTTP 200, temp 27.2°C, code 53, humidity 87%
 [PASS] Nominatim reverse geocode (3.14, 101.69): HTTP 200, label "Bukit Bintang", state "n/a"
 [PASS] Overpass bounded query (around 400 m, KL centre): HTTP 200, 6 element(s) returned (sample: Restoran Heritage One Station)
 [PASS] Official Google Maps URL format (search + directions): https://www.google.com/maps/search/?api=1&query=Nasi+Lemak+restoran+near+3.14%2C101.69 | https://www.google.com/maps/dir/?api=1&destination=3.14%2C101.69
@@ -168,7 +168,8 @@ Smoke summary: 5/5 passed
 ```
 
 Notes:
-- The Overpass smoke query was deliberately smaller (`around:400`, 8-element limit) than the app's production query to respect public endpoint capacity; it confirms endpoint reachability and response shape. The app's exact production 3 km query is verified separately below with three bounded requests.
+- The Overpass smoke query was deliberately smaller (`around:400`, 8-element limit) than the app's production query to respect public endpoint capacity; it confirms endpoint reachability and response shape. The app's exact production 3 km query is verified separately below with three bounded requests and was also exercised through the live production UI after deployment (§12.2).
+- This smoke was re-run after publication (2026-12-31) and passed 5/5 again; the output above is that post-deploy run (the pre-release run returned temp 27.5°C, code 81, humidity 83%).
 - Google Maps URLs were format-checked locally and reachability-checked with HTTP HEAD for the first live-returned Kuala Lumpur pair; opening the generated links on a physical mobile device was **NOT TESTED** in this environment (no device available). Links use Google's documented `api=1` scheme; search queries use coarse 2-dp coordinates and establishment directions preserve original public OSM coordinates.
 
 ### Bounded live production 3 km query check (`npm run check:live-nearby`)
@@ -185,7 +186,7 @@ Script: `scripts/live-nearby-check.mjs`. It loads the real TypeScript modules th
 - **Google Maps links for actual returned establishments (after final corrections):** 9/9 tested actual places (first 3 per location) passed URL checks. Search fallback: official `https://www.google.com/maps/search/?api=1&query=<place term> near <coarse lat>,<coarse lon>` (coarse 2-dp around-place centre, no `key`/`token`). Directions: official `https://www.google.com/maps/dir/?api=1&destination=<exact lat>,<exact lon>` where the destination equals **both** the parsed place coordinates and the original raw OSM element's `lat,lon`/`center` (not rounded), with no `origin`/`key`/`token`. Examples: `Old Town` directions `…destination=3.133234%2C101.6890616`; `Yarl` `…destination=3.1339617%2C101.6906715`; `Restoran Heritage One Station` `…destination=3.1404499%2C101.6935743`; `B & Best Seafood Restaurant` `…destination=3.1106329%2C101.6034408`; `Cik Bella Station` `…destination=5.3319904%2C103.1383318`.
 - **Live HTTP reachability (informational):** after the destination correction, the first Kuala Lumpur returned place's Google Maps search URL and exact-coordinate directions URL both returned HTTP 200 on HEAD.
 - **Re-parse note:** `node scripts/live-nearby-check.mjs --offline` re-parsed the recorded raw JSON files with **0 additional Overpass requests** and confirmed 9/9 link pairs, including exact destination = raw OSM coordinate equality.
-- **Not tested:** clicking through the live query inside the production browser UI on a real mobile network (the browser E2E suite still uses deterministic Overpass stubs).
+- **Post-deploy update:** clicking through the live query in the production browser UI was verified after deployment (§12.2): one real Overpass POST returned 60 places and the rendered links used the exact unrounded destinations. A real physical mobile network and real phone GPS were still not tested; automated E2E continues to use deterministic Overpass stubs.
 
 - The first smoke run failed the source-URL check on `Ayam Penyet`; after the link fix, the whole smoke was re-run and passed 5/5 (see §2).
 - Nominatim was called once with rounded coordinates and an identifying User-Agent; no autocomplete/search endpoint was exercised.
@@ -216,7 +217,7 @@ Commands: `node scripts/screenshots-before.mjs` (read-only captures of live v0.1
 | `docs/screenshots/catalogue-desktop.png`, `catalogue-mobile.png`, `map-desktop.png`, `passport-desktop.png`, `about-desktop.png` | Preserved v0.1 routes re-captured from v0.2.0 build |
 | `docs/social-preview.png` | 1280×640 social preview, regenerated for v0.2.0 |
 
-Total: 19 v0.2.0 app captures + 3 baseline captures + 1 social preview + 12 final-review full-page captures.
+Total: 19 v0.2.0 app captures + 3 baseline captures + 1 social preview + 12 final-review full-page captures + 15 post-deploy live captures.
 
 ### Final pre-release review captures (`npm run screenshots:review`)
 
@@ -239,36 +240,60 @@ Command: `node scripts/screenshots-final-review.mjs --no-build`, writing full-pa
 
 Visual review of these captures found and fixed two issues during the review: a mid-page sticky-header artifact (capture now scrolls to top before snapping) and the 60-card Nearby wall (now progressive reveal, 12 at a time). Full-page captures render fixed elements at their initial viewport position by design; `10-mobile-navigation-viewport.png` is provided as a clean viewport companion. No other release-blocking visual defects were found in the reviewed states. The earlier 19 viewport captures and baseline comparison remain available for the owner's own review.
 
+### Post-deployment live production captures
+
+Captured by `docs_dev/postdeploy-smoke.mjs` from the deployed public site <https://v3xxxx.github.io/danexlab-makanapamy/> on 2026-12-31 (system Chrome, real live Overpass request for Kuala Lumpur, 1440×900 desktop and 390×844 DPR 2 mobile), written to `docs/screenshots/live-v0.2/`:
+
+| File | Viewport | State |
+| --- | --- | --- |
+| `live-desktop-onboarding.png` | 1440×900 | Fresh-visit onboarding step 1 |
+| `live-desktop-onboarding-dietary.png` | 1440×900 | Onboarding step 2 (no preselection) |
+| `live-desktop-returning-home.png` | 1440×900 | Returning-user home after reload |
+| `live-desktop-halal-dish.png` | 1440×900 | Halal dish result with guidance + Google Maps disclaimer |
+| `live-desktop-nearby.png` | 1440×900 | Live nearby results (12 of 60 shown) |
+| `live-desktop-fast-food.png` | 1440×900 | Fast-food filter on the same cached live response |
+| `live-desktop-halal-empty.png` | 1440×900 | Strict Halal empty state (JAKIM + Google Maps disclaimer) |
+| `live-desktop-halal-reported.png` | 1440×900 | Community-reported opt-in results (1 reported_halal place) |
+| `live-desktop-offline-catalogue.png` | 1440×900 | Catalogue reloaded offline from service-worker cache |
+| `live-mobile-onboarding.png` | 390×844 @2x | Fresh mobile onboarding |
+| `live-mobile-returning-home.png` | 390×844 @2x | Returning mobile home |
+| `live-mobile-menu.png` | 390×844 @2x | Open mobile menu |
+| `live-mobile-nearby.png` | 390×844 @2x | Mobile Nearby route |
+| `live-mobile-catalogue.png` | 390×844 @2x | Mobile catalogue route |
+| `live-mobile-settings.png` | 390×844 @2x | Mobile settings route |
+
 ## 9. Release-gate audits and current git state
 
 | Check | Result |
 | --- | --- |
-| `npm run audit:repo` | **Passed** on the final local v0.2.0 tree (see the post-commit run recorded after the final-review commit in `docs_dev/progress.md`); 0 secret/email/machine-path findings, all required files present, working tree clean, `origin` remote untouched (v0.1 baseline) |
-| `npm run verify` | **Passed** locally on the final v0.2.0 tree after all final-review edits (typecheck, lint, 174 tests, build, data/images/licences/repo audits) |
-| Branch / commit | `feature/v0.2-location-first` at local v0.2.0 release-candidate commits (base `53c3361` + final-review commit), based on `main` `a8d9b5b` / tag `v0.1.0-rc.1` |
-| Push / merge / tag | **NOT DONE — BLOCKED on explicit owner approval** |
-| CI on GitHub for v0.2.0 | **NOT TESTED** — no push occurred, so `.github/workflows/ci.yml` has not run on v0.2.0 |
-| Pages deployment of v0.2.0 | **NOT DONE — BLOCKED on owner approval**; live site remains v0.1.0-rc.1 (HTTP 200 verified 2026-12-31) |
-| Live smoke of v0.2.0 on GitHub Pages | **NOT TESTED** (no deployment exists) |
+| `npm run audit:repo` | **Passed** on the final correction tree and re-run after the post-release documentation commit; 0 secret/email/machine-path findings, all required files present, working tree clean |
+| `npm run verify` | **Passed** on the final correction tree (typecheck, lint, 174 tests, build, data/images/licences/repo audits); CI runs the same gate on GitHub |
+| Branch / commits | `feature/v0.2-location-first` pushed to origin; correction commit `ae6c1ee`; release positioning/docs commit `215a45c`; fast-forward merged into `main` (`215a45c`); annotated tag `v0.2.0` pushed to the same commit; previous tag `v0.1.0-rc.1` (`a8d9b5b`) untouched |
+| Push / merge / tag | **Done** with non-force git commands after owner approval (2026-12-31); no history rewrite |
+| CI on GitHub for v0.2.0 | **Passed** — [run 52941823749](https://github.com/V3XXXX/danexlab-makanapamy/actions/runs/52941823749) (`push` to `main`, head `215a45c`, conclusion `success`, 2026-12-31T09:46:23Z) |
+| Pages deployment of v0.2.0 | **Deployed** — [run 52941839376](https://github.com/V3XXXX/danexlab-makanapamy/actions/runs/52941839376) (`workflow_dispatch` on `main`, head `215a45c`, conclusion `success`); live at <https://v3xxxx.github.io/danexlab-makanapamy/> |
+| GitHub Release | **Published** — [v0.2.0](https://github.com/V3XXXX/danexlab-makanapamy/releases/tag/v0.2.0), title “MakanApaMY v0.2.0 — Public Beta”, latest release, published 2026-12-31T09:54:26Z; notes in `docs/RELEASE_NOTES_v0.2.0.md` |
+| Repository metadata | **Updated** on GitHub: description mentions 203 dishes, location-first, OpenStreetMap and exact Google Maps directions; homepage is the live Pages URL; 19 topics (added `location-first`, `openstreetmap`, `overpass-api`, `github-pages`, `experiment-001`); social preview upload remains a manual owner step |
+| Live smoke of v0.2.0 on GitHub Pages | **VERIFIED — 37/37 production browser checks passed** plus SW upgrade 8/8; see §12 |
 
 ## 10. Known limitations, gaps and owner-gated items
 
 Status labels used: **VERIFIED** (ran and observed pass), **FAILED** (ran and failed, unresolved), **BLOCKED** (cannot proceed without external decision/approval), **NOT TESTED** (not yet exercised).
 
 1. **Google Places API — BLOCKED (intentionally not implemented).** It requires a paid Google Cloud billing account and API key, conflicting with the RM0 non-negotiable. `src/lib/placeProviders.ts` keeps `GOOGLE_PLACES_ENABLED = false` with no key, no billing and no network call. Enabling it needs explicit owner approval and a budget change. **NOT TESTED** against Google Places.
-2. **Publishing v0.2.0 — BLOCKED on owner approval.** No push, merge to `main`, tag, CI run, Pages deploy or post-deploy live smoke has happened. v0.1.0-rc.1 remains live.
+2. **Publishing v0.2.0 — VERIFIED (owner-approved).** Push, fast-forward merge to `main`, tag `v0.2.0`, CI, GitHub Pages deployment, GitHub Release, metadata update and post-deploy smoke were completed on 2026-12-31; see §9 and §12. Social preview upload remains a manual owner step.
 3. **Browser coverage — partially NOT TESTED.** E2E, Lighthouse, screenshots and live smoke ran on Chrome only. Firefox and Safari/iOS were not tested; mobile checks are Chrome device emulation (390×844, touch, DPR 2), not physical hardware.
-4. **Live production Overpass / Nominatim behaviour through full UI — partially NOT TESTED.** Automated E2E still uses deterministic Overpass fixtures. The exact production 3 km query was sent live 3 times (KL, Petaling Jaya, Kuala Terengganu, 35 s apart) via `npm run check:live-nearby` and the recorded responses were re-rendered in the final-review screenshots, but clicking through the live query inside the production browser UI on a real mobile network was not performed. Nominatim was live-called once with rounded coordinates; real-mobile latency was not measured.
-5. **Generated Google Maps links on physical devices — NOT TESTED.** Format and location-awareness are verified in unit/integration/E2E tests and against 9 actual returned establishments from the live 3 km responses; directions destinations exactly match the original public OSM coordinates (not rounded), and the first KL link pair returned HTTP 200 on HEAD. Tapping the links on a real phone was not performed here.
+4. **Live production Overpass / Nominatim behaviour through full UI — partially VERIFIED.** Automated E2E uses deterministic Overpass fixtures, but the post-deploy production smoke clicked “Cari tempat berdekatan” in the live site UI, sent one real Overpass POST (60 places within 3 km of Kuala Lumpur), rendered 12 initial cards with progressive reveal, filtered fast food, and exercised strict Halal empty/cache and community-reported opt-in states (§12.2). The exact 3 km query was separately checked for KL, Petaling Jaya and Kuala Terengganu via `npm run check:live-nearby`. Nominatim was live-called with rounded coordinates in `npm run smoke:live` (HTTP 200) but GPS reverse-geocoding through the live UI on a real device was not performed; real-mobile latency was not measured.
+5. **Generated Google Maps links on physical devices — NOT TESTED (link generation and reachability VERIFIED).** Format and location-awareness are verified in unit/integration/E2E tests, against 9 actual returned establishments from the live 3 km responses and in the post-deploy production UI: the first live KL place (`Restoran Heritage One Station`) rendered `destination=3.1404499,101.6935743` (exact unrounded OSM node coordinates), its search link was keyless/coarse/around-place, and both links returned HTTP 200 on HEAD. Tapping the links in a Google Maps app on a real phone was not performed here.
 6. **Lighthouse returning-user performance — VERIFIED with known limitations.** Fresh-profile home entry scores 100/100/100/100. Seeded returning-user home scores **86** Performance (TBT 570 ms is the only sub-100 audit; FCP/LCP 0.8 s, CLS 0.036) and seeded `/berdekatan` scores **90** (TBT 410 ms, CLS 0.047) after eagerly bundling `NearbyPage` (which removed a 0.26 CLS from the lazy Suspense/footer shift). The remaining TBT on the seeded home is recorded as a known performance limitation, not hidden; no further aggressive code-splitting/deferral was attempted in this review.
 7. **Halal coverage is inherently limited.** No `verified_halal` establishments are sourced; OSM `diet:halal=yes` coverage is sparse and community-reported. Strict Halal mode in place mode can often return zero results — the UI explains this and offers JAKIM/Google Maps fallbacks rather than lowering the bar.
 8. **Geolocation quality.** GPS accuracy depends on device/browser; inaccurate fixes (>~1 km) are flagged in UI copy. Only coarse 2-dp coordinates are stored and sent.
 9. **Data is a curated guide, not an authority.** Dish prices are estimates; halal guidance describes typical recipes and excludes variable dishes from strict mode; descriptions and translations are simplified and may need native-speaker polish. Corrections are welcome via issue templates.
 10. **Photo coverage.** 83 of 203 dishes have accepted Wikimedia Commons photos; the other 120 deliberately use the original fallback illustration.
 11. **Dev-only npm advisories.** 4 moderate advisories remain in the build toolchain (`glob`/`minimatch`); runtime dependencies have 0 vulnerabilities. Not forced because of the breaking workbox-build downgrade.
-12. **PWA install prompts on physical Android/iOS devices** were not tested; offline behaviour was verified in Playwright with real service worker registration.
+12. **PWA install prompts on physical Android/iOS devices** were not tested; offline behaviour was verified in Playwright with real service worker registration, and the v0.1.0-rc.1 → v0.2.0 service-worker upgrade was verified with a real two-phase build test (8/8 checks, §12.3). This upgrade was simulated on localhost from the actual tagged v0.1 build and the v0.2 build, not observed on a physical returning visitor's device.
 13. **Legacy `/peta` map page** remains on its v0.1 interaction model (explicit search, default 2000 m radius, local dish fallback) now using the single Overpass endpoint; it is secondary under “More” and was not redesigned in v0.2.
-14. **Visual review** of the 12 final-review full-page captures was performed and two issues were fixed (Nearby card wall → progressive reveal; sticky-header capture artifact). Owner sign-off on the screenshots is still pending; the earlier 19 viewport captures were not individually aesthetically reviewed.
+14. **Visual review** of the 12 final-review full-page captures was performed and two issues were fixed (Nearby card wall → progressive reveal; sticky-header capture artifact). Post-deployment desktop and mobile captures (15 files, `docs/screenshots/live-v0.2/`) were captured from the live public site. The repository social preview image still needs a manual upload in GitHub settings; the earlier 19 viewport captures were not individually aesthetically reviewed.
 
 Historical baseline (v0.1.0-rc.1, published): 166 dishes, 83 photos + 83 fallbacks, 122 Vitest tests / 9 files, 31 Playwright tests, Lighthouse 96–100, 236/236 sources, live at <https://v3xxxx.github.io/danexlab-makanapamy/>. Legacy v0.1 report details are preserved in git history of this file at commit `a8d9b5b`.
 
@@ -291,3 +316,77 @@ npm audit
 ```
 
 Raw Lighthouse JSON, verify logs and smoke output from this run are kept in gitignored local folders (`docs_dev/`, temp logs) for inspection.
+
+
+## 12. Post-deployment verification (live production site)
+
+Deployed build: release commit `215a45c` (annotated tag `v0.2.0`), published to GitHub Pages by run `52941839376` on 2026-12-31. Raw outputs are kept in gitignored `docs_dev/` (`postdeploy-smoke.json`, `postdeploy-smoke-log.txt`, `sw-upgrade-v01-to-v02.json`, `postdeploy-smoke-live.txt`, `live-http-check.mjs`).
+
+### 12.1 Deployment, HTTP and metadata
+
+| Check | Actual result |
+| --- | --- |
+| Public URL | <https://v3xxxx.github.io/danexlab-makanapamy/> — **HTTP 200**; `index.html` 2,786 bytes |
+| Production assets match build | HTML references `./assets/index-CQT6a_tV.js`, `motion-DOTxN9y9.js`, `react-vendor-BgsRcYsw.js`, `AppContext-C7AhmVoY.js`, `index-DjB4Kqia.css` — same hashes as the verified local v0.2.0 build |
+| Manifest / service worker | `manifest.webmanifest` HTTP 200 (662 bytes); `sw.js` HTTP 200, 33,505 bytes and contains the new `AppContext-C7AhmVoY.js` precache entry |
+| Production CSP | `<meta http-equiv="Content-Security-Policy">` present (350 chars): `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://overpass-api.de https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'` |
+| CI workflow | [Run 52941823749](https://github.com/V3XXXX/danexlab-makanapamy/actions/runs/52941823749) — `push` to `main`, head `215a45c`, **success** (verify + 174 Vitest + build + audits + 57 Playwright E2E + upload build) |
+| Pages workflow | [Run 52941839376](https://github.com/V3XXXX/danexlab-makanapamy/actions/runs/52941839376) — `workflow_dispatch` on `main`, head `215a45c`, **success** (verify and build static site, then deploy Pages) |
+| GitHub Release | [v0.2.0 — Public Beta](https://github.com/V3XXXX/danexlab-makanapamy/releases/tag/v0.2.0), latest release, published 2026-12-31T09:54:26Z; notes tracked in `docs/RELEASE_NOTES_v0.2.0.md` |
+| Repository metadata | Description updated (203 dishes, location-first, OpenStreetMap, exact Google Maps directions), homepage set to the live Pages URL, 19 topics including new `location-first`, `openstreetmap`, `overpass-api`, `github-pages`, `experiment-001`; social preview upload remains a manual owner step |
+| Rollback needed? | No critical production regression found; no rollback triggered |
+
+### 12.2 Production browser smoke (real live site)
+
+Script: `docs_dev/postdeploy-smoke.mjs` (Playwright Chromium, system Chrome, fresh browser contexts against the public URL). Result: **37/37 checks passed, 0 failed**, no console errors, no page errors, 1 real Overpass request; no Overpass/Nominatim/Open-Meteo requests occurred before explicit user action.
+
+| Verified on the live site | Actual observed result |
+| --- | --- |
+| First-time onboarding | Step 1 “Kau dekat mana sekarang?” shown; manual `Kuala Lumpur` stored as coarse `lat: 3.14, lon: 101.69`; step 2 has no preselected diet and finish disabled until a choice; LocalStorage contained no precise coordinates or secrets |
+| Privacy before action | 0 requests to Overpass, Nominatim or Open-Meteo before the user tapped location/search actions |
+| Returning user | After reload, onboarding is skipped and location chip shows `Kuala Lumpur` |
+| Dietary filtering | Halal dish result `Pengat Pisang` showed “Tiada babi/alkohol direkodkan” guidance, Halal opt-in unchecked, Google Maps non-certification disclaimer present; Non-Halal result showed “Mengandungi bahan non-halal”; Halal opt-in absent in Non-Halal mode |
+| Dish Google Maps link | Official keyless search URL with coarse around-place `near 3.14,101.69`, no key/token |
+| Live nearby discovery | One real Overpass POST returned **60 places within 3 km**; 12 cards rendered initially (`Menunjukkan 12 daripada 60 tempat`), honest statuses (`unknown` / `reported_halal`), progressive “show more” loaded more cards |
+| Live directions link | First live place `Restoran Heritage One Station`: directions `https://www.google.com/maps/dir/?api=1&destination=3.1404499%2C101.6935743` (unrounded public OSM node `2455239666`), search `…query=Restoran%20Heritage%20One%20Station%20near%203.14%2C101.69`, OSM link `https://www.openstreetmap.org/node/2455239666`; both Google Maps links returned **HTTP 200** on HEAD |
+| Fast-food discovery | Kind filter `fast_food` narrowed the cached live results without a second Overpass request |
+| Strict Halal on live data | Returned honest empty state (“Tiada tempat dengan pengesahan halal rasmi…”), JAKIM link `https://www.halal.gov.my/`, generic fallback `restaurant near 3.14,101.69` (no halal claim), non-certification disclaimer, served from cache (still 1 Overpass request); opt-in community-reported showed 1 `reported_halal` card only with disclaimer retained |
+| Non-Halal on live KL data | Honest empty (no explicit `non_halal` place in this KL result set); unknown places were not reclassified |
+| PWA scope / offline | SW active at `https://v3xxxx.github.io/danexlab-makanapamy/sw.js` with scope `/danexlab-makanapamy/` and `workbox-precache-v2` cache; after going offline and reloading `#/katalog`, catalogue still showed **24 of 203 dishes** (same as online) from the real SW cache |
+| Mobile 390×844 | No horizontal overflow (0 px) on returning home, open menu, `#/berdekatan`, `#/katalog`, `#/tetapan`; fresh mobile onboarding shown correctly with 0 px overflow |
+| Console / network | **0 console errors, 0 page errors**; 2 failed requests were browser-aborted `net::ERR_ABORTED` (Open-Meteo forecast and Plus Jakarta Sans italic font) when the test toggled offline/reloaded — no HTTP 4xx/5xx and no functional failure |
+
+Captures from this run: 15 PNG files in `docs/screenshots/live-v0.2/` (9 desktop 1440×900, 6 mobile 390×844 @2x), including onboarding, returning home, Halal dish, live nearby, fast-food, strict Halal empty, community-reported Halal, offline catalogue, mobile menu and mobile routes.
+
+### 12.3 Service-worker upgrade v0.1.0-rc.1 → v0.2.0
+
+Test: `docs_dev/sw-upgrade-v01-to-v02.mjs`. A fresh browser context loaded the actual built `v0.1.0-rc.1` tag (old hashed entry `index-BpkBeLZg.js`, old SW 33,522 bytes) on a local origin/subpath; the server then switched the same origin/subpath to the current v0.2.0 `dist/` (new entry `index-CQT6a_tV.js`, new SW 33,505 bytes), simulating a GitHub Pages deployment replacement. Result: **8/8 checks passed**, 0 console errors, 0 page errors, 0 failed requests.
+
+- v0.1 SW active, controlling, precached 120 entries including `index-BpkBeLZg.js` and not the v0.2 chunk.
+- After the switch, `registration.update()` installed the v0.2 SW as **waiting** (old page remained on v0.1 assets) and the in-app update prompt appeared: “Versi baharu MakanApaMY tersedia.” / button “Muat semula”.
+- Clicking **Muat semula** activated the waiting SW and reloaded into the v0.2 build (`index-CQT6a_tV.js`); new SW active and controlling, no waiting/installing worker, `AppContext-C7AhmVoY.js` present in the precache and the old `index-BpkBeLZg.js` entry removed.
+- After going offline, a reload of the updated build still served the app shell (onboarding title “Kau dekat mana sekarang?”).
+
+This is a real service-worker lifecycle test on localhost using the tagged v0.1 build and the v0.2 build, not a physical returning visitor on the production origin; the production origin uses the same relative `sw.js` scope/update mechanism.
+
+### 12.4 Post-deploy bounded live API smoke
+
+`npm run smoke:live` was re-run after publication and passed **5/5**:
+
+- Open-Meteo forecast (KL, rounded coords): HTTP 200, temp 27.2°C, code 53, humidity 87%.
+- Nominatim reverse geocode (3.14, 101.69): HTTP 200, label “Bukit Bintang”.
+- Overpass bounded query (around 400 m, KL centre): HTTP 200, 6 elements (sample: Restoran Heritage One Station).
+- Official keyless Google Maps URL format: PASS.
+- New dish source URLs reachable: 37/37.
+
+### 12.5 Reproduce post-deploy checks
+
+```bash
+node docs_dev/postdeploy-smoke.mjs       # relies on gitignored local script/evidence
+npm run smoke:live
+gh run view 52941823749 --repo V3XXXX/danexlab-makanapamy
+gh run view 52941839376 --repo V3XXXX/danexlab-makanapamy
+gh release view v0.2.0 --repo V3XXXX/danexlab-makanapamy
+```
+
+Service-worker upgrade test: rebuild the `v0.1.0-rc.1` tag in a temporary worktree, then run the two-phase server test documented in `docs_dev/progress.md`.

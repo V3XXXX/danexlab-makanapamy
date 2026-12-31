@@ -33,7 +33,7 @@ MakanApaMY is honest about how it was built. This page explains what AI did, wha
 | Wrong or dead reference URL | `npm run fetch:sources` schema check plus live HTTP reachability check over every unique URL; 404 pages replaced with relevant existing articles |
 | Wrong image licence or missing credit | Automated Commons licence allow-list, credit/metadata checks, `audit:images`, `audit:repo` coverage check of all photos in `docs/CREDITS.md` |
 | Price mistaken for a real menu price | Every price labelled as an estimate; README, About page and UI disclaimers |
-| AI hallucinated code or regressions | Typecheck, ESLint, 172 unit/integration tests (14 files), 57 Playwright E2E tests, axe scans, build and offline PWA test (v0.2.0 local RC; v0.1.0-rc.1 baseline was 122 tests / 31 E2E) |
+| AI hallucinated code or regressions | Typecheck, ESLint, 174 unit/integration tests (14 files), 57 Playwright E2E tests, axe scans, build, offline PWA and service-worker upgrade tests, post-deploy production smoke 37/37 (v0.2.0 Public Beta; v0.1.0-rc.1 baseline was 122 tests / 31 E2E) |
 | Privacy or secret leak | Strict CSP, no analytics, no runtime AI, `audit:repo` scans for credentials, emails and machine paths |
 
 ## Tools
@@ -42,7 +42,7 @@ Development used an AI coding agent (OpenCode) running large language model assi
 
 ## Publication
 
-The public repository and GitHub Pages deployment were created after explicit owner approval of the destination account, push and deployment. The live URL and verification evidence are recorded in [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md).
+The public repository and GitHub Pages deployment were created after explicit owner approval of the destination account, push and deployment. **v0.2.0 Public Beta** was published on 2026-12-31 after explicit owner approval of the final corrections (exact Google Maps establishment destinations, Halal-mode non-certification disclaimer) and release positioning. The live URL, CI/deployment runs, GitHub Release and post-deploy verification are recorded in [`QA_REPORT.md`](QA_REPORT.md) §9/§12 and [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md).
 
 No third-party AI provider credentials, paid AI subscriptions or API keys are required to run, build or test the app.
 

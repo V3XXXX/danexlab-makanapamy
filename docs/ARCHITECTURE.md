@@ -190,7 +190,7 @@ Throttling: in-flight dedupe, user-triggered only, no background polling.
 - `vite build` → static `dist/` (base `./`). Works at any static subpath.
 - `.github/workflows/ci.yml`: install, verify (typecheck, lint, tests, build, audits), Playwright E2E against subpath build.
 - `.github/workflows/pages.yml`: manual `workflow_dispatch` only (owner-gated).
-- v0.1.0-rc.1 is live at <https://v3xxxx.github.io/danexlab-makanapamy/>. v0.2.0 is local-only on branch `feature/v0.2-location-first` pending owner approval.
+- **v0.2.0 Public Beta** is live at <https://v3xxxx.github.io/danexlab-makanapamy/> (tag `v0.2.0`, release commit `215a45c`, published 2026-12-31 via manual Pages run 52941839376 after owner approval). The v0.1.0-rc.1 baseline tag (`a8d9b5b`) remains untouched. CI run 52941823749 passed on `215a45c`.
 
 ## 10. Risks & mitigations
 
