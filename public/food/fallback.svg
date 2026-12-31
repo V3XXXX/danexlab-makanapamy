@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Illustrasi mangkuk makanan DanexLab">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="3.2" fill="#141613"/>
+    </pattern>
+    <pattern id="dotsLime" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="3" fill="#D4FA45"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="#F5F2E9"/>
+  <rect x="0" y="0" width="430" height="900" fill="#D4FA45"/>
+  <rect x="0" y="620" width="1200" height="280" fill="#141613"/>
+  <rect x="60" y="60" width="300" height="230" fill="url(#dots)" opacity="0.9"/>
+  <circle cx="880" cy="300" r="250" fill="#FF6347"/>
+  <circle cx="880" cy="300" r="250" fill="none" stroke="#141613" stroke-width="10"/>
+  <path d="M700 640 L1130 140" stroke="#F5F2E9" stroke-width="22" stroke-linecap="round"/>
+  <path d="M752 660 L1150 210" stroke="#F5F2E9" stroke-width="22" stroke-linecap="round"/>
+  <path d="M700 640 L1130 140" stroke="#141613" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <rect x="165" y="405" width="620" height="46" rx="23" fill="#141613"/>
+  <rect x="190" y="392" width="570" height="36" rx="18" fill="#F5F2E9" stroke="#141613" stroke-width="8"/>
+  <path d="M215 430 h520 c-10 150 -110 235 -260 235 S225 580 215 430Z" fill="#141613"/>
+  <path d="M250 466 h450 c-28 100 -108 162 -225 162 S278 566 250 466Z" fill="#D4FA45"/>
+  <path d="M300 500c30 40 40 70 40 98M590 500c-20 42-28 68-28 98" fill="none" stroke="#141613" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="400" cy="548" r="32" fill="#FF6347" stroke="#141613" stroke-width="9"/>
+  <circle cx="496" cy="576" r="25" fill="#F5F2E9" stroke="#141613" stroke-width="9"/>
+  <circle cx="566" cy="534" r="20" fill="#141613"/>
+  <path d="M430 610c40-20 92-20 130 0" fill="none" stroke="#141613" stroke-width="9" stroke-linecap="round"/>
+  <path d="M360 410c-28-44 30-60 4-108M440 410c-28-44 30-60 4-108" fill="none" stroke="#141613" stroke-width="15" stroke-linecap="round"/>
+  <rect x="80" y="700" width="290" height="86" fill="#D4FA45"/>
+  <text x="104" y="758" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="42" letter-spacing="2" fill="#141613">MAKAN DULU</text>
+  <text x="780" y="770" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="36" fill="#F5F2E9">FOTO BELUM ADA</text>
+  <text x="780" y="818" font-family="Courier New, monospace" font-size="24" fill="#D4FA45">TAPI SELERA TETAP ADA.</text>
+  <rect x="1030" y="60" width="110" height="110" fill="url(#dotsLime)"/>
+  <rect x="60" y="830" width="500" height="10" fill="#FF6347"/>
+</svg>

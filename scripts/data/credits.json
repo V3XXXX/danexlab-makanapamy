@@ -1,0 +1,1164 @@
+{
+  "nasi-lemak": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "nasi-kerabu": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "nasi-dagang": {
+    "image": "food/nasi-dagang.webp",
+    "author": "Muhayminismail",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasi_Dagang.jpg",
+    "title": "File:Nasi Dagang.jpg",
+    "query": "Nasi dagang Malaysia",
+    "bytes": 0
+  },
+  "nasi-tumpang": {
+    "image": "food/nasi-tumpang.webp",
+    "author": "Maslight",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasi_Tumpang.jpg",
+    "title": "File:Nasi Tumpang.jpg",
+    "query": "Nasi tumpang",
+    "bytes": 0
+  },
+  "nasi-kandar": {
+    "image": "food/nasi-kandar.webp",
+    "author": "Wiki Asmah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasi_kandar_-_02.jpg",
+    "title": "File:Nasi kandar - 02.jpg",
+    "query": "Nasi kandar",
+    "bytes": 0
+  },
+  "nasi-minyak": {
+    "image": "food/nasi-minyak.webp",
+    "author": "Mdsheth1986",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasi_Minyak_kosong.jpg",
+    "title": "File:Nasi Minyak kosong.jpg",
+    "query": "Nasi minyak Malaysia",
+    "bytes": 0
+  },
+  "nasi-ambeng": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "nasi-ulam": {
+    "image": "food/nasi-ulam.webp",
+    "author": "Mdsheth1986",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasi_Ulam_bersama_Daging_Bakar.jpg",
+    "title": "File:Nasi Ulam bersama Daging Bakar.jpg",
+    "query": "Nasi ulam Malaysia",
+    "bytes": 0
+  },
+  "nasi-kukus": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "nasi-berlauk": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "nasi-kak-wok": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "nasi-impit": {
+    "image": "food/nasi-impit.webp",
+    "author": "Anarohana70",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sayur_lodeh,_nasi_impit_dengan_sambal_bilis.jpg",
+    "title": "File:Sayur lodeh, nasi impit dengan sambal bilis.jpg",
+    "query": "Nasi impit Malaysia",
+    "bytes": 0
+  },
+  "bubur-lambuk": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "bubur-ayam": {
+    "image": "food/bubur-ayam.webp",
+    "author": "Afrogindahood",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bubur_Ayam_Sukabumi.jpg",
+    "title": "File:Bubur Ayam Sukabumi.jpg",
+    "query": "Bubur ayam",
+    "bytes": 0
+  },
+  "lontong": {
+    "image": "food/lontong.webp",
+    "author": "No machine-readable author provided. Diádoco assumed (based on copyright claims).",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lontong.jpg",
+    "title": "File:Lontong.jpg",
+    "query": "Lontong",
+    "bytes": 0
+  },
+  "nasi-briyani": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "nasi-briyani-gam": {
+    "image": "food/nasi-briyani-gam.webp",
+    "author": "Nur Aishah Binti Abdullah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasi_Briyani_Gam_Ayam.jpg",
+    "title": "File:Nasi Briyani Gam Ayam.jpg",
+    "query": "Briyani gam Malaysia",
+    "bytes": 0
+  },
+  "nasi-ayam-hainan": {
+    "image": "food/nasi-ayam-hainan.webp",
+    "author": "Daniel Lu ( User:dllu )",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice_at_Chatterbox_Cafe_MGM_Macau_dllu.jpg",
+    "title": "File:Hainanese chicken rice at Chatterbox Cafe MGM Macau dllu.jpg",
+    "query": "Hainanese chicken rice",
+    "bytes": 0
+  },
+  "nasi-ayam-bebola": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "nasi-ganja": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "char-siew-fan": {
+    "image": "food/char-siew-fan.webp",
+    "author": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Char_Siu_and_Siu_Yuk_in_Tai_Po.jpg",
+    "title": "File:Char Siu and Siu Yuk in Tai Po.jpg",
+    "query": "Char siu",
+    "bytes": 0
+  },
+  "claypot-chicken-rice": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "bubur-pedas": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "pulut-mempelam": {
+    "image": "food/pulut-mempelam.webp",
+    "author": "Dennis Wong from Hong Kong, Hong Kong",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg",
+    "title": "File:Mango sticy rice (3859549574).jpg",
+    "query": "Mango sticky rice",
+    "bytes": 0
+  },
+  "mee-rebus": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "mee-bandung-muar": {
+    "image": "food/mee-bandung-muar.webp",
+    "author": "Sham Hardy",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mee_Bandung_Muar.jpg",
+    "title": "File:Mee Bandung Muar.jpg",
+    "query": "Mee bandung Muar Malaysia",
+    "bytes": 0
+  },
+  "mee-siput-muar": {
+    "image": "food/mee-siput-muar.webp",
+    "author": "DominicTei",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mee_Siput.jpg",
+    "title": "File:Mee Siput.jpg",
+    "query": "Mee siput Muar",
+    "bytes": 0
+  },
+  "laksa-johor": {
+    "image": "food/laksa-johor.webp",
+    "author": "OreosDippedwithMilk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laksa_Johor_Roza_Roslan_2.jpg",
+    "title": "File:Laksa Johor Roza Roslan 2.jpg",
+    "query": "Laksa Johor",
+    "bytes": 0
+  },
+  "laksa-kedah": {
+    "image": "food/laksa-kedah.webp",
+    "author": "Miss Izzah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laksa_Sarang_Semut.jpg",
+    "title": "File:Laksa Sarang Semut.jpg",
+    "query": "Laksa Kedah Malaysia",
+    "bytes": 0
+  },
+  "laksa-perlis": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "laksa-penang": {
+    "image": "food/laksa-penang.webp",
+    "author": "Ardzun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asam_Laksa_at_KLCC_(2).jpg",
+    "title": "File:Asam Laksa at KLCC (2).jpg",
+    "query": "Asam Laksa",
+    "bytes": 0
+  },
+  "laksa-sarawak": {
+    "image": "food/laksa-sarawak.webp",
+    "author": "Brownc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarawak_Laksa_from_Ximending,_Taipei.jpg",
+    "title": "File:Sarawak Laksa from Ximending, Taipei.jpg",
+    "query": "Laksa Sarawak Malaysia",
+    "bytes": 0
+  },
+  "laksam": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "mee-kari": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "char-kway-teow": {
+    "image": "food/char-kway-teow.webp",
+    "author": "Chen Siyuan",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charkwayteow.JPG",
+    "title": "File:Charkwayteow.JPG",
+    "query": "Char kway teow",
+    "bytes": 0
+  },
+  "koay-teow-thng": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "hokkien-mee-penang": {
+    "image": "food/hokkien-mee-penang.webp",
+    "author": "User: (WT-shared) Shoestring at wts wikivoyage",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hokkien_Mee,_Georgetown,_Penang,_Malaysia.JPG",
+    "title": "File:Hokkien Mee, Georgetown, Penang, Malaysia.JPG",
+    "query": "Penang Hokkien mee Malaysia",
+    "bytes": 0
+  },
+  "hokkien-mee-kl": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "pan-mee": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "curry-mee": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "wantan-mee": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "beef-noodle": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "ipoh-hor-fun": {
+    "image": "food/ipoh-hor-fun.webp",
+    "author": "Sharon Hahn Darlin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ipoh_Hor_Fun,_Yinzo_Kopi,_Ipoh,_Malaysia.jpg",
+    "title": "File:Ipoh Hor Fun, Yinzo Kopi, Ipoh, Malaysia.jpg",
+    "query": "Ipoh hor fun",
+    "bytes": 0
+  },
+  "kai-si-hor-fun": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "kolo-mee": {
+    "image": "food/kolo-mee.webp",
+    "author": "Lemmas123",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarawak_Kolo_Mee_Noodle_Dish.jpg",
+    "title": "File:Sarawak Kolo Mee Noodle Dish.jpg",
+    "query": "Kolo mee",
+    "bytes": 0
+  },
+  "kampua-mee": {
+    "image": "food/kampua-mee.webp",
+    "author": "Miss Izzah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mee_Kampua.jpg",
+    "title": "File:Mee Kampua.jpg",
+    "query": "Kampua mee Malaysia",
+    "bytes": 0
+  },
+  "tuaran-mee": {
+    "image": "food/tuaran-mee.webp",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gombak_Malaysia_Tuaran-Mee-01.jpg",
+    "title": "File:Gombak Malaysia Tuaran-Mee-01.jpg",
+    "query": "Tuaran mee",
+    "bytes": 0
+  },
+  "mee-goreng-mamak": {
+    "image": "food/mee-goreng-mamak.webp",
+    "author": "Wiki Farazi",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mee_goreng_mamak_20231114_133123.jpg",
+    "title": "File:Mee goreng mamak 20231114 133123.jpg",
+    "query": "Mee goreng mamak Malaysia",
+    "bytes": 0
+  },
+  "maggi-goreng": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "mee-udang": {
+    "image": "food/mee-udang.webp",
+    "author": "Hannah 50",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MEE_UDANG_LOKE_451.jpg",
+    "title": "File:MEE UDANG LOKE 451.jpg",
+    "query": "Mee udang",
+    "bytes": 0
+  },
+  "mee-celup": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "char-koay-kak": {
+    "image": "food/char-koay-kak.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turnip_cake_at_Chua_Lam%27s_Dim_Sum_(20201120174336).jpg",
+    "title": "File:Turnip cake at Chua Lam's Dim Sum (20201120174336).jpg",
+    "query": "Char koay kak",
+    "bytes": 0
+  },
+  "pork-noodle-soup": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "kompia": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "roti-canai": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "roti-tisu": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "murtabak": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "tosai": {
+    "image": "food/tosai.webp",
+    "author": "Orderinchaos",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_at_Warwick_WA.jpg",
+    "title": "File:Masala Dosa at Warwick WA.jpg",
+    "query": "Dosa Malaysia",
+    "bytes": 0
+  },
+  "poori": {
+    "image": "food/poori.webp",
+    "author": "Johor Haki, owner of the \"joHoRkAki siNGApoRE TRAvEL FooD LiFEsTyLE BLoG\".",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vegan_tali_Annalakshmi.JPG",
+    "title": "File:Vegan tali Annalakshmi.JPG",
+    "query": "Puri food Malaysia",
+    "bytes": 0
+  },
+  "capati": {
+    "image": "food/capati.webp",
+    "author": "Kritzolina",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chapati_making_at_the_Chokhi_Dhani_Resort_Panchkula_08.jpg",
+    "title": "File:Chapati making at the Chokhi Dhani Resort Panchkula 08.jpg",
+    "query": "Chapati",
+    "bytes": 0
+  },
+  "naan": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "idli": {
+    "image": "food/idli.webp",
+    "author": "NIS2",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Idli_chicken_curry.jpg",
+    "title": "File:Idli chicken curry.jpg",
+    "query": "Idli Malaysia",
+    "bytes": 0
+  },
+  "vadai": {
+    "image": "food/vadai.webp",
+    "author": "Gaurav Dhwaj Khadka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vada_Food.jpg",
+    "title": "File:Vada Food.jpg",
+    "query": "Vada food",
+    "bytes": 0
+  },
+  "banana-leaf-rice": {
+    "image": "food/banana-leaf-rice.webp",
+    "author": "Misaochan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_leaf_rice.jpg",
+    "title": "File:Banana leaf rice.jpg",
+    "query": "Banana leaf rice Malaysia",
+    "bytes": 0
+  },
+  "putu-mayam": {
+    "image": "food/putu-mayam.webp",
+    "author": "Alpha from Melbourne, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Putu_-_Kuantan_Market_MYR2_(4574015276).jpg",
+    "title": "File:Putu - Kuantan Market MYR2 (4574015276).jpg",
+    "query": "Putu mayam Malaysia",
+    "bytes": 0
+  },
+  "appam": {
+    "image": "food/appam.webp",
+    "author": "Sanmuhi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sweet_Appam_-_The_Dessert_for_Breakfast.webp",
+    "title": "File:Sweet Appam - The Dessert for Breakfast.webp",
+    "query": "Appam Malaysia",
+    "bytes": 0
+  },
+  "pani-puri": {
+    "image": "food/pani-puri.webp",
+    "author": "Sutapa Pal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gol_Guppas-Noida-UP-SP001.jpg",
+    "title": "File:Gol Guppas-Noida-UP-SP001.jpg",
+    "query": "Panipuri",
+    "bytes": 0
+  },
+  "ayam-tandoori": {
+    "image": "food/ayam-tandoori.webp",
+    "author": "AngMoKio",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:TandooriChicken.jpg",
+    "title": "File:TandooriChicken.jpg",
+    "query": "Tandoori chicken Malaysia",
+    "bytes": 0
+  },
+  "ayam-varuval": {
+    "image": "food/ayam-varuval.webp",
+    "author": "Nur Aishah Binti Abdullah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Varuval.jpg",
+    "title": "File:Chicken Varuval.jpg",
+    "query": "Chicken varuval",
+    "bytes": 0
+  },
+  "roti-bakar": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "telur-separuh-masak": {
+    "image": "food/telur-separuh-masak.webp",
+    "author": "ProjectManhattan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Half_boiled_eggs_with_coffee.jpg",
+    "title": "File:Half boiled eggs with coffee.jpg",
+    "query": "Half boiled eggs",
+    "bytes": 0
+  },
+  "roti-john": {
+    "image": "food/roti-john.webp",
+    "author": "stef yau from Seattle, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roti_John_-_served.jpg",
+    "title": "File:Roti John - served.jpg",
+    "query": "Roti john Malaysia",
+    "bytes": 0
+  },
+  "apam-balik": {
+    "image": "food/apam-balik.webp",
+    "author": "Yun Huang Yong",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giant_Apam_Balik.jpg",
+    "title": "File:Giant Apam Balik.jpg",
+    "query": "Apam balik",
+    "bytes": 0
+  },
+  "roti-jala": {
+    "image": "food/roti-jala.webp",
+    "author": "Popo le Chien",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roti_jala_penang.JPG",
+    "title": "File:Roti jala penang.JPG",
+    "query": "Roti jala",
+    "bytes": 0
+  },
+  "kacang-pool": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "rendang-daging": {
+    "image": "food/rendang-daging.webp",
+    "author": "Unknown Wikimedia Commons contributor",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamb_rendang.jpg",
+    "title": "File:Lamb rendang.jpg",
+    "query": "Rendang",
+    "bytes": 0
+  },
+  "daging-salai-masak-lemak": {
+    "image": "food/daging-salai-masak-lemak.webp",
+    "author": "Mdsheth1986",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daging_Salai_Masak_Lemak_Cili_Api.jpg",
+    "title": "File:Daging Salai Masak Lemak Cili Api.jpg",
+    "query": "Daging salai masak lemak",
+    "bytes": 0
+  },
+  "ayam-masak-lemak-cili-api": {
+    "image": "food/ayam-masak-lemak-cili-api.webp",
+    "author": "Mdsheth1986",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayam_Salai_Masak_Lemak_Cili_Api.jpg",
+    "title": "File:Ayam Salai Masak Lemak Cili Api.jpg",
+    "query": "Ayam masak lemak cili api",
+    "bytes": 0
+  },
+  "ayam-percik": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "rendang-tok": {
+    "image": "food/rendang-tok.webp",
+    "author": "azuanrazali",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rendang_Tok_%26_Ketupat_Palas.jpg",
+    "title": "File:Rendang Tok & Ketupat Palas.jpg",
+    "query": "Rendang tok Malaysia",
+    "bytes": 0
+  },
+  "gulai-tempoyak-ikan-patin": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "ikan-bakar": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "asam-pedas-melaka": {
+    "image": "food/asam-pedas-melaka.webp",
+    "author": "Zhilal Darma",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ikan_Asam_Pedas_Mempawah.jpg",
+    "title": "File:Ikan Asam Pedas Mempawah.jpg",
+    "query": "Asam pedas",
+    "bytes": 0
+  },
+  "kari-kepala-ikan": {
+    "image": "food/kari-kepala-ikan.webp",
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish_head_curry_peranakan_z.JPG",
+    "title": "File:Fish head curry peranakan z.JPG",
+    "query": "Fish head curry",
+    "bytes": 0
+  },
+  "sup-kambing": {
+    "image": "food/sup-kambing.webp",
+    "author": "Edwin Maolana from Depok | Jakarta | Batam, Indonesia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sup_kepala_kambing.jpg",
+    "title": "File:Sup kepala kambing.jpg",
+    "query": "Sup kambing",
+    "bytes": 0
+  },
+  "bak-kut-teh": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "ayam-pongteh": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "babi-pongteh": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "curry-kapitan": {
+    "image": "food/curry-kapitan.webp",
+    "author": "Alpha from Melbourne, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasi_Lemak_Special_with_Chicken_Curry_Kapitan_and_Sambal_Eggpant_-_Nudle_N_Wraps_(2194145775).jpg",
+    "title": "File:Nasi Lemak Special with Chicken Curry Kapitan and Sambal Eggpant - Nudle N Wraps (2194145775).jpg",
+    "query": "Curry kapitan",
+    "bytes": 0
+  },
+  "inche-kabin": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "jiu-hu-char": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "otak-otak": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "satay": {
+    "image": "food/satay.webp",
+    "author": "Sharon Hahn Darlin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Satay_in_Melaka_March_2023.jpg",
+    "title": "File:Satay in Melaka March 2023.jpg",
+    "query": "Satay Malaysia",
+    "bytes": 0
+  },
+  "satay-celup": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "sambal-udang": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "sotong-goreng-tepung": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "yong-tau-foo": {
+    "image": "food/yong-tau-foo.webp",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yong_tau_foo_buffet_style.jpg",
+    "title": "File:Yong tau foo buffet style.jpg",
+    "query": "Yong tau foo Malaysia",
+    "bytes": 0
+  },
+  "chee-cheong-fun": {
+    "image": "food/chee-cheong-fun.webp",
+    "author": "No machine-readable author provided. GS417~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GD_Rice_Product_1.JPG",
+    "title": "File:GD Rice Product 1.JPG",
+    "query": "Chee cheong fun",
+    "bytes": 0
+  },
+  "oh-chien": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "lor-bak": {
+    "image": "food/lor-bak.webp",
+    "author": "Chensiyuan at en.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ngohiang.JPG",
+    "title": "File:Ngohiang.JPG",
+    "query": "Lor bak",
+    "bytes": 0
+  },
+  "pekasam": {
+    "image": "food/pekasam.webp",
+    "author": "Ezagren ( bicara / talk )",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iwak_Pakasam_Basanga.JPG",
+    "title": "File:Iwak Pakasam Basanga.JPG",
+    "query": "Pekasam",
+    "bytes": 0
+  },
+  "sambal-hitam-pahang": {
+    "image": "food/sambal-hitam-pahang.webp",
+    "author": "Mdsheth1986",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sambal_Hitam_Pahang.jpg",
+    "title": "File:Sambal Hitam Pahang.jpg",
+    "query": "Sambal hitam Pahang",
+    "bytes": 0
+  },
+  "ketupat-sotong": {
+    "image": "food/ketupat-sotong.webp",
+    "author": "Mdsheth1986",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ketupat_Sotong_Terengganu.jpg",
+    "title": "File:Ketupat Sotong Terengganu.jpg",
+    "query": "Ketupat sotong Malaysia",
+    "bytes": 0
+  },
+  "sata": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "pai-tee": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "itek-tim": {
+    "image": "food/itek-tim.webp",
+    "author": "Banej",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itik_Tim_(Nyonya_Salted_Vegetable_Duck_Soup).jpg",
+    "title": "File:Itik Tim (Nyonya Salted Vegetable Duck Soup).jpg",
+    "query": "Itek tim",
+    "bytes": 0
+  },
+  "hinava": {
+    "image": "food/hinava.webp",
+    "author": "Terencetulus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hinava_Sabah.jpg",
+    "title": "File:Hinava Sabah.jpg",
+    "query": "Hinava Malaysia",
+    "bytes": 0
+  },
+  "pinasakan-sada": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "sinalau-bakas": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "sup-tulang-gearbox": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "keropok-amplang": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "penyaram": {
+    "image": "food/penyaram.webp",
+    "author": "Ranking Update",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuih_pinjaram_(Penyaram).jpg",
+    "title": "File:Kuih pinjaram (Penyaram).jpg",
+    "query": "Penyaram Malaysia",
+    "bytes": 0
+  },
+  "kelupis": {
+    "image": "food/kelupis.webp",
+    "author": "Night Lantern",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kelupis.jpg",
+    "title": "File:Kelupis.jpg",
+    "query": "Kelupis",
+    "bytes": 0
+  },
+  "bosou": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "sambal-tuhau": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "lihing": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "manok-pansuh": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "umai": {
+    "image": "food/umai.webp",
+    "author": "Benjy8769",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Umai,_a_Melanau_dish.jpg",
+    "title": "File:Umai, a Melanau dish.jpg",
+    "query": "Umai",
+    "bytes": 0
+  },
+  "midin-goreng-belacan": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "ikan-terubuk-masin": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "sup-terung-dayak": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "tuak": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "kek-lapis-sarawak": {
+    "image": "food/kek-lapis-sarawak.webp",
+    "author": "bob P-&-S",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kek_Lapis_Sarawak.jpg",
+    "title": "File:Kek Lapis Sarawak.jpg",
+    "query": "Kek lapis Sarawak",
+    "bytes": 0
+  },
+  "pisang-goreng": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "cekodok-pisang": {
+    "image": "food/cekodok-pisang.webp",
+    "author": "Syafls",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CokodokPisang.jpg",
+    "title": "File:CokodokPisang.jpg",
+    "query": "Cekodok pisang Malaysia",
+    "bytes": 0
+  },
+  "karipap": {
+    "image": "food/karipap.webp",
+    "author": "stef yau from Seattle, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bite_of_Curry_Puff.jpg",
+    "title": "File:Bite of Curry Puff.jpg",
+    "query": "Karipap",
+    "bytes": 0
+  },
+  "popia-goreng": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "tauhu-sumbat": {
+    "image": "food/tauhu-sumbat.webp",
+    "author": "Wiki Farazi",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:WikiFarazi-Tauhu_sumbat_dengan_sambal_cili.jpg",
+    "title": "File:WikiFarazi-Tauhu sumbat dengan sambal cili.jpg",
+    "query": "Tauhu sumbat Malaysia",
+    "bytes": 0
+  },
+  "kuih-lapis": {
+    "image": "food/kuih-lapis.webp",
+    "author": "Fikku fiq",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaysian_Kuih_Lapis_(Flower-shaped).jpg",
+    "title": "File:Malaysian Kuih Lapis (Flower-shaped).jpg",
+    "query": "Kuih lapis",
+    "bytes": 0
+  },
+  "onde-onde": {
+    "image": "food/onde-onde.webp",
+    "author": "Yun Huang Yong from Harbord, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Onde-onde.jpg",
+    "title": "File:Onde-onde.jpg",
+    "query": "Onde onde Melaka",
+    "bytes": 0
+  },
+  "seri-muka": {
+    "image": "food/seri-muka.webp",
+    "author": "Reedz Malik",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seri_Muka_in_Malaysia.jpg",
+    "title": "File:Seri Muka in Malaysia.jpg",
+    "query": "Seri muka",
+    "bytes": 0
+  },
+  "kuih-koci": {
+    "image": "food/kuih-koci.webp",
+    "author": "avlxyz",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuih_Kochi.jpg",
+    "title": "File:Kuih Kochi.jpg",
+    "query": "Kuih koci",
+    "bytes": 0
+  },
+  "kuih-lopes": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "pulut-inti": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "pulut-panggang": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "bahulu": {
+    "image": "food/bahulu.webp",
+    "author": "amrufm",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khairul_Izwan_Wedding_@_Bukit_Jelutong.jpg",
+    "title": "File:Khairul Izwan Wedding @ Bukit Jelutong.jpg",
+    "query": "Bahulu",
+    "bytes": 0
+  },
+  "kuih-bangkit": {
+    "image": "food/kuih-bangkit.webp",
+    "author": "Midori",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kue_bangkit.JPG",
+    "title": "File:Kue bangkit.JPG",
+    "query": "Kuih bangkit",
+    "bytes": 0
+  },
+  "dodol": {
+    "image": "food/dodol.webp",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dodol_Garut_Cihampelas_Bandung.JPG",
+    "title": "File:Dodol Garut Cihampelas Bandung.JPG",
+    "query": "Dodol",
+    "bytes": 0
+  },
+  "wajik": {
+    "image": "food/wajik.webp",
+    "author": "Danangtrihartanto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:8._Wajik_2.jpg",
+    "title": "File:8. Wajik 2.jpg",
+    "query": "Wajik",
+    "bytes": 0
+  },
+  "tapai-pulut": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "kuih-ketayap": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "pengat-pisang": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "bubur-kacang-hijau": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "tau-fu-fah": {
+    "image": "food/tau-fu-fah.webp",
+    "author": "AyyanD",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tau_foo_fah_being_sold,_Malaysia.jpg",
+    "title": "File:Tau foo fah being sold, Malaysia.jpg",
+    "query": "Douhua Malaysia",
+    "bytes": 0
+  },
+  "cendol-melaka": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "cendol-penang": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "ais-kacang": {
+    "image": "food/ais-kacang.webp",
+    "author": "Andrew Bogott",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ais_kacang.jpg",
+    "title": "File:Ais kacang.jpg",
+    "query": "Ais kacang",
+    "bytes": 0
+  },
+  "rojak-buah": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "rojak-mamak": {
+    "image": "food/rojak-mamak.webp",
+    "author": "Unknown Wikimedia Commons contributor",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mamak_rojak.jpg",
+    "title": "File:Mamak rojak.jpg",
+    "query": "Rojak mamak Malaysia",
+    "bytes": 0
+  },
+  "pasembur": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "keropok-lekor": {
+    "image": "food/keropok-lekor.webp",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keropok_Lekor_Perhentians.jpg",
+    "title": "File:Keropok Lekor Perhentians.jpg",
+    "query": "Keropok lekor Malaysia",
+    "bytes": 0
+  },
+  "emping": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "heong-peah": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "tau-sar-piah": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "mooncake": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "yee-sang": {
+    "image": "food/yee-sang.webp",
+    "author": "Pauloleong2002",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yusheng_(_in_Shunde,_Guangdong).jpg",
+    "title": "File:Yusheng ( in Shunde, Guangdong).jpg",
+    "query": "Yusheng",
+    "bytes": 0
+  },
+  "puding-diraja": {
+    "image": "food/puding-diraja.webp",
+    "author": "Ahmad Ali Karim",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puding_Diraja_(2).JPG",
+    "title": "File:Puding Diraja (2).JPG",
+    "query": "Puding Diraja Pahang Malaysia",
+    "bytes": 0
+  },
+  "durian": {
+    "image": "food/durian.webp",
+    "author": "Maksym Kozlenko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Durian_for_sale_in_Sydney_store.jpg",
+    "title": "File:Durian for sale in Sydney store.jpg",
+    "query": "Durian",
+    "bytes": 0
+  },
+  "teh-tarik": {
+    "image": "food/teh-tarik.webp",
+    "author": "Wiki Asmah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teh_tarik_-_01.jpg",
+    "title": "File:Teh tarik - 01.jpg",
+    "query": "Teh tarik Malaysia Malaysia",
+    "bytes": 0
+  },
+  "kopi-o": {
+    "image": "food/kopi-o.webp",
+    "author": "Digital Terrorist",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kopi_O.jpg",
+    "title": "File:Kopi O.jpg",
+    "query": "Kopi O Malaysia",
+    "bytes": 0
+  },
+  "milo-dinosaur": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "sirap-bandung": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "air-mata-kucing": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "limau-ais": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "teh-o-ais-limau": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  },
+  "teh-o": {
+    "fallback": true,
+    "reason": "no accepted-licence bitmap found"
+  }
+}

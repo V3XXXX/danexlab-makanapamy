@@ -1,0 +1,67 @@
+name: Data correction
+description: Report an inaccurate dish, translation, price estimate, state association, dietary tag or source link.
+title: "[Data]: "
+labels: ["data", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih for helping keep the catalogue honest. Prices must stay labelled as estimates. Dietary tags are ingredient/preparation guidance, never halal certification or medical advice. Photos must be from Wikimedia Commons under CC0, public domain, CC BY or CC BY-SA.
+  - type: input
+    id: dish
+    attributes:
+      label: Dish name or ID
+      description: e.g. "Nasi lemak" or "nasi-lemak".
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: What needs correcting?
+      multiple: true
+      options:
+        - Malay name or description
+        - English name or description
+        - State or territory association
+        - Price estimate (MYR range)
+        - Meal, weather or mood tag
+        - Dietary tag
+        - Category
+        - Reference or source URL
+        - Photo or attribution
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current value or wording
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed correction
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Reliable sources
+      description: One https URL per line (Wikipedia, Wikimedia Commons, official tourism/cultural pages, reputable food references). Explain what each source supports.
+      placeholder: |
+        https://...
+        https://...
+    validations:
+      required: true
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Honesty checks
+      options:
+        - label: I am not claiming halal certification, nutrition facts or a verified menu price without a cited source.
+          required: true
+        - label: I checked that the source links are real, reachable and relevant.
+          required: true
+        - label: For photo changes, the image is on Wikimedia Commons with CC0, public domain, CC BY or CC BY-SA, and I included the author/licence/source.
+          required: true

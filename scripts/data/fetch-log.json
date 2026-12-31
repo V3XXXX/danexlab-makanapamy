@@ -1,0 +1,1344 @@
+[
+  {
+    "id": "nasi-lemak",
+    "query": "Nasi lemak",
+    "at": "2026-12-31T05:50:40.611Z",
+    "result": "miss"
+  },
+  {
+    "id": "nasi-kerabu",
+    "query": "Nasi kerabu",
+    "at": "2026-12-31T05:50:41.887Z",
+    "result": "miss"
+  },
+  {
+    "id": "nasi-dagang",
+    "query": "Nasi dagang Malaysia",
+    "title": "File:Nasi Dagang.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:50:45.260Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-tumpang",
+    "query": "Nasi tumpang",
+    "title": "File:Nasi Tumpang.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:50:48.072Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-kandar",
+    "query": "Nasi kandar",
+    "title": "File:Nasi kandar - 02.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:50:50.731Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-minyak",
+    "query": "Nasi minyak Malaysia",
+    "title": "File:Nasi Minyak kosong.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:50:53.840Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-ambeng",
+    "query": "Nasi ambeng",
+    "at": "2026-12-31T05:50:55.032Z",
+    "result": "miss"
+  },
+  {
+    "id": "nasi-ulam",
+    "query": "Nasi ulam Malaysia",
+    "title": "File:Nasi Ulam bersama Daging Bakar.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:50:58.435Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-kukus",
+    "query": "Nasi kukus",
+    "title": "File:瀬戸の染飯（レプリカ）.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:01.194Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-berlauk",
+    "query": "Nasi berlauk",
+    "at": "2026-12-31T05:51:02.484Z",
+    "result": "miss"
+  },
+  {
+    "id": "nasi-kak-wok",
+    "query": "Nasi kak wok",
+    "at": "2026-12-31T05:51:03.701Z",
+    "result": "miss"
+  },
+  {
+    "id": "nasi-impit",
+    "query": "Nasi impit Malaysia",
+    "title": "File:Sayur lodeh, nasi impit dengan sambal bilis.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:06.963Z",
+    "result": "ok"
+  },
+  {
+    "id": "bubur-lambuk",
+    "query": "Bubur lambuk",
+    "at": "2026-12-31T05:51:08.234Z",
+    "result": "miss"
+  },
+  {
+    "id": "bubur-ayam",
+    "query": "Bubur ayam",
+    "title": "File:Bubur Ayam Sukabumi.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:10.895Z",
+    "result": "ok"
+  },
+  {
+    "id": "lontong",
+    "query": "Lontong",
+    "title": "File:Lontong.jpg",
+    "license": "CC BY 3.0",
+    "at": "2026-12-31T05:51:13.778Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-briyani",
+    "query": "Biryani",
+    "at": "2026-12-31T05:51:14.769Z",
+    "result": "miss"
+  },
+  {
+    "id": "nasi-briyani-gam",
+    "query": "Briyani gam Malaysia",
+    "title": "File:Nasi Briyani Gam Ayam.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:17.226Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-ayam-hainan",
+    "query": "Hainanese chicken rice",
+    "title": "File:Hainanese chicken rice at Chatterbox Cafe MGM Macau dllu.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:20.053Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-ayam-bebola",
+    "query": "Chicken rice ball Melaka",
+    "at": "2026-12-31T05:51:21.207Z",
+    "result": "miss"
+  },
+  {
+    "id": "nasi-ganja",
+    "query": "Nasi ganja Ipoh",
+    "at": "2026-12-31T05:51:22.646Z",
+    "result": "miss"
+  },
+  {
+    "id": "char-siew-fan",
+    "query": "Char siu rice Malaysia",
+    "title": "File:My Mum's Laksa - Laksa Me (1193968200).jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:51:25.733Z",
+    "result": "ok"
+  },
+  {
+    "id": "claypot-chicken-rice",
+    "query": "Claypot chicken rice",
+    "at": "2026-12-31T05:51:26.987Z",
+    "result": "miss"
+  },
+  {
+    "id": "bubur-pedas",
+    "query": "Bubur pedas Sarawak",
+    "at": "2026-12-31T05:51:28.225Z",
+    "result": "miss"
+  },
+  {
+    "id": "pulut-mempelam",
+    "query": "Mango sticky rice",
+    "title": "File:Mango sticy rice (3859549574).jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:51:30.541Z",
+    "result": "ok"
+  },
+  {
+    "id": "mee-rebus",
+    "query": "Mee rebus",
+    "at": "2026-12-31T05:51:31.842Z",
+    "result": "miss"
+  },
+  {
+    "id": "mee-bandung-muar",
+    "query": "Mee bandung Muar Malaysia",
+    "title": "File:Mee Bandung Muar.jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:51:33.813Z",
+    "result": "ok"
+  },
+  {
+    "id": "mee-siput-muar",
+    "query": "Mee siput Muar",
+    "title": "File:Mee Siput.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:35.035Z",
+    "result": "ok"
+  },
+  {
+    "id": "laksa-johor",
+    "query": "Laksa Johor",
+    "title": "File:Laksa Johor Roza Roslan 2.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:36.620Z",
+    "result": "ok"
+  },
+  {
+    "id": "laksa-kedah",
+    "query": "Laksa Kedah Malaysia",
+    "title": "File:Laksa Sarang Semut.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:38.816Z",
+    "result": "ok"
+  },
+  {
+    "id": "laksa-perlis",
+    "query": "Laksa Perlis",
+    "at": "2026-12-31T05:51:39.995Z",
+    "result": "miss"
+  },
+  {
+    "id": "laksa-penang",
+    "query": "Penang laksa",
+    "title": "File:Laksa Lemak - Penang Coffee House (19614192).jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:51:42.120Z",
+    "result": "ok"
+  },
+  {
+    "id": "laksa-sarawak",
+    "query": "Laksa Sarawak Malaysia",
+    "title": "File:Sarawak Laksa from Ximending, Taipei.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:44.301Z",
+    "result": "ok"
+  },
+  {
+    "id": "laksam",
+    "query": "Laksam",
+    "at": "2026-12-31T05:51:45.611Z",
+    "result": "miss"
+  },
+  {
+    "id": "mee-kari",
+    "query": "Mee kari",
+    "at": "2026-12-31T05:51:46.875Z",
+    "result": "miss"
+  },
+  {
+    "id": "char-kway-teow",
+    "query": "Char kway teow",
+    "title": "File:Charkwayteow.JPG",
+    "license": "Public domain",
+    "at": "2026-12-31T05:51:49.777Z",
+    "result": "ok"
+  },
+  {
+    "id": "koay-teow-thng",
+    "query": "Koay teow thng",
+    "at": "2026-12-31T05:51:51.098Z",
+    "result": "miss"
+  },
+  {
+    "id": "hokkien-mee-penang",
+    "query": "Penang Hokkien mee Malaysia",
+    "title": "File:Hokkien Mee, Georgetown, Penang, Malaysia.JPG",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:51:54.134Z",
+    "result": "ok"
+  },
+  {
+    "id": "hokkien-mee-kl",
+    "query": "Hokkien mee Kuala Lumpur Malaysia",
+    "title": "File:Petaling Street (18354635494).jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:51:56.909Z",
+    "result": "ok"
+  },
+  {
+    "id": "pan-mee",
+    "query": "Pan mee",
+    "at": "2026-12-31T05:51:58.228Z",
+    "result": "miss"
+  },
+  {
+    "id": "curry-mee",
+    "query": "Curry mee",
+    "at": "2026-12-31T05:51:59.286Z",
+    "result": "miss"
+  },
+  {
+    "id": "wantan-mee",
+    "query": "Wonton noodles",
+    "at": "2026-12-31T05:52:00.543Z",
+    "result": "miss"
+  },
+  {
+    "id": "beef-noodle",
+    "query": "Beef noodle soup",
+    "at": "2026-12-31T05:52:01.576Z",
+    "result": "miss"
+  },
+  {
+    "id": "ipoh-hor-fun",
+    "query": "Ipoh hor fun",
+    "title": "File:Ipoh Hor Fun, Yinzo Kopi, Ipoh, Malaysia.jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:52:04.479Z",
+    "result": "ok"
+  },
+  {
+    "id": "kai-si-hor-fun",
+    "query": "Kai si hor fun",
+    "at": "2026-12-31T05:52:05.693Z",
+    "result": "miss"
+  },
+  {
+    "id": "kolo-mee",
+    "query": "Kolo mee",
+    "title": "File:Sarawak Kolo Mee Noodle Dish.jpg",
+    "license": "CC0",
+    "at": "2026-12-31T05:52:08.621Z",
+    "result": "ok"
+  },
+  {
+    "id": "kampua-mee",
+    "query": "Kampua mee Malaysia",
+    "title": "File:Mee Kampua.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:52:11.659Z",
+    "result": "ok"
+  },
+  {
+    "id": "tuaran-mee",
+    "query": "Tuaran mee",
+    "title": "File:Gombak Malaysia Tuaran-Mee-01.jpg",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:52:13.960Z",
+    "result": "ok"
+  },
+  {
+    "id": "mee-goreng-mamak",
+    "query": "Mee goreng mamak Malaysia",
+    "title": "File:Mee goreng mamak 20231114 133123.jpg",
+    "license": "CC0",
+    "at": "2026-12-31T05:52:17.104Z",
+    "result": "ok"
+  },
+  {
+    "id": "maggi-goreng",
+    "query": "Maggi goreng",
+    "at": "2026-12-31T05:52:18.258Z",
+    "result": "miss"
+  },
+  {
+    "id": "mee-udang",
+    "query": "Mee udang",
+    "title": "File:MEE UDANG LOKE 451.jpg",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:52:20.688Z",
+    "result": "ok"
+  },
+  {
+    "id": "mee-celup",
+    "query": "Mee celup Kelantan",
+    "at": "2026-12-31T05:52:21.975Z",
+    "result": "miss"
+  },
+  {
+    "id": "char-koay-kak",
+    "query": "Char koay kak",
+    "title": "File:Turnip cake at Chua Lam's Dim Sum (20201120174336).jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:52:34.382Z",
+    "result": "ok"
+  },
+  {
+    "id": "pork-noodle-soup",
+    "query": "Pork noodle soup",
+    "at": "2026-12-31T05:52:36.123Z",
+    "result": "miss"
+  },
+  {
+    "id": "kompia",
+    "query": "Kompia",
+    "at": "2026-12-31T05:52:37.673Z",
+    "result": "miss"
+  },
+  {
+    "id": "roti-canai",
+    "query": "Roti canai",
+    "at": "2026-12-31T05:52:39.054Z",
+    "result": "miss"
+  },
+  {
+    "id": "roti-tisu",
+    "query": "Roti tisu",
+    "at": "2026-12-31T05:52:40.559Z",
+    "result": "miss"
+  },
+  {
+    "id": "murtabak",
+    "query": "Murtabak",
+    "at": "2026-12-31T05:52:41.987Z",
+    "result": "miss"
+  },
+  {
+    "id": "tosai",
+    "query": "Dosa Malaysia",
+    "title": "File:Masala Dosa at Warwick WA.jpg",
+    "license": "CC BY 4.0",
+    "at": "2026-12-31T05:52:45.270Z",
+    "result": "ok"
+  },
+  {
+    "id": "poori",
+    "query": "Puri food Malaysia",
+    "title": "File:Vegan tali Annalakshmi.JPG",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:52:49.073Z",
+    "result": "ok"
+  },
+  {
+    "id": "capati",
+    "query": "Chapati",
+    "title": "File:Chapati making at the Chokhi Dhani Resort Panchkula 08.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:52:52.049Z",
+    "result": "ok"
+  },
+  {
+    "id": "naan",
+    "query": "Naan",
+    "at": "2026-12-31T05:52:53.392Z",
+    "result": "miss"
+  },
+  {
+    "id": "idli",
+    "query": "Idli Malaysia",
+    "title": "File:Idli chicken curry.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:52:56.398Z",
+    "result": "ok"
+  },
+  {
+    "id": "vadai",
+    "query": "Vada food",
+    "title": "File:Vada Food.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:52:59.519Z",
+    "result": "ok"
+  },
+  {
+    "id": "banana-leaf-rice",
+    "query": "Banana leaf rice Malaysia",
+    "title": "File:Banana leaf rice.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:53:02.956Z",
+    "result": "ok"
+  },
+  {
+    "id": "putu-mayam",
+    "query": "Putu mayam Malaysia",
+    "title": "File:Putu - Kuantan Market MYR2 (4574015276).jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:53:06.065Z",
+    "result": "ok"
+  },
+  {
+    "id": "appam",
+    "query": "Appam Malaysia",
+    "title": "File:Sweet Appam - The Dessert for Breakfast.webp",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:53:09.330Z",
+    "result": "ok"
+  },
+  {
+    "id": "pani-puri",
+    "query": "Panipuri",
+    "title": "File:Gol Guppas-Noida-UP-SP001.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:53:11.779Z",
+    "result": "ok"
+  },
+  {
+    "id": "ayam-tandoori",
+    "query": "Tandoori chicken Malaysia",
+    "title": "File:TandooriChicken.jpg",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:53:14.587Z",
+    "result": "ok"
+  },
+  {
+    "id": "ayam-varuval",
+    "query": "Chicken varuval",
+    "title": "File:Chicken Varuval.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:53:16.664Z",
+    "result": "ok"
+  },
+  {
+    "id": "roti-bakar",
+    "query": "Kaya toast",
+    "at": "2026-12-31T05:53:17.965Z",
+    "result": "miss"
+  },
+  {
+    "id": "telur-separuh-masak",
+    "query": "Half boiled eggs",
+    "title": "File:Half boiled eggs with coffee.jpg",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:53:20.489Z",
+    "result": "ok"
+  },
+  {
+    "id": "roti-john",
+    "query": "Roti john Malaysia",
+    "title": "File:Roti John - served.jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:53:23.973Z",
+    "result": "ok"
+  },
+  {
+    "id": "apam-balik",
+    "query": "Apam balik",
+    "title": "File:Giant Apam Balik.jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:53:27.071Z",
+    "result": "ok"
+  },
+  {
+    "id": "roti-jala",
+    "query": "Roti jala",
+    "title": "File:Roti jala penang.JPG",
+    "license": "CC0",
+    "at": "2026-12-31T05:53:29.453Z",
+    "result": "ok"
+  },
+  {
+    "id": "kacang-pool",
+    "query": "Kacang pool",
+    "at": "2026-12-31T05:53:30.836Z",
+    "result": "miss"
+  },
+  {
+    "id": "rendang-daging",
+    "query": "Rendang",
+    "title": "File:Lamb rendang.jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:53:32.928Z",
+    "result": "ok"
+  },
+  {
+    "id": "daging-salai-masak-lemak",
+    "query": "Daging salai masak lemak",
+    "title": "File:Daging Salai Masak Lemak Cili Api.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:53:35.046Z",
+    "result": "ok"
+  },
+  {
+    "id": "ayam-masak-lemak-cili-api",
+    "query": "Ayam masak lemak cili api",
+    "title": "File:Ayam Salai Masak Lemak Cili Api.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:53:36.842Z",
+    "result": "ok"
+  },
+  {
+    "id": "ayam-percik",
+    "query": "Ayam percik",
+    "at": "2026-12-31T05:53:38.178Z",
+    "result": "miss"
+  },
+  {
+    "id": "rendang-tok",
+    "query": "Rendang tok Malaysia",
+    "title": "File:Rendang Tok & Ketupat Palas.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:53:41.767Z",
+    "result": "ok"
+  },
+  {
+    "id": "gulai-tempoyak-ikan-patin",
+    "query": "Gulai tempoyak",
+    "at": "2026-12-31T05:53:43.252Z",
+    "result": "miss"
+  },
+  {
+    "id": "ikan-bakar",
+    "query": "Ikan bakar",
+    "at": "2026-12-31T05:53:44.495Z",
+    "result": "miss"
+  },
+  {
+    "id": "asam-pedas-melaka",
+    "query": "Asam pedas",
+    "title": "File:Ikan Asam Pedas Mempawah.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:53:48.079Z",
+    "result": "ok"
+  },
+  {
+    "id": "kari-kepala-ikan",
+    "query": "Fish head curry Malaysia",
+    "title": "File:Cuisine of Malaysia 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:53:51.451Z",
+    "result": "ok"
+  },
+  {
+    "id": "sup-kambing",
+    "query": "Sup kambing",
+    "title": "File:Sup kepala kambing.jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:53:54.491Z",
+    "result": "ok"
+  },
+  {
+    "id": "bak-kut-teh",
+    "query": "Bak kut teh",
+    "at": "2026-12-31T05:53:55.821Z",
+    "result": "miss"
+  },
+  {
+    "id": "ayam-pongteh",
+    "query": "Ayam pongteh",
+    "at": "2026-12-31T05:53:57.165Z",
+    "result": "miss"
+  },
+  {
+    "id": "babi-pongteh",
+    "query": "Babi pongteh",
+    "at": "2026-12-31T05:53:58.740Z",
+    "result": "miss"
+  },
+  {
+    "id": "curry-kapitan",
+    "query": "Curry kapitan",
+    "title": "File:Nasi Lemak Special with Chicken Curry Kapitan and Sambal Eggpant - Nudle N Wraps (2194145775).jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:54:00.985Z",
+    "result": "ok"
+  },
+  {
+    "id": "inche-kabin",
+    "query": "Inche kabin",
+    "at": "2026-12-31T05:54:02.395Z",
+    "result": "miss"
+  },
+  {
+    "id": "jiu-hu-char",
+    "query": "Jiu hu char",
+    "at": "2026-12-31T05:54:03.857Z",
+    "result": "miss"
+  },
+  {
+    "id": "otak-otak",
+    "query": "Otak-otak",
+    "at": "2026-12-31T05:54:05.307Z",
+    "result": "miss"
+  },
+  {
+    "id": "satay",
+    "query": "Satay Malaysia",
+    "title": "File:Satay in Melaka March 2023.jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:54:08.764Z",
+    "result": "ok"
+  },
+  {
+    "id": "satay-celup",
+    "query": "Satay celup Malaysia",
+    "title": "File:Bandar Hilir, Melaka, Malaysia - panoramio (3).jpg",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:54:11.929Z",
+    "result": "ok"
+  },
+  {
+    "id": "sambal-udang",
+    "query": "Sambal udang",
+    "at": "2026-12-31T05:54:13.356Z",
+    "result": "miss"
+  },
+  {
+    "id": "sotong-goreng-tepung",
+    "query": "Sotong goreng tepung",
+    "at": "2026-12-31T05:54:14.853Z",
+    "result": "miss"
+  },
+  {
+    "id": "yong-tau-foo",
+    "query": "Yong tau foo Malaysia",
+    "title": "File:Yong tau foo buffet style.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:54:18.023Z",
+    "result": "ok"
+  },
+  {
+    "id": "chee-cheong-fun",
+    "query": "Chee cheong fun",
+    "title": "File:GD Rice Product 1.JPG",
+    "license": "CC BY-SA 2.5",
+    "at": "2026-12-31T05:54:21.417Z",
+    "result": "ok"
+  },
+  {
+    "id": "oh-chien",
+    "query": "Oh chien oyster omelette",
+    "at": "2026-12-31T05:54:22.841Z",
+    "result": "miss"
+  },
+  {
+    "id": "lor-bak",
+    "query": "Lor bak",
+    "title": "File:Ngohiang.JPG",
+    "license": "Public domain",
+    "at": "2026-12-31T05:54:25.675Z",
+    "result": "ok"
+  },
+  {
+    "id": "pekasam",
+    "query": "Pekasam",
+    "title": "File:Iwak Pakasam Basanga.JPG",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:54:27.279Z",
+    "result": "ok"
+  },
+  {
+    "id": "sambal-hitam-pahang",
+    "query": "Sambal hitam Pahang",
+    "title": "File:Sambal Hitam Pahang.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:54:28.987Z",
+    "result": "ok"
+  },
+  {
+    "id": "ketupat-sotong",
+    "query": "Ketupat sotong Malaysia",
+    "title": "File:Ketupat Sotong Terengganu.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:54:31.497Z",
+    "result": "ok"
+  },
+  {
+    "id": "sata",
+    "query": "Sata Terengganu",
+    "at": "2026-12-31T05:54:33.020Z",
+    "result": "miss"
+  },
+  {
+    "id": "pai-tee",
+    "query": "Pai tee",
+    "at": "2026-12-31T05:54:34.664Z",
+    "result": "miss"
+  },
+  {
+    "id": "itek-tim",
+    "query": "Itek tim",
+    "title": "File:Itik Tim (Nyonya Salted Vegetable Duck Soup).jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:54:37.808Z",
+    "result": "ok"
+  },
+  {
+    "id": "hinava",
+    "query": "Hinava Malaysia",
+    "title": "File:Hinava Sabah.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:54:41.043Z",
+    "result": "ok"
+  },
+  {
+    "id": "pinasakan-sada",
+    "query": "Pinasakan",
+    "at": "2026-12-31T05:54:42.956Z",
+    "result": "miss"
+  },
+  {
+    "id": "sinalau-bakas",
+    "query": "Sinalau bakas Malaysia",
+    "title": "File:A young wild boar in his environment.jpg",
+    "license": "CC BY 3.0",
+    "at": "2026-12-31T05:54:46.101Z",
+    "result": "ok"
+  },
+  {
+    "id": "sup-tulang-gearbox",
+    "query": "Sup tulang gearbox Sabah",
+    "at": "2026-12-31T05:54:47.709Z",
+    "result": "miss"
+  },
+  {
+    "id": "keropok-amplang",
+    "query": "Amplang",
+    "at": "2026-12-31T05:54:49.326Z",
+    "result": "miss"
+  },
+  {
+    "id": "penyaram",
+    "query": "Penyaram Malaysia",
+    "title": "File:Kuih pinjaram (Penyaram).jpg",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:54:51.544Z",
+    "result": "ok"
+  },
+  {
+    "id": "kelupis",
+    "query": "Kelupis",
+    "title": "File:Kelupis.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:54:53.087Z",
+    "result": "ok"
+  },
+  {
+    "id": "bosou",
+    "query": "Bosou Sabah",
+    "at": "2026-12-31T05:54:54.695Z",
+    "result": "miss"
+  },
+  {
+    "id": "sambal-tuhau",
+    "query": "Sambal tuhau",
+    "at": "2026-12-31T05:54:56.225Z",
+    "result": "miss"
+  },
+  {
+    "id": "lihing",
+    "query": "Lihing rice wine",
+    "title": "File:Rice wine ingredients.jpg",
+    "license": "CC BY 4.0",
+    "at": "2026-12-31T05:54:58.934Z",
+    "result": "ok"
+  },
+  {
+    "id": "manok-pansuh",
+    "query": "Manok pansuh",
+    "at": "2026-12-31T05:55:00.389Z",
+    "result": "miss"
+  },
+  {
+    "id": "umai",
+    "query": "Umai",
+    "title": "File:Umai, a Melanau dish.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:55:03.317Z",
+    "result": "ok"
+  },
+  {
+    "id": "midin-goreng-belacan",
+    "query": "Midin goreng belacan",
+    "at": "2026-12-31T05:55:04.787Z",
+    "result": "miss"
+  },
+  {
+    "id": "ikan-terubuk-masin",
+    "query": "Ikan terubuk masin",
+    "at": "2026-12-31T05:55:06.334Z",
+    "result": "miss"
+  },
+  {
+    "id": "sup-terung-dayak",
+    "query": "Sup terung dayak",
+    "at": "2026-12-31T05:55:07.838Z",
+    "result": "miss"
+  },
+  {
+    "id": "tuak",
+    "query": "Tuak",
+    "title": "File:Lapo Tuak.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:55:10.335Z",
+    "result": "ok"
+  },
+  {
+    "id": "kek-lapis-sarawak",
+    "query": "Kek lapis Sarawak",
+    "title": "File:Kek Lapis Sarawak.jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:55:12.056Z",
+    "result": "ok"
+  },
+  {
+    "id": "pisang-goreng",
+    "query": "Pisang goreng",
+    "at": "2026-12-31T05:55:13.396Z",
+    "result": "miss"
+  },
+  {
+    "id": "cekodok-pisang",
+    "query": "Cekodok pisang Malaysia",
+    "title": "File:CokodokPisang.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:55:16.160Z",
+    "result": "ok"
+  },
+  {
+    "id": "karipap",
+    "query": "Karipap",
+    "title": "File:Bite of Curry Puff.jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:55:19.308Z",
+    "result": "ok"
+  },
+  {
+    "id": "popia-goreng",
+    "query": "Fried spring roll",
+    "at": "2026-12-31T05:55:20.750Z",
+    "result": "miss"
+  },
+  {
+    "id": "tauhu-sumbat",
+    "query": "Tauhu sumbat Malaysia",
+    "title": "File:WikiFarazi-Tauhu sumbat dengan sambal cili.jpg",
+    "license": "CC0",
+    "at": "2026-12-31T05:55:22.893Z",
+    "result": "ok"
+  },
+  {
+    "id": "kuih-lapis",
+    "query": "Kuih lapis",
+    "title": "File:Malaysian Kuih Lapis (Flower-shaped).jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:55:25.992Z",
+    "result": "ok"
+  },
+  {
+    "id": "onde-onde",
+    "query": "Onde-onde",
+    "title": "File:Banyuwangi Indonesia Onde-onde-01.jpg",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:55:28.814Z",
+    "result": "ok"
+  },
+  {
+    "id": "seri-muka",
+    "query": "Seri muka",
+    "title": "File:Seri Muka in Malaysia.jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:55:31.441Z",
+    "result": "ok"
+  },
+  {
+    "id": "kuih-koci",
+    "query": "Kuih koci",
+    "title": "File:Kuih Kochi.jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:55:32.861Z",
+    "result": "ok"
+  },
+  {
+    "id": "kuih-lopes",
+    "query": "Kuih lopes",
+    "at": "2026-12-31T05:55:34.281Z",
+    "result": "miss"
+  },
+  {
+    "id": "pulut-inti",
+    "query": "Pulut inti",
+    "at": "2026-12-31T05:55:35.743Z",
+    "result": "miss"
+  },
+  {
+    "id": "pulut-panggang",
+    "query": "Pulut panggang",
+    "at": "2026-12-31T05:55:37.103Z",
+    "result": "miss"
+  },
+  {
+    "id": "bahulu",
+    "query": "Bahulu",
+    "title": "File:Khairul Izwan Wedding @ Bukit Jelutong.jpg",
+    "license": "CC BY 2.0",
+    "at": "2026-12-31T05:55:40.030Z",
+    "result": "ok"
+  },
+  {
+    "id": "kuih-bangkit",
+    "query": "Kuih bangkit",
+    "title": "File:Kue bangkit.JPG",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:55:42.009Z",
+    "result": "ok"
+  },
+  {
+    "id": "dodol",
+    "query": "Dodol Malaysia",
+    "title": "File:Blue Lagoon, Port Dickson, Malaysia.jpeg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:55:44.184Z",
+    "result": "ok"
+  },
+  {
+    "id": "wajik",
+    "query": "Wajik",
+    "title": "File:8. Wajik 2.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:55:46.824Z",
+    "result": "ok"
+  },
+  {
+    "id": "tapai-pulut",
+    "query": "Tapai Malaysia",
+    "title": "File:Penampang Sabah Kaamatan-Drinking-of-Tapai-01.jpg",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:55:50.789Z",
+    "result": "ok"
+  },
+  {
+    "id": "kuih-ketayap",
+    "query": "Kuih dadar",
+    "at": "2026-12-31T05:55:52.261Z",
+    "result": "miss"
+  },
+  {
+    "id": "pengat-pisang",
+    "query": "Pengat pisang",
+    "at": "2026-12-31T05:55:53.825Z",
+    "result": "miss"
+  },
+  {
+    "id": "bubur-kacang-hijau",
+    "query": "Bubur kacang hijau",
+    "at": "2026-12-31T05:55:55.203Z",
+    "result": "miss"
+  },
+  {
+    "id": "tau-fu-fah",
+    "query": "Douhua Malaysia",
+    "title": "File:Tau foo fah being sold, Malaysia.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:55:58.673Z",
+    "result": "ok"
+  },
+  {
+    "id": "cendol-melaka",
+    "query": "Cendol Melaka",
+    "at": "2026-12-31T05:56:00.111Z",
+    "result": "miss"
+  },
+  {
+    "id": "cendol-penang",
+    "query": "Cendol Pulau Pinang",
+    "at": "2026-12-31T05:56:01.585Z",
+    "result": "miss"
+  },
+  {
+    "id": "ais-kacang",
+    "query": "Ais kacang",
+    "title": "File:Ais kacang.jpg",
+    "license": "CC BY-SA 3.0",
+    "at": "2026-12-31T05:56:03.961Z",
+    "result": "ok"
+  },
+  {
+    "id": "rojak-buah",
+    "query": "Rojak",
+    "at": "2026-12-31T05:56:05.592Z",
+    "result": "miss"
+  },
+  {
+    "id": "rojak-mamak",
+    "query": "Rojak mamak Malaysia",
+    "title": "File:Mamak rojak.jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:56:08.641Z",
+    "result": "ok"
+  },
+  {
+    "id": "pasembur",
+    "query": "Pasembur",
+    "at": "2026-12-31T05:56:10.102Z",
+    "result": "miss"
+  },
+  {
+    "id": "keropok-lekor",
+    "query": "Keropok lekor Malaysia",
+    "title": "File:Keropok Lekor Perhentians.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:56:13.373Z",
+    "result": "ok"
+  },
+  {
+    "id": "emping",
+    "query": "Emping Perlis",
+    "at": "2026-12-31T05:56:14.778Z",
+    "result": "miss"
+  },
+  {
+    "id": "heong-peah",
+    "query": "Heong peah",
+    "at": "2026-12-31T05:56:16.311Z",
+    "result": "miss"
+  },
+  {
+    "id": "tau-sar-piah",
+    "query": "Tau sar piah",
+    "at": "2026-12-31T05:56:17.748Z",
+    "result": "miss"
+  },
+  {
+    "id": "mooncake",
+    "query": "Mooncake",
+    "at": "2026-12-31T05:56:19.064Z",
+    "result": "miss"
+  },
+  {
+    "id": "yee-sang",
+    "query": "Yusheng",
+    "title": "File:Yusheng ( in Shunde, Guangdong).jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:56:21.862Z",
+    "result": "ok"
+  },
+  {
+    "id": "puding-diraja",
+    "query": "Puding Diraja Pahang Malaysia",
+    "title": "File:Puding Diraja (2).JPG",
+    "license": "CC0",
+    "at": "2026-12-31T05:56:24.307Z",
+    "result": "ok"
+  },
+  {
+    "id": "durian",
+    "query": "Durian",
+    "title": "File:Durian for sale in Sydney store.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:56:26.341Z",
+    "result": "ok"
+  },
+  {
+    "id": "teh-tarik",
+    "query": "Teh tarik",
+    "title": "File:Teh Tarik Illustration Small Cup.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:56:27.866Z",
+    "result": "ok"
+  },
+  {
+    "id": "kopi-o",
+    "query": "Kopi O Malaysia",
+    "title": "File:Kopi O.jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:56:30.039Z",
+    "result": "ok"
+  },
+  {
+    "id": "milo-dinosaur",
+    "query": "Milo dinosaur",
+    "at": "2026-12-31T05:56:31.417Z",
+    "result": "miss"
+  },
+  {
+    "id": "sirap-bandung",
+    "query": "Sirap bandung",
+    "at": "2026-12-31T05:56:33.002Z",
+    "result": "miss"
+  },
+  {
+    "id": "air-mata-kucing",
+    "query": "Air mata kucing Malaysia",
+    "title": "File:Air Mata Kuching ( Sweet Monk Fruit Longan Dessert ).jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T05:56:36.791Z",
+    "result": "ok"
+  },
+  {
+    "id": "limau-ais",
+    "query": "Limau ais",
+    "at": "2026-12-31T05:56:38.266Z",
+    "result": "miss"
+  },
+  {
+    "id": "teh-o-ais-limau",
+    "query": "Iced lemon tea",
+    "at": "2026-12-31T05:56:39.635Z",
+    "result": "miss"
+  },
+  {
+    "id": "teh-o",
+    "query": "Teh O Malaysia",
+    "title": "File:Mixed Bak Kut Teh - Teochew Bak Kut Teh (4590434658).jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T05:56:42.693Z",
+    "result": "ok"
+  },
+  {
+    "id": "nasi-kukus",
+    "query": "Nasi kukus ayam",
+    "at": "2026-12-31T06:04:58.819Z",
+    "result": "miss"
+  },
+  {
+    "id": "char-siew-fan",
+    "query": "Char siu",
+    "title": "File:Char Siu and Siu Yuk in Tai Po.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T06:05:00.482Z",
+    "result": "ok"
+  },
+  {
+    "id": "laksa-penang",
+    "query": "Asam laksa Malaysia",
+    "title": "File:Laksa Perlis.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T06:05:03.901Z",
+    "result": "ok"
+  },
+  {
+    "id": "hokkien-mee-kl",
+    "query": "Hokkien mee",
+    "at": "2026-12-31T06:05:04.929Z",
+    "result": "miss"
+  },
+  {
+    "id": "kari-kepala-ikan",
+    "query": "Kari kepala ikan",
+    "title": "File:Kari Ikan Sri Lanka.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T06:05:07.353Z",
+    "result": "ok"
+  },
+  {
+    "id": "satay-celup",
+    "query": "Sate celup",
+    "at": "2026-12-31T06:05:08.463Z",
+    "result": "miss"
+  },
+  {
+    "id": "sinalau-bakas",
+    "query": "Sinalau",
+    "at": "2026-12-31T06:05:09.677Z",
+    "result": "miss"
+  },
+  {
+    "id": "lihing",
+    "query": "Lihing",
+    "at": "2026-12-31T06:05:10.983Z",
+    "result": "miss"
+  },
+  {
+    "id": "tuak",
+    "query": "Tuak Dayak",
+    "at": "2026-12-31T06:05:12.121Z",
+    "result": "miss"
+  },
+  {
+    "id": "onde-onde",
+    "query": "Onde onde Melaka",
+    "title": "File:Onde-onde.jpg",
+    "license": "CC BY-SA 2.0",
+    "at": "2026-12-31T06:05:15.134Z",
+    "result": "ok"
+  },
+  {
+    "id": "dodol",
+    "query": "Dodol kuih",
+    "at": "2026-12-31T06:05:16.290Z",
+    "result": "miss"
+  },
+  {
+    "id": "tapai-pulut",
+    "query": "Tapai pulut",
+    "at": "2026-12-31T06:05:17.520Z",
+    "result": "miss"
+  },
+  {
+    "id": "teh-tarik",
+    "query": "Teh tarik Malaysia Malaysia",
+    "title": "File:Teh tarik - 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T06:05:21.230Z",
+    "result": "ok"
+  },
+  {
+    "id": "air-mata-kucing",
+    "query": "Air mata kucing drink",
+    "at": "2026-12-31T06:05:22.338Z",
+    "result": "miss"
+  },
+  {
+    "id": "teh-o",
+    "query": "Teh o",
+    "at": "2026-12-31T06:05:23.776Z",
+    "result": "miss"
+  },
+  {
+    "id": "laksa-penang",
+    "query": "Asam Laksa",
+    "at": "2026-12-31T06:06:45.485Z",
+    "result": "miss"
+  },
+  {
+    "id": "kari-kepala-ikan",
+    "query": "Fish head curry Malaysia",
+    "title": "File:Cuisine of Malaysia 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T06:06:46.913Z",
+    "result": "ok"
+  },
+  {
+    "id": "sinalau-bakas",
+    "query": "Sinalau bakas.jpg",
+    "at": "2026-12-31T06:06:48.291Z",
+    "result": "miss"
+  },
+  {
+    "id": "dodol",
+    "query": "Dodol Side View",
+    "at": "2026-12-31T06:06:49.714Z",
+    "result": "miss"
+  },
+  {
+    "id": "tapai-pulut",
+    "query": "Tapai Pulut.jpg",
+    "at": "2026-12-31T06:06:50.889Z",
+    "result": "miss"
+  },
+  {
+    "id": "laksa-penang",
+    "query": "Asam Laksa",
+    "title": "File:Asam Laksa at KLCC (2).jpg",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T06:08:28.514Z",
+    "result": "ok"
+  },
+  {
+    "id": "kari-kepala-ikan",
+    "query": "Fish head curry",
+    "title": "File:Fish head curry peranakan z.JPG",
+    "license": "CC BY-SA 4.0",
+    "at": "2026-12-31T06:08:30.846Z",
+    "result": "ok"
+  },
+  {
+    "id": "dodol",
+    "query": "Dodol",
+    "title": "File:Dodol Garut Cihampelas Bandung.JPG",
+    "license": "CC BY 3.0",
+    "at": "2026-12-31T06:08:32.716Z",
+    "result": "ok"
+  },
+  {
+    "id": "tapai-pulut",
+    "query": "Tapai pulut",
+    "at": "2026-12-31T06:08:33.580Z",
+    "result": "miss"
+  }
+]

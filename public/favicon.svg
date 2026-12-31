@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MakanApaMY">
+  <rect width="64" height="64" rx="14" fill="#141613"/>
+  <circle cx="48.5" cy="15.5" r="4.2" fill="#FF6347"/>
+  <path d="M22.5 23.5c-2.8-3.6 2.8-5.4 0-9.5M31.5 23.5c-2.8-3.6 2.8-5.4 0-9.5" fill="none" stroke="#D4FA45" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M11 32.5h42c0 12.6-9.4 21-21 21s-21-8.4-21-21Z" fill="#D4FA45"/>
+  <rect x="7.5" y="28.5" width="49" height="5.6" rx="2.8" fill="#F5F2E9"/>
+  <path d="M21 55h22" stroke="#F5F2E9" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

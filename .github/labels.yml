@@ -1,0 +1,49 @@
+# Suggested repository labels. Apply manually or with a label-sync workflow after publication.
+- name: bug
+  color: "FF6347"
+  description: Something is broken or behaves unexpectedly.
+- name: enhancement
+  color: "D4FA45"
+  description: A new feature or improvement within project scope.
+- name: data
+  color: "F5F2E9"
+  description: Dish, translation, price estimate, tag or source correction.
+- name: accessibility
+  color: "141613"
+  description: Keyboard, screen reader, contrast, motion or semantic HTML.
+- name: performance
+  color: "0EA5E9"
+  description: Bundle size, Lighthouse, image or runtime speed.
+- name: pwa-offline
+  color: "7C3AED"
+  description: Manifest, service worker, caching or offline behaviour.
+- name: documentation
+  color: "6B7280"
+  description: README, guides, credits, QA reports or comments.
+- name: good first issue
+  color: "22C55E"
+  description: Small, well-scoped contribution with clear guidance.
+- name: help wanted
+  color: "FACC15"
+  description: Maintainer welcomes community help.
+- name: needs-triage
+  color: "E5E7EB"
+  description: Awaiting maintainer review.
+- name: needs-review
+  color: "FDE68A"
+  description: Needs verification of sources, facts or attribution.
+- name: photo-attribution
+  color: "FB923C"
+  description: Wikimedia Commons licence, author or credit verification.
+- name: security
+  color: "B91C1C"
+  description: Security-related change or advisory (avoid public details for vulnerabilities).
+- name: dependencies
+  color: "2563EB"
+  description: Dependency updates and audit follow-up.
+- name: release-gate
+  color: "111827"
+  description: Required checks before a release candidate or deployment.
+- name: wontfix
+  color: "FFFFFF"
+  description: Out of scope or will not be actioned.

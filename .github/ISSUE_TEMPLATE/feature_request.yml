@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an improvement that keeps MakanApaMY free, static, private and honest.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MakanApaMY is RM0, static, private, accessible and bilingual (BM/EN). Requests that need accounts, servers, paid APIs, runtime AI, analytics or location without consent are out of scope. See ROADMAP.md and AGENTS.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the user need or frustration, not just the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should happen? Include Malay and English copy ideas if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Recommendation engine or modes
+        - Catalogue data or discovery
+        - Weather or nearby map
+        - Favourites or Food Passport
+        - Share card
+        - Accessibility or mobile UX
+        - PWA or offline
+        - Documentation or tooling
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This can work with no paid services, accounts, API keys or tracking.
+          required: true
+        - label: This does not require runtime AI or invented data claims.
+          required: true
+        - label: I checked the roadmap and existing issues.
+          required: true
