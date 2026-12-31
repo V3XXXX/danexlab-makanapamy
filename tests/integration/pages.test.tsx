@@ -213,7 +213,7 @@ describe('AboutPage', () => {
 
     const links = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
     for (const file of ['CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md', 'BRANDING.md', 'THIRD_PARTY_NOTICES.md', 'docs/CREDITS.md']) {
-      expect(links).toContain(`https://github.com/danexlab/danexlab-makanapamy/blob/main/${file}`);
+      expect(links).toContain(`https://github.com/V3XXXX/danexlab-makanapamy/blob/main/${file}`);
     }
 
     const credits = screen.getByTestId('credits-section');

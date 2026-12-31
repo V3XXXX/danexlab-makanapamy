@@ -1,4 +1,4 @@
-﻿# Acceptance Criteria — MakanApaMY
+# Acceptance Criteria — MakanApaMY
 
 Each item must be evidenced by a real command output, test name, or screenshot before release sign-off.
 

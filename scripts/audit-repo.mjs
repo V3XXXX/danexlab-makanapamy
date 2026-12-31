@@ -176,14 +176,14 @@ if (gitDir) {
       return '';
     }
   };
-  // Local release candidates must stay remote-free until the owner approves publication.
-  // GitHub Actions checkouts legitimately have an `origin` remote, so remote checks are skipped there.
-  const isCiCheckout = process.env.GITHUB_ACTIONS === 'true' || process.env.CI === 'true';
+  // Published repositories and CI checkouts legitimately have an `origin` remote.
+  // Set RELEASE_LOCAL_ONLY=true before an owner-approved push to enforce a remote-free local release candidate.
+  const requireLocalOnly = process.env.RELEASE_LOCAL_ONLY === 'true';
   const remotes = git(['remote']);
-  if (!isCiCheckout) {
-    if (remotes) fail(`git remote is configured (${remotes.replace(/\s+/g, ', ')}) — no remote may be added without owner approval`);
-    const remotesList = git(['branch', '-r']);
-    if (remotesList) fail('remote-tracking branches exist — nothing may be pushed without owner approval');
+  const remotesList = git(['branch', '-r']);
+  if (requireLocalOnly) {
+    if (remotes) fail(`git remote is configured (${remotes.replace(/\s+/g, ', ')}) — RELEASE_LOCAL_ONLY forbids remotes`);
+    if (remotesList) fail('remote-tracking branches exist — RELEASE_LOCAL_ONLY forbids pushed branches');
   }
   const tracked = git(['ls-files']);
   if (tracked) {
@@ -192,7 +192,8 @@ if (gitDir) {
       if (/(^|\/)\.env(\.|$)/.test(file)) fail(`tracked environment file: ${file}`);
       if (file.startsWith('docs_dev/') || file.startsWith('dist/') || file.startsWith('node_modules/')) fail(`tracked internal/build folder: ${file}`);
     }
-    gitSummary = `${trackedFiles.length} tracked files, ${remotes && isCiCheckout ? 'CI checkout remote allowed' : 'no remotes'}`;
+    const remoteNames = remotes ? remotes.replace(/\s+/g, ', ') : 'none';
+    gitSummary = `${trackedFiles.length} tracked files, remotes: ${remoteNames}${remotesList ? ' (remote-tracking branches present)' : ''}`;
   } else {
     gitSummary = 'git initialised, nothing committed yet';
   }
@@ -210,4 +211,4 @@ console.log(`  scanned ${scanned} text files for secrets, emails and machine-spe
 console.log(`  required community/release files: ${REQUIRED.length}/${REQUIRED.length} present`);
 console.log(`  .opencode/ local agent files: ${agentFiles.length} (no secrets or machine paths)`);
 console.log(`  docs/CREDITS.md covers all ${photos.length} photos; docs/social-preview.png is 1280×640`);
-console.log(`  git: ${gitSummary}`);
+console.log(`  git: ${gitSummary}${process.env.RELEASE_LOCAL_ONLY === 'true' ? ' (RELEASE_LOCAL_ONLY enforced)' : ''}`);

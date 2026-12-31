@@ -145,4 +145,4 @@ Corrections to dish facts, sources, prices, translations, accessibility and code
 
 ## Maintainer
 
-**Danish Asyraf** — creator and maintainer, [DanexLab](https://github.com/danexlab). MakanApaMY is DanexLab Experiment 001.
+**Danish Asyraf** — creator and maintainer, [DanexLab on GitHub](https://github.com/V3XXXX). MakanApaMY is DanexLab Experiment 001.

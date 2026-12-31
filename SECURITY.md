@@ -24,7 +24,7 @@ You can expect a best-effort acknowledgement and a fix or mitigation plan for co
 
 ## Security design
 
-- **No secrets in the repository.** The release gate (`npm run audit:repo`) scans text files for common credential formats, `.env` files, private emails and machine-specific absolute paths, and fails if a git remote is configured.
+- **No secrets in the repository.** The release gate (`npm run audit:repo`) scans text files for common credential formats, `.env` files, private emails and machine-specific absolute paths, and fails if internal folders (`docs_dev/`, `dist/`, `node_modules/`) are tracked. For a pre-publication local check, `RELEASE_LOCAL_ONLY=true npm run audit:repo` additionally requires that no git remote exists.
 - **No runtime API keys.** Open-Meteo, Overpass and OpenStreetMap tiles are keyless public services.
 - **Content Security Policy.** The production build injects a strict CSP meta tag: scripts only from `'self'`; connections only to the app origin, Open-Meteo and the three Overpass mirrors; images from `'self'`, `data:`, `blob:` and OpenStreetMap tiles; no objects, frames or form submissions.
 - **Privacy.** No analytics, cookies, fingerprinting, remote fonts or third-party scripts. LocalStorage holds only preferences, favourites, passport stamps and bounded API caches. Coordinates are rounded to two decimal places before leaving the browser and only after an explicit user action.

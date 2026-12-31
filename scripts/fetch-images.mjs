@@ -21,7 +21,7 @@ const foodDir = path.join(root, 'public', 'food');
 const dataDir = path.join(root, 'scripts', 'data');
 const creditsFile = path.join(dataDir, 'credits.json');
 const metaFile = path.join(dataDir, 'fetch-log.json');
-const UA = 'MakanApaMYAssetFetcher/0.1 (https://github.com/danexlab/danexlab-makanapamy; static PWA asset preparation)';
+const UA = 'MakanApaMYAssetFetcher/0.1 (https://github.com/V3XXXX/danexlab-makanapamy; static PWA asset preparation)';
 const API = 'https://commons.wikimedia.org/w/api.php';
 
 const args = process.argv.slice(2);

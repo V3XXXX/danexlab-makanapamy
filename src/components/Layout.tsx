@@ -305,7 +305,7 @@ function Footer({ onLinkClick }: { onLinkClick: () => void }) {
           </ul>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <a
-              href="https://github.com/danexlab/danexlab-makanapamy"
+              href="https://github.com/V3XXXX/danexlab-makanapamy"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-9 items-center gap-2 rounded border border-paper/40 px-3 py-1.5 font-mono text-xs font-medium text-paper transition-colors hover:border-lime hover:text-lime"

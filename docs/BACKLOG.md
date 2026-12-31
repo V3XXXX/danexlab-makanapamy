@@ -1,4 +1,4 @@
-﻿# Task Backlog — MakanApaMY
+# Task Backlog — MakanApaMY
 
 Status: `[ ]` todo · `[~]` in progress · `[x]` done & verified · `[!]` blocked (reason)
 

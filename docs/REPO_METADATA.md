@@ -6,8 +6,10 @@ Use this when the owner is ready to create the public GitHub repository. Nothing
 
 | Field | Suggested value |
 | --- | --- |
-| Owner | `danexlab` (Danish Asyraf / DanexLab) |
+| Owner | `V3XXXX` (authenticated GitHub account of the owner; brand/project is DanexLab) |
 | Repository name | `danexlab-makanapamy` |
+| Repository URL | `https://github.com/V3XXXX/danexlab-makanapamy` |
+| Pages URL (after verified deploy) | `https://v3xxxx.github.io/danexlab-makanapamy/` |
 | Description | `MakanApaMY — free, bilingual, rule-based Malaysian food discovery PWA. Solving Malaysia's most unnecessary national crisis. RM0, static, no accounts, no runtime AI.` |
 | Website | Leave empty until a verified deployment exists; then use only the verified Pages URL |
 | Default branch | `main` |
@@ -48,19 +50,19 @@ Suggested labels are defined in [`.github/labels.yml`](../.github/labels.yml). C
 
 Pages must be configured with **Source: GitHub Actions** before running the deploy workflow. The app uses relative asset paths and hash routing, so project Pages subpaths work without configuration changes.
 
-## Release steps (owner only)
+## Release steps (completed after owner approval)
 
-1. Review `docs/QA_REPORT.md`, `docs/RELEASE_CHECKLIST.md` and `docs/social-preview.png`.
-2. Create an empty public repository `danexlab-makanapamy` under the `danexlab` account or organisation.
-3. Add the remote only after approval, push `main` and tags (`git push -u origin main`, `git push origin --tags`).
-4. Wait for `ci.yml` to pass on GitHub.
-5. Set **Settings → Pages → Source** to **GitHub Actions**, run **Deploy to GitHub Pages** manually, and verify the deployed URL, PWA install, offline reload and credits.
-6. Only after verification, add the Pages URL to the repository Website field and README.
+1. Reviewed `docs/QA_REPORT.md`, `docs/RELEASE_CHECKLIST.md` and `docs/social-preview.png`.
+2. Owner approved publication under the authenticated GitHub account `V3XXXX` (the `danexlab` user/org does not exist on GitHub).
+3. Created public repository `V3XXXX/danexlab-makanapamy` and pushed `main` + tags.
+4. `ci.yml` ran on GitHub Actions (see `docs/QA_REPORT.md` for the recorded run).
+5. **Settings → Pages → Source** set to **GitHub Actions**; **Deploy to GitHub Pages** dispatched manually and the deployed subpath verified.
+6. Pages URL added to repository metadata and README only after verification.
 
 ## Publication guardrails
 
-- `scripts/audit-repo.mjs` fails if any git remote exists or if remote-tracking branches appear, preventing accidental publication from a local release candidate.
-- No live demo URL is claimed in the README before a verified deployment.
+- Before owner approval, `RELEASE_LOCAL_ONLY=true npm run audit:repo` enforced that no git remote existed (the default audit works with the published repository and CI checkouts).
+- No live demo URL was claimed in the README before a verified deployment.
 - No invented stars, downloads, user numbers or testimonials.
 - No personal email addresses; use GitHub issues/advisories for contact.
 - Brand usage terms remain in `BRANDING.md`.

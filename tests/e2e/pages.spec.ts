@@ -167,7 +167,7 @@ test.describe('Favourites, passport, about and local persistence', () => {
 
     const links = await page.locator('main a').evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href') ?? ''));
     for (const file of ['CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md', 'BRANDING.md', 'THIRD_PARTY_NOTICES.md', 'docs/CREDITS.md']) {
-      expect(links, `missing repository link to ${file}`).toContain(`https://github.com/danexlab/danexlab-makanapamy/blob/main/${file}`);
+      expect(links, `missing repository link to ${file}`).toContain(`https://github.com/V3XXXX/danexlab-makanapamy/blob/main/${file}`);
     }
 
     // Credits: 12 shown first, then every licensed photo with outbound source + licence links.

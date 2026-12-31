@@ -9,7 +9,7 @@ import type { CopyKey } from '@/lib/i18n';
 import { foodName } from '@/lib/i18n';
 import { isFallbackImage } from '@/data/foods';
 
-const REPO_URL = 'https://github.com/danexlab/danexlab-makanapamy';
+const REPO_URL = 'https://github.com/V3XXXX/danexlab-makanapamy';
 const CREDITS_PREVIEW = 12;
 
 const REPO_LINKS: Array<{ file: string; key: CopyKey }> = [
