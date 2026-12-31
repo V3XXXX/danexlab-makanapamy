@@ -21,8 +21,8 @@ Snapshot date: **2026-12-31**. This report records local verification of the **v
 | --- | --- | --- |
 | TypeScript | `npm run typecheck` | **Passed** — `tsc -b --pretty false`, 0 errors |
 | ESLint | `npm run lint` | **Passed** — `eslint . --max-warnings 0`, 0 errors / 0 warnings |
-| Unit + integration tests | `npm run test` (`vitest run`) | **Passed** — **14 test files, 174 tests** (duration 17.59 s) |
-| Production build | `npm run build` | **Passed** — `tsc -b && vite build`; service worker `dist/sw.js` generated (PWA v2.0.0, injectManifest); **123 precache entries / 7,121.09 KiB** |
+| Unit + integration tests | `npm run test` (`vitest run`) | **Passed** — **14 test files, 174 tests** (duration 15.49 s — final corrections run) |
+| Production build | `npm run build` | **Passed** — `tsc -b && vite build`; service worker `dist/sw.js` generated (PWA v2.0.0, injectManifest); **123 precache entries / 7,122.48 KiB** |
 | Combined gate | `npm run verify` | **Passed** — typecheck, lint, tests, build, `audit:data`, `audit:images`, `audit:licences`, `audit:repo` |
 
 ### Test suite composition (14 files, 174 tests)
@@ -34,7 +34,7 @@ Snapshot date: **2026-12-31**. This report records local verification of the **v
 | Halal guidance derivation and dish/establishment status rules | `tests/unit/halal.test.ts` |
 | Coarse location rounding, in-memory precise GPS origin, manual town list, geolocation errors, Nominatim request/parse/cache | `tests/unit/location.test.ts` |
 | Place filtering, sorting, distance, in-memory precise distance recomputation, place recommendation | `tests/unit/placeRecommend.test.ts` |
-| Official Google Maps search/directions URL builders (no key, fallback, coarse coords) | `tests/unit/mapsLinks.test.ts` |
+| Official Google Maps search/directions URL builders (no key, fallback, coarse search coords, exact unrounded establishment destinations) | `tests/unit/mapsLinks.test.ts` |
 | Open-Meteo client, WMO mapping, timeout/cache/fallback | `tests/unit/weather.test.ts` |
 | Overpass client: single endpoint, 10 km clamp, expanded query, brand/dietary from tags only, dedupe, bakery/ice cream, cache, offline | `tests/unit/places.test.ts` |
 | Home page: hero/modes, dietary hard filters, budget, cuisine, Google Maps links, place mode, Overpass failure, no location | `tests/integration/home.test.tsx` |
@@ -52,13 +52,13 @@ Snapshot date: **2026-12-31**. This report records local verification of the **v
 | `dist/manifest.webmanifest` | 664 B | — |
 | `dist/assets/index-*.css` | 55,091 B | — |
 | `dist/assets/leaflet-*.css` | 15,125 B | — |
-| `dist/assets/AppContext-*.js` (main app chunk) | 337,001 B | — |
+| `dist/assets/AppContext-*.js` (main app chunk) | 337,277 B | — |
 | `dist/assets/react-vendor-*.js` | 248,156 B | — |
 | `dist/assets/motion-*.js` | 174,132 B | — |
 | `dist/assets/leaflet-*.js` (lazy map route) | 148,180 B | — |
-| `dist/assets/index-*.js` | 130,539 B | — |
+| `dist/assets/index-*.js` | 131,684 B | — |
 | `dist/sw.js` | 33,505 B | — |
-| Precache manifest | **123 entries / 7,121.09 KiB** | — |
+| Precache manifest | **123 entries / 7,122.48 KiB** | — |
 
 Fonts are self-hosted WOFF2 assets (Space Grotesk, Plus Jakarta Sans, IBM Plex Mono). No external font or CDN requests occur at runtime.
 
@@ -86,8 +86,8 @@ Command: `npm run test:e2e` (Playwright reused the running local production subp
 | Spec | Desktop | Mobile | Coverage highlights |
 | --- | --- | --- | --- |
 | `tests/e2e/home.spec.ts` | 8 | — | New hero and single CTA; mode switching resets stale results; budget/cuisine/advanced filters; empty-state relax shows result immediately; weather fallback; details/share/download/copy; Google Maps link; closed `<details>` behaviour |
-| `tests/e2e/v02.spec.ts` | 18 | — | Dietary hard filters (Halal / Non-Halal / All) + opt-in persistence + no relax; budget bands; cuisine discovery toggle; location-aware dish Google Maps link + `Malaysia` fallback; place mode metadata, official directions/search/OSM links, save, another, single POST `(around:3000,3.14,101.69)`; Halal strict empty + explanation + JAKIM `halal.gov.my` link + Google Maps fallback + opt-in reported only; Non-Halal only explicit; Overpass failure 1→2 calls; no location asks user; Nearby on-demand search, count, live source, nearest sort, kind/cuisine filters, status badges, radius/location invalidation, Halal/Non-Halal paths, empty/fail/offline (cached stale labelled, no live claim), save persistence; Settings dietary/reset/opt-in, location change, clear dishes/places, privacy copy, reset onboarding with confirmation |
-| `tests/e2e/onboarding.spec.ts` | 4 | — | Fresh visit: no geolocation/Overpass/Nominatim before click; manual local list; no preselected preference; Halal opt-in; storage + reload persistence; no overflow; continue without location; place mode then asks for location; GPS allowed sends rounded `lat=3.14&lon=101.69` to Nominatim, stores coarse only, asserts no LocalStorage entry contains precise `3.139612`/`101.686912`, and shows ~40 m (precise in-memory origin) instead of ~340 m (coarse centre) for a stub place; denied alert + skip, completes with Non-Halal |
+| `tests/e2e/v02.spec.ts` | 18 | — | Dietary hard filters (Halal / Non-Halal / All) + opt-in persistence + no relax; exact unrounded Google Maps establishment directions + generic halal-mode Google Maps disclaimer; budget bands; cuisine discovery toggle; location-aware dish Google Maps link + `Malaysia` fallback; place mode metadata, official directions/search/OSM links, save, another, single POST `(around:3000,3.14,101.69)`; Halal strict empty + explanation + JAKIM `halal.gov.my` link + Google Maps fallback + opt-in reported only; Non-Halal only explicit; Overpass failure 1→2 calls; no location asks user; Nearby on-demand search, count, live source, nearest sort, kind/cuisine filters, status badges, radius/location invalidation, Halal/Non-Halal paths, empty/fail/offline (cached stale labelled, no live claim), save persistence; Settings dietary/reset/opt-in, location change, clear dishes/places, privacy copy, reset onboarding with confirmation |
+| `tests/e2e/onboarding.spec.ts` | 4 | — | Fresh visit: no geolocation/Overpass/Nominatim before click; manual local list; no preselected preference; Halal opt-in; storage + reload persistence; no overflow; continue without location; place mode then asks for location; GPS allowed sends rounded `lat=3.14&lon=101.69` to Nominatim, stores coarse only, asserts no LocalStorage entry contains precise `3.139612`/`101.686912`, and shows ~40 m (precise in-memory origin) instead of ~340 m (coarse centre) for a stub place, and directions use the stub establishment's exact OSM coordinates (not the user's precise fix); denied alert + skip, completes with Non-Halal |
 | `tests/e2e/catalogue.spec.ts` | 3 | — | 24-item pagination + load more; honest photo/illustration counts for 203 dishes; search + category + state + diet + sort; shareable URL filters; attributed detail modal |
 | `tests/e2e/pages.spec.ts` | 7 | — | Favourites, passport, about, bilingual 404, language/theme persistence (updated for new EN nav labels) |
 | `tests/e2e/shell.spec.ts` | 4 | — | 4 primary nav destinations + secondary menu destinations (Peta/Pasport/Tentang/Tetapan); `aria-current`; location chip; skip link; offline/online notice |
@@ -117,6 +117,9 @@ All network calls in E2E are stubbed with CORS-correct fixtures (including a sin
 | `scripts/lighthouse.mjs` could not seed returning-user LocalStorage and called `chrome.kill()` as a promise | Seeded via Chrome DevTools Protocol before Lighthouse navigation with `disableStorageReset`, added fresh-home/returning-home/returning-nearby scenarios, and guarded `kill()` in `stopChrome()` |
 | `scripts/live-nearby-check.mjs` initially imported `esbuild` (not installed) and its Google Maps validator rejected URL-encoded commas | Loaded real TS modules through Vite `ssrLoadModule`; validated URLs via `new URL().searchParams`; re-parsed recorded live responses with `--offline` (0 extra Overpass requests), 9/9 link pairs OK |
 | E2E precise-distance expectation used 100 m from the wrong fixture coordinate | Stub place is at (3.14, 101.687), ~40 m from the precise origin (3.139612, 101.686912) vs ~340 m coarse; test now asserts `40 m` |
+| Google Maps directions rounded establishment destinations to 2 d.p., losing the actual OSM location | 1 | `buildGoogleMapsDirectionsUrl()` now uses the original public establishment coordinates unrounded; search fallbacks keep coarse 2-dp; live validator checks destination equals raw OSM element coordinates (offline re-parse 9/9, HEAD 200) |
+| Halal-mode Google Maps fallback could be read as halal-certified results | 1 | Added bilingual `near.halalGmapsNote` disclaimer adjacent to Google Maps search links in Halal mode (dish result, place error/result/empty, Nearby error/empty/list); generic fallback query stays `restoran`/`restaurant` with no halal claim; E2E assertions added |
+| First corrections E2E run assumed nearby first card was KFC, but default Recommended sort chose McDonald's | 1 | Test now maps the rendered `data-place-id` to its exact fixture coordinates and asserts the unrounded destination, independent of sort order |
 
 ## 4. Accessibility
 
@@ -166,7 +169,7 @@ Smoke summary: 5/5 passed
 
 Notes:
 - The Overpass smoke query was deliberately smaller (`around:400`, 8-element limit) than the app's production query to respect public endpoint capacity; it confirms endpoint reachability and response shape. The app's exact production 3 km query is verified separately below with three bounded requests.
-- Google Maps URLs were format-checked locally and reachability-checked with HTTP HEAD for the first live-returned Kuala Lumpur pair; opening the generated links on a physical mobile device was **NOT TESTED** in this environment (no device available). Links use Google's documented `api=1` scheme with 2-dp coordinates.
+- Google Maps URLs were format-checked locally and reachability-checked with HTTP HEAD for the first live-returned Kuala Lumpur pair; opening the generated links on a physical mobile device was **NOT TESTED** in this environment (no device available). Links use Google's documented `api=1` scheme; search queries use coarse 2-dp coordinates and establishment directions preserve original public OSM coordinates.
 
 ### Bounded live production 3 km query check (`npm run check:live-nearby`)
 
@@ -179,9 +182,9 @@ Script: `scripts/live-nearby-check.mjs`. It loads the real TypeScript modules th
 | Kuala Terengganu (5.33, 103.14) | 200 | 695 ms | 97 | 60 | restaurant 36, cafe 12, bakery 2, fast_food 10 | unknown 60 |
 
 - Production query example (KL): `[out:json][timeout:12];(nwr["amenity"~"^(restaurant|fast_food|cafe|food_court|hawker_stall|ice_cream)$"](around:3000,3.14,101.69);nwr["shop"~"^(bakery|pastry|confectionery|ice_cream)$"](around:3000,3.14,101.69););out center 120;`.
-- **Google Maps links for actual returned establishments:** 9/9 tested actual places (first 3 per location) passed URL checks — official `https://www.google.com/maps/search/?api=1&query=…near <coarse lat>,<coarse lon>` and `https://www.google.com/maps/dir/?api=1&destination=<coarse lat>,<coarse lon>`, no `key`/`token`, no `origin`, coarse destination matches the rounded 2-dp place coordinates. Examples: `Old Town` search `…query=Old%20Town%20near%203.13%2C101.69` / directions `…destination=3.13%2C101.69`; `Loong Seng Dim Sum`/`B & Best Seafood Restaurant` (PJ) directions `…destination=3.11%2C101.60`; `Cik Bella Station` (Kuala Terengganu) directions `…destination=5.33%2C103.14`.
-- **Live HTTP reachability (informational):** the first Kuala Lumpur returned place's Google Maps search URL and directions URL both returned HTTP 200 on HEAD.
-- **Re-parse note:** after fixing the validator to parse URL-encoded commas, `node scripts/live-nearby-check.mjs --offline` re-parsed the recorded raw JSON files with **0 additional Overpass requests** and confirmed 9/9 link pairs.
+- **Google Maps links for actual returned establishments (after final corrections):** 9/9 tested actual places (first 3 per location) passed URL checks. Search fallback: official `https://www.google.com/maps/search/?api=1&query=<place term> near <coarse lat>,<coarse lon>` (coarse 2-dp around-place centre, no `key`/`token`). Directions: official `https://www.google.com/maps/dir/?api=1&destination=<exact lat>,<exact lon>` where the destination equals **both** the parsed place coordinates and the original raw OSM element's `lat,lon`/`center` (not rounded), with no `origin`/`key`/`token`. Examples: `Old Town` directions `…destination=3.133234%2C101.6890616`; `Yarl` `…destination=3.1339617%2C101.6906715`; `Restoran Heritage One Station` `…destination=3.1404499%2C101.6935743`; `B & Best Seafood Restaurant` `…destination=3.1106329%2C101.6034408`; `Cik Bella Station` `…destination=5.3319904%2C103.1383318`.
+- **Live HTTP reachability (informational):** after the destination correction, the first Kuala Lumpur returned place's Google Maps search URL and exact-coordinate directions URL both returned HTTP 200 on HEAD.
+- **Re-parse note:** `node scripts/live-nearby-check.mjs --offline` re-parsed the recorded raw JSON files with **0 additional Overpass requests** and confirmed 9/9 link pairs, including exact destination = raw OSM coordinate equality.
 - **Not tested:** clicking through the live query inside the production browser UI on a real mobile network (the browser E2E suite still uses deterministic Overpass stubs).
 
 - The first smoke run failed the source-URL check on `Ayam Penyet`; after the link fix, the whole smoke was re-run and passed 5/5 (see §2).
@@ -256,7 +259,7 @@ Status labels used: **VERIFIED** (ran and observed pass), **FAILED** (ran and fa
 2. **Publishing v0.2.0 — BLOCKED on owner approval.** No push, merge to `main`, tag, CI run, Pages deploy or post-deploy live smoke has happened. v0.1.0-rc.1 remains live.
 3. **Browser coverage — partially NOT TESTED.** E2E, Lighthouse, screenshots and live smoke ran on Chrome only. Firefox and Safari/iOS were not tested; mobile checks are Chrome device emulation (390×844, touch, DPR 2), not physical hardware.
 4. **Live production Overpass / Nominatim behaviour through full UI — partially NOT TESTED.** Automated E2E still uses deterministic Overpass fixtures. The exact production 3 km query was sent live 3 times (KL, Petaling Jaya, Kuala Terengganu, 35 s apart) via `npm run check:live-nearby` and the recorded responses were re-rendered in the final-review screenshots, but clicking through the live query inside the production browser UI on a real mobile network was not performed. Nominatim was live-called once with rounded coordinates; real-mobile latency was not measured.
-5. **Generated Google Maps links on physical devices — NOT TESTED.** Format and location-awareness are verified in unit/integration/E2E tests and against 9 actual returned establishments from the live 3 km responses; the first KL link pair returned HTTP 200 on HEAD. Tapping the links on a real phone was not performed here.
+5. **Generated Google Maps links on physical devices — NOT TESTED.** Format and location-awareness are verified in unit/integration/E2E tests and against 9 actual returned establishments from the live 3 km responses; directions destinations exactly match the original public OSM coordinates (not rounded), and the first KL link pair returned HTTP 200 on HEAD. Tapping the links on a real phone was not performed here.
 6. **Lighthouse returning-user performance — VERIFIED with known limitations.** Fresh-profile home entry scores 100/100/100/100. Seeded returning-user home scores **86** Performance (TBT 570 ms is the only sub-100 audit; FCP/LCP 0.8 s, CLS 0.036) and seeded `/berdekatan` scores **90** (TBT 410 ms, CLS 0.047) after eagerly bundling `NearbyPage` (which removed a 0.26 CLS from the lazy Suspense/footer shift). The remaining TBT on the seeded home is recorded as a known performance limitation, not hidden; no further aggressive code-splitting/deferral was attempted in this review.
 7. **Halal coverage is inherently limited.** No `verified_halal` establishments are sourced; OSM `diet:halal=yes` coverage is sparse and community-reported. Strict Halal mode in place mode can often return zero results — the UI explains this and offers JAKIM/Google Maps fallbacks rather than lowering the bar.
 8. **Geolocation quality.** GPS accuracy depends on device/browser; inaccurate fixes (>~1 km) are flagged in UI copy. Only coarse 2-dp coordinates are stored and sent.

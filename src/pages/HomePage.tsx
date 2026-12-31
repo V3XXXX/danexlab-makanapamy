@@ -548,6 +548,9 @@ export function HomePage() {
                 </div>
               </div>
               <p className="text-xs leading-relaxed text-[var(--c-muted)]">{t('h2.gmapsNote')}</p>
+              {dietaryPreference === 'halal' ? (
+                <p className="text-xs leading-relaxed text-[var(--c-muted)]" data-testid="halal-gmaps-note">{t('near.halalGmapsNote')}</p>
+              ) : null}
             </>
           ) : null}
 
@@ -625,6 +628,9 @@ export function HomePage() {
               <h2 className="font-display text-2xl font-bold leading-tight">{t('near.errorTitle')}</h2>
               <p className="mt-2 text-sm leading-relaxed text-[var(--c-muted)]">{t(PLACE_ERROR_KEYS[placeError])}</p>
               <p className="mt-2 text-sm leading-relaxed text-[var(--c-muted)]">{t('near.gmapsFallbackNote')}</p>
+              {dietaryPreference === 'halal' ? (
+                <p className="mt-2 text-xs leading-relaxed text-[var(--c-muted)]" data-testid="halal-gmaps-note">{t('near.halalGmapsNote')}</p>
+              ) : null}
               <div className="mt-4 flex flex-wrap gap-2">
                 <button type="button" className="btn btn-lime btn-sm" onClick={() => void rollPlace(false)} data-testid="place-retry">
                   <RotateCcw size={15} aria-hidden="true" />
@@ -670,6 +676,9 @@ export function HomePage() {
                   </a>
                 </div>
               ) : null}
+              {dietaryPreference === 'halal' ? (
+                <p className="text-xs leading-relaxed text-[var(--c-muted)]" data-testid="halal-gmaps-note">{t('near.halalGmapsNote')}</p>
+              ) : null}
               <p className="text-xs leading-relaxed text-[var(--c-muted)]">
                 {t('near.autoNote')} · {t('map.attribution')}
               </p>
@@ -709,6 +718,9 @@ export function HomePage() {
                     halal.gov.my
                   </a>
                 </p>
+              ) : null}
+              {dietaryPreference === 'halal' ? (
+                <p className="mt-3 text-xs leading-relaxed text-[var(--c-muted)]" data-testid="halal-gmaps-note">{t('near.halalGmapsNote')}</p>
               ) : null}
               <p className="mt-3 text-xs leading-relaxed text-[var(--c-muted)]">{t('h2.gmapsNote')}</p>
             </div>

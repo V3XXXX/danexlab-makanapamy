@@ -42,11 +42,14 @@ export function buildGoogleMapsSearchUrl(term: string, location?: GoogleMapsLoca
 }
 
 /**
- * Builds an official Google Maps directions URL to known coordinates. No origin is supplied so
- * Google Maps uses the user's current location; no travel time or route is calculated by the app.
+ * Builds an official Google Maps directions URL to a public establishment's original coordinates
+ * (as published in OpenStreetMap). The destination is intentionally NOT rounded to 2 d.p. so the
+ * link points at the actual establishment; user GPS coordinates are never used here. No origin is
+ * supplied so Google Maps uses the user's current location; no travel time or route is calculated
+ * by the app.
  */
 export function buildGoogleMapsDirectionsUrl(destination: { lat: number; lon: number }, travelMode?: 'driving' | 'walking' | 'transit' | 'bicycling'): string {
-  const dest = `${coarse(destination.lat)},${coarse(destination.lon)}`;
+  const dest = `${destination.lat},${destination.lon}`;
   const mode = travelMode ? `&travelmode=${travelMode}` : '';
   return `${GOOGLE_MAPS_DIRECTIONS_BASE}&destination=${encodeURIComponent(dest)}${mode}`;
 }

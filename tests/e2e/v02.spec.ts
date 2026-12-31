@@ -43,6 +43,8 @@ test.describe('Home v0.2 — dietary preference, budget bands and cuisine discov
     let food = await displayedDish(page);
     expect(food.halalGuidance).toBe('no_non_halal_ingredients');
     await expect(page.getByTestId('dish-halal-guidance')).toBeVisible();
+    // Google Maps search is a generic lookup, never presented as official halal certification.
+    await expect(page.getByTestId('halal-gmaps-note')).toContainText('bukan pensijilan halal rasmi');
 
     // Opting into community-reported tags is allowed only in Halal mode and is persisted.
     await allowReported.check();
@@ -162,9 +164,18 @@ test.describe('Home v0.2 — place mode (real Overpass establishments)', () => {
     await expect(card.getByTestId('place-budget-note')).toContainText('Harga menu tiada');
     await expect(card.getByTestId('place-budget-note')).toContainText('bukan jarak memandu');
 
-    // Official Google Maps URLs only; no API key.
+    // Official Google Maps URLs only; no API key. Directions point to the establishment's
+    // original public coordinates from OSM (not rounded to 2 d.p., never the user's GPS).
+    const exactCoordsById: Record<string, string> = {
+      'node/201': '3.1405,101.687',
+      'node/202': '3.141,101.688',
+      'node/203': '3.142,101.689',
+      'node/204': '3.143,101.69',
+    };
+    const chosenId = (await card.getAttribute('data-place-id')) ?? '';
+    expect(exactCoordsById[chosenId]).toBeTruthy();
     const directions = decodeURIComponent((await card.getByTestId('place-directions').getAttribute('href')) ?? '');
-    expect(directions).toBe('https://www.google.com/maps/dir/?api=1&destination=3.14,101.69');
+    expect(directions).toBe(`https://www.google.com/maps/dir/?api=1&destination=${exactCoordsById[chosenId]}`);
     await expect(card.getByTestId('place-directions')).toHaveAttribute('target', '_blank');
     const search = decodeURIComponent((await card.getByTestId('place-gmaps-search').getAttribute('href')) ?? '');
     expect(search).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
@@ -210,7 +221,10 @@ test.describe('Home v0.2 — place mode (real Overpass establishments)', () => {
     const fallbackHref = decodeURIComponent((await fallback.getAttribute('href')) ?? '');
     expect(fallbackHref).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
     expect(fallbackHref).toContain('restoran near 3.14,101.69');
+    expect(fallbackHref.toLowerCase()).not.toContain('halal');
     await expect(fallback).toHaveAttribute('target', '_blank');
+    // Google Maps search is a generic restaurant lookup, explicitly not halal certification.
+    await expect(empty.getByTestId('halal-gmaps-note')).toContainText('bukan pensijilan halal rasmi');
     // Honest official fallback: JAKIM directory link is present and opens in a new tab.
     await expect(empty.getByTestId('place-jakim-link')).toHaveAttribute('href', 'https://www.halal.gov.my/');
     await expect(empty.getByTestId('place-jakim-link')).toHaveAttribute('target', '_blank');
@@ -228,6 +242,7 @@ test.describe('Home v0.2 — place mode (real Overpass establishments)', () => {
     await expect(card).not.toContainText('Kopi Corner');
     // OSM tags are never presented as official certification.
     await expect(card).toContainText('bukan pensijilan');
+    await expect(page.getByTestId('halal-gmaps-note')).toContainText('bukan pensijilan halal rasmi');
     // Only 2 eligible places remain, so the Google Maps extra option is shown.
     await expect(page.getByTestId('place-gmaps-more')).toBeVisible();
     expect(decodeURIComponent((await page.getByTestId('place-gmaps-more').getAttribute('href')) ?? '')).toContain('restoran near 3.14,101.69');
@@ -374,13 +389,17 @@ test.describe('Nearby page (/berdekatan) — real establishment discovery', () =
     const href = decodeURIComponent((await fallback.getAttribute('href')) ?? '');
     expect(href).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
     expect(href).toContain('restaurant near 3.14,101.69');
+    expect(href.toLowerCase()).not.toContain('halal');
     await expect(fallback).toHaveAttribute('target', '_blank');
+    // Google Maps search results are never presented as official halal certification.
+    await expect(empty.getByTestId('nearby-halal-gmaps-note')).toContainText('bukan pensijilan halal rasmi');
     await expect(empty.getByTestId('nearby-jakim-link')).toHaveAttribute('href', 'https://www.halal.gov.my/');
     await expect(empty.getByTestId('nearby-jakim-link')).toHaveAttribute('target', '_blank');
 
     await empty.getByTestId('nearby-allow-reported-empty').click();
     const list = page.getByTestId('nearby-list');
     await expect(list).toBeVisible();
+    await expect(page.getByTestId('nearby-halal-gmaps-note')).toContainText('bukan pensijilan halal rasmi');
     const cards = list.getByTestId('place-card');
     await expect(cards).toHaveCount(2);
     for (const status of await cards.getByTestId('place-dietary-status').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-status')))) {
@@ -480,8 +499,19 @@ test.describe('Nearby page (/berdekatan) — real establishment discovery', () =
     const first = page.getByTestId('nearby-list').getByTestId('place-card').first();
     await expect(first).toBeVisible();
 
+    // Directions preserve the establishment's original public OSM coordinates (not a 2-dp-rounded
+    // destination). The default "recommended" sort may choose any fixture place, so map by id.
+    const exactCoordsById: Record<string, string> = {
+      'node/201': '3.1405,101.687',
+      'node/202': '3.141,101.688',
+      'node/203': '3.142,101.689',
+      'node/204': '3.143,101.69',
+    };
+    const firstId = (await first.getAttribute('data-place-id')) ?? '';
+    expect(exactCoordsById[firstId]).toBeTruthy();
     const directions = decodeURIComponent((await first.getByTestId('place-directions').getAttribute('href')) ?? '');
-    expect(directions).toBe('https://www.google.com/maps/dir/?api=1&destination=3.14,101.69');
+    expect(directions).toBe(`https://www.google.com/maps/dir/?api=1&destination=${exactCoordsById[firstId]}`);
+    expect(directions).not.toBe('https://www.google.com/maps/dir/?api=1&destination=3.14,101.69');
     await expect(first.getByTestId('place-directions')).toHaveAttribute('target', '_blank');
     const search = decodeURIComponent((await first.getByTestId('place-gmaps-search').getAttribute('href')) ?? '');
     expect(search).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);

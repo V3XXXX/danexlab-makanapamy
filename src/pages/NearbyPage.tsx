@@ -287,6 +287,9 @@ export function NearbyPage() {
             <h2 className="font-display text-2xl font-bold leading-tight">{t('near.errorTitle')}</h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--c-muted)]">{t(ERROR_KEYS[error])}</p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--c-muted)]">{t('near.gmapsFallbackNote')}</p>
+            {dietaryPreference === 'halal' ? (
+              <p className="mt-2 text-xs leading-relaxed text-[var(--c-muted)]" data-testid="nearby-halal-gmaps-note">{t('near.halalGmapsNote')}</p>
+            ) : null}
             <div className="mt-4 flex flex-wrap gap-2">
               <button type="button" className="btn btn-lime btn-sm" onClick={() => void runSearch(true)} data-testid="nearby-retry">
                 <RefreshCw size={15} aria-hidden="true" />
@@ -321,6 +324,10 @@ export function NearbyPage() {
               </span>
             </div>
 
+            {places.length > 0 && dietaryPreference === 'halal' ? (
+              <p className="text-xs leading-relaxed text-[var(--c-muted)]" data-testid="nearby-halal-gmaps-note">{t('near.halalGmapsNote')}</p>
+            ) : null}
+
             {result.stale ? (
               <p className="rounded-lg border-2 border-[var(--c-line)] bg-[var(--c-surface-2)] px-3 py-2 text-xs leading-relaxed" role="status">
                 {lang === 'ms' ? 'Hasil ini daripada cache lama, bukan data langsung.' : 'These results are from a stale cache, not live data.'}
@@ -354,13 +361,16 @@ export function NearbyPage() {
                   </a>
                 </div>
                 {dietaryPreference === 'halal' ? (
-                  <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-relaxed text-[var(--c-muted)]">
-                    <ShieldCheck size={14} className="shrink-0" aria-hidden="true" />
-                    <span>{t('near.jakimNote')}</span>
-                    <a href={OFFICIAL_HALAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2 hover:text-[var(--c-hot-text)]" data-testid="nearby-jakim-link">
-                      halal.gov.my
-                    </a>
-                  </p>
+                  <>
+                    <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-relaxed text-[var(--c-muted)]">
+                      <ShieldCheck size={14} className="shrink-0" aria-hidden="true" />
+                      <span>{t('near.jakimNote')}</span>
+                      <a href={OFFICIAL_HALAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2 hover:text-[var(--c-hot-text)]" data-testid="nearby-jakim-link">
+                        halal.gov.my
+                      </a>
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--c-muted)]" data-testid="nearby-halal-gmaps-note">{t('near.halalGmapsNote')}</p>
+                  </>
                 ) : null}
                 {usedFilters ? (
                   <p className="mt-3 font-mono text-[11px] text-[var(--c-muted)]">

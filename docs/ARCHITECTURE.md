@@ -148,14 +148,14 @@ Legacy six modes (pokai, student, baru-gaji, hujan, diet-esok, cuaca) remain ava
 - Single endpoint `https://overpass-api.de/api/interpreter`, POST form body, 12 s timeout, 10 min cache keyed by rounded 2-dp coords + radius, throttle, dedupe by OSM id and normalised name + coarse location. No mirror rotation.
 - Nearby results reveal 12 cards at a time with a bilingual “Show more” control, so a 60-place response does not render an endless card wall.
 - Haversine distance is approximate (UI labels it with ≈). Sorting: Recommended, Nearest, Cuisine, Dietary. Kind/cuisine filters run locally on cached results without refetching.
-- Halal mode: only `reported_halal` (after explicit opt-in) or `verified_halal`; unknown and non-halal excluded; empty state explains insufficiency, links to official JAKIM directory and offers Google Maps search. Non-Halal: only `non_halal`. All: everything with status badges.
+- Halal mode: only `reported_halal` (after explicit opt-in) or `verified_halal`; unknown and non-halal excluded; empty state explains insufficiency, links to official JAKIM directory and offers a generic Google Maps search. Wherever Google Maps search links appear in Halal mode (dish result, place error/result/empty, Nearby error/empty/list), a bilingual disclaimer states the results are not official halal certification and points to the JAKIM portal. Non-Halal: only `non_halal`. All: everything with status badges.
 - Failure/empty/offline states are explicit. Offline with no cache throws without network; offline with cache returns `source: 'cache', stale: true` and the UI labels it as stale cache, never as live. Changing location or radius invalidates displayed results; refresh is manual.
 
 ### Google Maps links (`src/lib/mapsLinks.ts`)
 
-- Search: `https://www.google.com/maps/search/?api=1&query=<term> [near <lat>,<lon> | Malaysia]`; coordinates rounded to 2 d.p.; `Malaysia` fallback used when no location is stored.
-- Directions: `https://www.google.com/maps/dir/?api=1&destination=<lat>,<lon>` — destination only, no origin/travel mode claims at runtime; optional `travelMode` argument exists for tests only.
-- Terms cover dish/cuisine/brand/establishment or generic `restoran`/`restaurant`. No API key, token, embedded map or Google script.
+- Search: `https://www.google.com/maps/search/?api=1&query=<term> [near <lat>,<lon> | Malaysia]`; coordinates rounded to 2 d.p. (the user's stored location is already coarse; the in-memory precise GPS fix is never passed here); `Malaysia` fallback used when no location is stored.
+- Directions: `https://www.google.com/maps/dir/?api=1&destination=<lat>,<lon>` — destination only, no origin/travel mode claims at runtime; optional `travelMode` argument exists for tests only. For establishments, `<lat>,<lon>` are the **original public OpenStreetMap coordinates** kept by `parseOverpassElements()` (not rounded), so the link points to the actual establishment and never to the user's position.
+- Terms cover dish/cuisine/brand/establishment or generic `restoran`/`restaurant`. In Halal mode, Google Maps search links carry an explicit “not official halal certification” disclaimer and JAKIM link. No API key, token, embedded map or Google script.
 
 ## 6. Network resilience
 

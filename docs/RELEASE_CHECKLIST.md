@@ -69,10 +69,10 @@ $ npm run verify
 > eslint . --max-warnings 0
 Test Files  14 passed (14)
      Tests  174 passed (174)
-Duration 17.59s
+Duration 15.49s
 vite build — passed
 PWA v2.0.0 — injectManifest
-precache  123 entries (7121.09 KiB)
+precache  123 entries (7122.48 KiB)
 files generated: dist/sw.js
 audit:data passed
 audit:images passed
@@ -84,9 +84,9 @@ audit:repo passed
 
 - [x] Playwright E2E against production build at `/danexlab-makanapamy/`: **57 passed** (51 desktop + 6 mobile), 0 failed, 2.4 min — rerun after final-review edits, including precise-distance (≈40 m from in-memory origin, no precise coords in LocalStorage) and JAKIM fallback assertions.
 - [x] First-visit onboarding: step 1 location (current / manual list / continue without), step 2 dietary preference (no preselection), no geolocation before click, GPS rounded to 2 dp, denied/timeout handling, persistence and reload.
-- [x] Dietary hard filters never relaxed: Halal (`no_non_halal_ingredients`; opt-in adds reported tags only), Non-Halal (`contains_non_halal` only), All; opt-in resets when leaving Halal.
+- [x] Dietary hard filters never relaxed: Halal (`no_non_halal_ingredients`; opt-in adds reported tags only), Non-Halal (`contains_non_halal` only), All; opt-in resets when leaving Halal. Halal-mode Google Maps search links carry the explicit “not official halal certification” disclaimer (E2E asserted); generic fallback queries never contain a halal claim.
 - [x] Budget bands, cuisine chips, radius options, mode switching resets stale results, empty-state relax shows the relaxed result immediately.
-- [x] Place mode and `/berdekatan`: single endpoint POST with `(around:3000,3.14,101.69)`, real OSM tags only, brand from tags, ≈ distance, unknown menu price note, official Google Maps/Waze/OSM links, Halal strict empty + JAKIM/Google fallback + opt-in reported only, Non-Halal only explicit, failure/empty/offline/stale-cache labelled, save persistence, radius/location invalidation, manual retry (1→2 calls).
+- [x] Place mode and `/berdekatan`: single endpoint POST with `(around:3000,3.14,101.69)`, real OSM tags only, brand from tags, ≈ distance, unknown menu price note, official Google Maps/Waze/OSM links with exact unrounded public establishment destinations (E2E asserted), user precise GPS never in links or storage, Halal strict empty + JAKIM/Google fallback + non-certification disclaimer + opt-in reported only, Non-Halal only explicit, failure/empty/offline/stale-cache labelled, save persistence, radius/location invalidation, manual retry (1→2 calls).
 - [x] Settings (`/tetapan`): dietary change, opt-in reset, location change to George Town, clear saved dishes/places, reset onboarding with confirmation.
 - [x] Old routes (`#/katalog`, `#/peta`, `#/simpanan`, `#/pasport`, `#/tentang`) and new routes (`#/berdekatan`, `#/tetapan`) render; 4 primary nav + bottom nav + secondary More menu.
 - [x] Offline: real service worker at subpath scope, precache >100 entries, offline deep routes render, offline `/berdekatan` shows error and no results (no stale-as-live).
@@ -110,7 +110,7 @@ $ npm run test:e2e
 - [x] Official Google Maps URL format (search + directions, no key/origin): PASS.
 - [x] New dish source URLs reachable: 37/37.
 - [x] Exact production 3 km Overpass query via `npm run check:live-nearby`: 3 single-endpoint POSTs, 35 s apart (KL, Petaling Jaya, Kuala Terengganu), all HTTP 200 → 60 named places each (120/120/97 raw elements); `--offline` re-parse made 0 extra requests.
-- [x] Google Maps search + directions URLs validated for 9 actual returned places (3 per location, 9/9 OK); first KL link pair returned HTTP 200 on HEAD.
+- [x] Google Maps search + directions URLs validated for 9 actual returned places (3 per location, 9/9 OK after final corrections): directions destinations preserve the original public OSM coordinates unrounded (destination = parsed = raw OSM element coords), search fallbacks remain coarse 2-dp; first KL link pair returned HTTP 200 on HEAD.
 - [ ] Clicking through the live query inside the production browser UI on a real mobile network and tapping Google Maps links on a physical device — **NOT TESTED** in this local run.
 
 Evidence:
@@ -157,7 +157,7 @@ Full reports: `docs_dev/lighthouse/lighthouse-<scenario>.{json,html}` (gitignore
 - [x] `CHANGELOG.md` created (v0.2.0 local RC + v0.1.0-rc.1 baseline).
 - [x] `AGENTS.md` updated (mission, non-negotiables incl. RM0/no Google Places billing, map, commands).
 - [x] `docs/ARCHITECTURE.md` updated (routes, data model, halal/place engines, single endpoint, Nominatim, Google Maps URLs, CSP, PWA, risks, in-memory precise distance, Nearby eager bundle + progressive reveal).
-- [x] `docs/QA_REPORT.md` rewritten with real v0.2.0 evidence and explicit VERIFIED / FAILED / BLOCKED / NOT TESTED gaps.
+- [x] `docs/QA_REPORT.md` rewritten with real v0.2.0 evidence, final pre-release corrections (exact directions, halal non-certification disclaimer) and explicit VERIFIED / FAILED / BLOCKED / NOT TESTED gaps.
 - [x] `docs/RELEASE_CHECKLIST.md` (this file) rewritten for v0.2.0 local RC.
 - [x] `docs/CREDITS.md`, `docs/LICENCE_INVENTORY.md` regenerated.
 - [x] `docs_dev/task_plan.md`, `progress.md`, `findings.md` updated with v0.2 decisions, errors, errors fixed and checkpoint.

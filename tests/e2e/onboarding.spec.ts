@@ -175,6 +175,12 @@ test.describe('First-visit onboarding (location, then dietary preference)', () =
     const card = page.getByTestId('place-card');
     await expect(card).toBeVisible();
     await expect(card.getByTestId('place-distance')).toContainText('40 m');
+    // Directions point to the public establishment's exact OSM coordinates, never the user's
+    // precise GPS fix (the user's coordinates remain in memory only and never enter links).
+    const directions = decodeURIComponent((await card.getByTestId('place-directions').getAttribute('href')) ?? '');
+    expect(directions).toBe('https://www.google.com/maps/dir/?api=1&destination=3.14,101.687');
+    expect(directions).not.toContain('3.139612');
+    expect(directions).not.toContain('101.686912');
     const overpassBody = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
     expect(overpassBody).not.toContain('3.139612');
     expect(overpassBody).not.toContain('101.686912');

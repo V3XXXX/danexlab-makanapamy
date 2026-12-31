@@ -36,12 +36,17 @@ describe('official Google Maps URL builders', () => {
     expect(buildGoogleMapsSearchUrl('x'.repeat(300)).length).toBeLessThan(300);
   });
 
-  it('builds directions to known coordinates only and never invents an origin or travel time', () => {
+  it('builds directions to the original public establishment coordinates without rounding or inventing an origin', () => {
     const url = buildGoogleMapsDirectionsUrl({ lat: 3.1405, lon: 101.687 }, 'walking');
-    expect(url).toBe('https://www.google.com/maps/dir/?api=1&destination=3.14%2C101.69&travelmode=walking');
+    expect(url).toBe('https://www.google.com/maps/dir/?api=1&destination=3.1405%2C101.687&travelmode=walking');
     expect(url).not.toContain('origin=');
+    expect(url).not.toMatch(/key=|apikey|token/i);
     const plain = buildGoogleMapsDirectionsUrl({ lat: 3.1405, lon: 101.687 });
-    expect(plain).toBe('https://www.google.com/maps/dir/?api=1&destination=3.14%2C101.69');
+    expect(plain).toBe('https://www.google.com/maps/dir/?api=1&destination=3.1405%2C101.687');
+    // Full OpenStreetMap precision is preserved, never truncated to 2 decimal places.
+    const precise = buildGoogleMapsDirectionsUrl({ lat: 3.1396124, lon: 101.6869126 });
+    expect(decodeURIComponent(precise)).toBe('https://www.google.com/maps/dir/?api=1&destination=3.1396124,101.6869126');
+    expect(decodeURIComponent(precise)).not.toContain('destination=3.14,101.69');
   });
 
   it('composes honest search terms for dishes and actual establishments', () => {

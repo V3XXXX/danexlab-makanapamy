@@ -156,10 +156,22 @@ for (let i = 0; i < LOCATIONS.length; i += 1) {
   const brands = parsed.filter((p) => p.brand).length;
 
   // Validate the official Google Maps URL format for the first three actual returned establishments.
+  // Directions must preserve the establishment's original public OSM coordinates (no 2-dp rounding);
+  // the search fallback still uses the coarse 2-dp centre around the place.
   const linkChecks = parsed.slice(0, 3).map((place) => {
     const directionsUrl = mod.buildGoogleMapsDirectionsUrl(place);
-    const searchUrl = mod.buildGoogleMapsSearchUrl(mod.establishmentGoogleMapsTerm(place), { lat: place.lat, lon: place.lon });
-    const expectedDestination = `${(Math.round(place.lat * 100) / 100).toFixed(2)},${(Math.round(place.lon * 100) / 100).toFixed(2)}`;
+    const searchTerm = mod.establishmentGoogleMapsTerm(place);
+    const searchUrl = mod.buildGoogleMapsSearchUrl(searchTerm, { lat: place.lat, lon: place.lon });
+    const expectedDestination = `${place.lat},${place.lon}`;
+    const coarseDestination = `${(Math.round(place.lat * 100) / 100).toFixed(2)},${(Math.round(place.lon * 100) / 100).toFixed(2)}`;
+    const rawElement = (payload.elements ?? []).find((element) => {
+      const lat = typeof element.lat === 'number' ? element.lat : element.center?.lat;
+      const lon = typeof element.lon === 'number' ? element.lon : element.center?.lon;
+      return `${element.type ?? 'node'}/${element.id ?? `${lat},${lon}`}` === place.id;
+    });
+    const rawLat = typeof rawElement?.lat === 'number' ? rawElement.lat : rawElement?.center?.lat;
+    const rawLon = typeof rawElement?.lon === 'number' ? rawElement.lon : rawElement?.center?.lon;
+    const rawCoordinates = typeof rawLat === 'number' && typeof rawLon === 'number' ? `${rawLat},${rawLon}` : null;
     let directionsOk = false;
     let searchOk = false;
     let coordinatesMatch = false;
@@ -169,7 +181,8 @@ for (let i = 0; i < LOCATIONS.length; i += 1) {
       const sUrl = new URL(searchUrl);
       const query = sUrl.searchParams.get('query') ?? '';
       destinationParam = d.searchParams.get('destination') ?? '';
-      coordinatesMatch = destinationParam === expectedDestination;
+      // The URL destination must equal the parsed place coordinates and the original raw OSM node/way centre.
+      coordinatesMatch = destinationParam === expectedDestination && rawCoordinates === expectedDestination;
       directionsOk = d.origin === 'https://www.google.com'
         && d.pathname === '/maps/dir/'
         && d.searchParams.get('api') === '1'
@@ -180,7 +193,8 @@ for (let i = 0; i < LOCATIONS.length; i += 1) {
       searchOk = sUrl.origin === 'https://www.google.com'
         && sUrl.pathname === '/maps/search/'
         && sUrl.searchParams.get('api') === '1'
-        && query.toLowerCase().includes(`near ${expectedDestination}`)
+        && query.startsWith(searchTerm)
+        && query.toLowerCase().includes(`near ${coarseDestination}`)
         && !sUrl.searchParams.has('key')
         && !sUrl.searchParams.has('token');
     } catch {
@@ -196,6 +210,8 @@ for (let i = 0; i < LOCATIONS.length; i += 1) {
       coordinatesMatch,
       expectedDestination,
       destinationParam,
+      rawCoordinates,
+      coarseDestination,
     };
   });
 
