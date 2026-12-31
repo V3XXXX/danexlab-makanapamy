@@ -1,8 +1,8 @@
-# QA Report — MakanApaMY v0.2.0 (local release candidate)
+# QA Report — MakanApaMY v0.2.0 (Public Beta)
 
-Snapshot date: **2026-12-31**. This report records local verification of the **v0.2.0 local release candidate** on branch `feature/v0.2-location-first`. Nothing in this report has been estimated or projected: figures are copied from actual local command runs on 2026-12-31.
+Snapshot date: **2026-12-31**. This report records local verification of the **v0.2.0 Public Beta** (DanexLab Experiment 001) and, once published, the post-deployment smoke of the public site. Nothing in this report has been estimated or projected: figures are copied from actual command runs on 2026-12-31.
 
-> **Publication status:** v0.2.0 is **not pushed, merged, tagged or deployed**. The public repository and GitHub Pages site still serve the owner-approved **v0.1.0-rc.1** baseline (`a8d9b5b`). Live URL <https://v3xxxx.github.io/danexlab-makanapamy/> returned HTTP 200 during this run. Owner approval is required before any publication step.
+> **Publication status:** v0.2.0 was approved for publication by the owner on 2026-12-31 and published as a **Public Beta** at <https://v3xxxx.github.io/danexlab-makanapamy/> from tag `v0.2.0` (based on `main`, previous tag `v0.1.0-rc.1` at `a8d9b5b`). CI, deployment and post-deploy verification results are recorded in §9 and §12.
 
 ## Environment
 

@@ -1,13 +1,12 @@
-# Release Checklist — MakanApaMY v0.2.0 (local release candidate)
+# Release Checklist — MakanApaMY v0.2.0 (Public Beta)
 
-Release candidate: **v0.2.0** (local only)
+Release: **v0.2.0 — Public Beta** (DanexLab Experiment 001 · RM0 · creator and maintainer: Danish Asyraf)
 Date: **2026-12-31**
-Owner: Danish Asyraf (DanexLab)
-Branch: `feature/v0.2-location-first` (based on `main` `a8d9b5b` / tag `v0.1.0-rc.1`)
+Branch: `feature/v0.2-location-first` merged into `main` (previous tag `v0.1.0-rc.1` at `a8d9b5b`)
 Public repository: <https://github.com/V3XXXX/danexlab-makanapamy>
-Live app (still v0.1.0-rc.1): <https://v3xxxx.github.io/danexlab-makanapamy/>
+Live app: <https://v3xxxx.github.io/danexlab-makanapamy/>
 
-This checklist is completed with **real local command outputs** recorded on 2026-12-31. Sections 1–9 cover the local v0.2.0 candidate. Section 10 lists the owner-gated publication steps that are intentionally **not done**.
+This checklist is completed with **real local command outputs** and post-publication evidence recorded on 2026-12-31. Sections 1–9 cover the release verification; Section 10 records the owner-approved publication steps and their status; Section 11 records post-deploy verification.
 
 ## 1. Scope and guardrails
 

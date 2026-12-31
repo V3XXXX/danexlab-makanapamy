@@ -6,9 +6,9 @@ MakanApaMY is a free, static, bilingual (Bahasa Melayu + English) Malaysian food
 
 Created and maintained by **Danish Asyraf** (DanexLab).
 
-> **Live app (v0.1.0-rc.1 baseline):** <https://v3xxxx.github.io/danexlab-makanapamy/> · **Repository:** <https://github.com/V3XXXX/danexlab-makanapamy>
+> **Live app — v0.2.0 Public Beta:** <https://v3xxxx.github.io/danexlab-makanapamy/> · **Repository:** <https://github.com/V3XXXX/danexlab-makanapamy>
 >
-> **v0.2.0 status:** verified **local release candidate** on branch `feature/v0.2-location-first`. It is **not pushed, merged or deployed**; the live site still serves the v0.1.0-rc.1 baseline until the owner reviews and approves publication. See [`docs/QA_REPORT.md`](docs/QA_REPORT.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) and [`CHANGELOG.md`](CHANGELOG.md).
+> **MakanApaMY v0.2.0 · Public Beta · DanexLab Experiment 001 · RM0.** Created and maintained by Danish Asyraf. Owner-approved publication (2026-12-31): location-first bilingual food assistant, exact public establishment destinations for Google Maps directions, honest Halal guidance, and unchanged user-GPS privacy. See [`docs/QA_REPORT.md`](docs/QA_REPORT.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) and [`CHANGELOG.md`](CHANGELOG.md).
 
 ![MakanApaMY home page on desktop](docs/screenshots/home-desktop.png)
 
@@ -92,7 +92,7 @@ npm run lighthouse        # mobile Lighthouse against the built subpath
 
 ## Testing and quality evidence
 
-All results are measured locally and recorded in [`docs/QA_REPORT.md`](docs/QA_REPORT.md). Summary from the v0.2.0 local release-candidate verification run (2026-12-31):
+All results are measured and recorded in [`docs/QA_REPORT.md`](docs/QA_REPORT.md). Summary from the v0.2.0 verification run (2026-12-31, including the final corrections and the post-deploy smoke):
 
 - TypeScript project check and ESLint pass with zero warnings; production build succeeds.
 - **174 Vitest unit + integration tests passed** across 14 files (recommendation engine, halal guidance, location, place recommendation incl. in-memory precise distance, Google Maps links, Overpass client, weather, storage, catalogue, pages, app shell, map, home, nearby incl. progressive reveal).
@@ -100,16 +100,16 @@ All results are measured locally and recorded in [`docs/QA_REPORT.md`](docs/QA_R
 - **Lighthouse mobile** (simulated throttling, production subpath): fresh-profile onboarding gate **100 / 100 / 100 / 100**; seeded returning-user home **86 / 100 / 100 / 100** (FCP/LCP 0.8 s, TBT 570 ms, CLS 0.036); seeded returning-user `/berdekatan` **90 / 100 / 100 / 100** (FCP/LCP 0.8 s, TBT 410 ms, CLS 0.047). The returning-home TBT is the only score below 90; see the QA report for scope and limitations.
 - Dataset audits pass: **203 dishes** (83 Commons photos, 120 fallbacks), 286 references across 272 unique URLs, live reachability verified for all 272, `audit:images` and `audit:licences` pass.
 - Bounded live API smoke (`npm run smoke:live`): 5/5 passed — Open-Meteo forecast, Nominatim reverse geocode with rounded coordinates and identifying User-Agent, single-endpoint Overpass bounded query, official Google Maps URL format, and 37/37 new dish source URLs reachable.
-- Bounded live production query check (`npm run check:live-nearby`): exact production 3 km query, 3 single-endpoint POSTs (35 s apart) for Kuala Lumpur, Petaling Jaya and Kuala Terengganu all returned HTTP 200 (120/120/97 raw elements → 60/60/60 named places, 180 total); Google Maps search + directions URLs for 9 actual returned places passed official-format checks, and the first Kuala Lumpur link pair returned HTTP 200.
+- Bounded live production query check (`npm run check:live-nearby`): exact production 3 km query, 3 single-endpoint POSTs (35 s apart) for Kuala Lumpur, Petaling Jaya and Kuala Terengganu all returned HTTP 200 (120/120/97 raw elements → 60/60/60 named places, 180 total); Google Maps search + directions URLs for 9 actual returned places passed official-format checks with **exact unrounded OSM establishment coordinates** as directions destinations, and the first Kuala Lumpur link pair returned HTTP 200.
 - `npm audit --omit=dev` reports 0 vulnerabilities. Full `npm audit` reports 4 moderate dev-only findings in `glob`/`minimatch` via `vite-plugin-pwa` → `workbox-build`; 0 high/critical.
 - Visual captures: 12 full-page final-review screenshots covering the 11 owner-requested states plus a mobile-navigation viewport companion in `docs/screenshots/final-review/` (nearby states use recorded live Overpass responses), 19 earlier viewport screenshots, 3 baseline captures of the live v0.1.0 home and a freshly rendered 1280×640 social preview. No horizontal overflow at 390px or 1440px in E2E checks.
-- **Not yet done (owner-gated):** commit push, merge to `main`, CI run on GitHub, tag `v0.2.0`, GitHub Pages deployment or live smoke of v0.2.0. The live site remains v0.1.0-rc.1.
+- **Publication:** owner-approved push, merge to `main`, tag `v0.2.0`, GitHub Actions CI, GitHub Pages deployment and live smoke were executed after the final corrections (see `docs/QA_REPORT.md` §9 for run IDs, URLs and results).
 
 See [`docs/QA_REPORT.md`](docs/QA_REPORT.md) for commands, environment, measured outputs, live API smoke details, baseline evidence and known limitations.
 
 ## Deploying to GitHub Pages
 
-The build uses relative asset paths (`base: './'`) and hash routing, so the same `dist/` works at a domain root or at `https://<user>.github.io/danexlab-makanapamy/`. MakanApaMY v0.1.0-rc.1 is published at <https://v3xxxx.github.io/danexlab-makanapamy/>. **v0.2.0 has not been pushed or deployed.**
+The build uses relative asset paths (`base: './'`) and hash routing, so the same `dist/` works at a domain root or at `https://<user>.github.io/danexlab-makanapamy/`. MakanApaMY **v0.2.0 Public Beta** is published at <https://v3xxxx.github.io/danexlab-makanapamy/> (tag `v0.2.0`, owner-approved on 2026-12-31).
 
 The deployment is owner-gated and never deploys on push:
 

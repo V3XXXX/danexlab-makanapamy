@@ -2,9 +2,9 @@
 
 All notable changes to MakanApaMY (DanexLab Experiment 001). Dates are Malaysia time (2026-12-31).
 
-## [0.2.0] — 2026-12-31 — LOCAL RELEASE CANDIDATE (not yet published)
+## [0.2.0] — 2026-12-31 — PUBLIC BETA (published)
 
-Status: verified locally on branch `feature/v0.2-location-first`; **not pushed, merged, tagged or deployed**. The public site continues to serve `v0.1.0-rc.1`. Publication requires explicit owner approval.
+Status: **v0.2.0 Public Beta**, DanexLab Experiment 001, created and maintained by Danish Asyraf, operating cost RM0. Published with explicit owner approval on 2026-12-31 at <https://v3xxxx.github.io/danexlab-makanapamy/> (tag `v0.2.0`). Google Places API remains disabled (`GOOGLE_PLACES_ENABLED = false`); no paid APIs, billing, subscriptions or keys exist.
 
 ### Added
 
@@ -56,7 +56,7 @@ Status: verified locally on branch `feature/v0.2-location-first`; **not pushed, 
 - Google Places API is intentionally not implemented (disabled placeholder only; requires owner approval and billing, contrary to RM0).
 - Automated E2E and the README screenshots use deterministic API fixtures; final-review full-page screenshots use the recorded live Overpass responses from `npm run check:live-nearby`, and a separate bounded live smoke (`npm run smoke:live`) verifies real Open-Meteo, Nominatim, Overpass and source reachability.
 - Lighthouse fresh-profile entry scores 100/100/100/100; seeded returning-user home scores 86/100/100/100 (TBT 570 ms) and seeded `/berdekatan` 90/100/100/100 (TBT 410 ms, CLS 0.047). Physical devices, Firefox and Safari were not tested.
-- No push, CI run, Pages deployment or live smoke of v0.2.0 has happened yet.
+- Publication (push, merge to `main`, tag `v0.2.0`, CI, Pages deploy and post-deploy smoke) was verified on 2026-12-31; see `docs/QA_REPORT.md` §9 and `docs/RELEASE_CHECKLIST.md`.
 
 ## [0.1.0-rc.1] — 2026-12-31 — PUBLISHED BASELINE
 
