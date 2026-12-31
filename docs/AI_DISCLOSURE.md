@@ -23,7 +23,7 @@ MakanApaMY is honest about how it was built. This page explains what AI did, wha
 - It did not generate food photos. Dish photos are real Wikimedia Commons files under free licences with author/licence/source metadata; dishes without an accepted photo use the original fallback illustration.
 - It did not create fake test results. Results in the README and QA report are copied from actual command runs.
 - It did not and cannot certify halal status, nutrition or medical suitability. The app explicitly avoids those claims.
-- It did not make publishing, pushing or deployment decisions. Those remain owner-gated.
+- It did not make publishing, pushing or deployment decisions. Those remained owner-gated; the owner explicitly approved publication under the `V3XXXX` GitHub account and the GitHub Pages deployment on 2026-12-31.
 
 ## Risks and mitigations
 
@@ -39,6 +39,10 @@ MakanApaMY is honest about how it was built. This page explains what AI did, wha
 ## Tools
 
 Development used an AI coding agent (OpenCode) running large language model assistance in the editor/terminal, plus open-source tools: Vite, TypeScript, React, Tailwind CSS, Vitest, Testing Library, Playwright with axe-core, Lighthouse, Sharp, ESLint and Node.js.
+
+## Publication
+
+The public repository and GitHub Pages deployment were created after explicit owner approval of the destination account, push and deployment. The live URL and verification evidence are recorded in [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md).
 
 No third-party AI provider credentials, paid AI subscriptions or API keys are required to run, build or test the app.
 

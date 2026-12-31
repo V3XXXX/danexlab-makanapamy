@@ -1,7 +1,7 @@
 # QA Report — MakanApaMY v0.1.0 release candidate
 
-Snapshot date: **2026-12-31** (local release candidate, not yet published or deployed).
-All figures below are copied from actual command runs on this machine. Nothing is estimated or projected. Commands can be re-run from the repository root.
+Snapshot date: **2026-12-31**. Sections 1–7 record local verification of release candidate `v0.1.0-rc.1`; section 8 records the owner-approved publication to <https://github.com/V3XXXX/danexlab-makanapamy> and live GitHub Pages verification at <https://v3xxxx.github.io/danexlab-makanapamy/>.
+All figures below are copied from actual command runs and GitHub Actions runs. Nothing is estimated or projected. Commands can be re-run from the repository root.
 
 ## Environment
 
@@ -146,28 +146,42 @@ Command: `node scripts/screenshots.mjs` (production build, subpath server, syste
 
 Visual review confirmed: consistent DanexLab palette and editorial layout, legible contrast after fixes, no overlapping social-preview badges, no clipped content in captured viewports, and no horizontal overflow in desktop/mobile E2E checks.
 
-## 8. Release-gate audits
+## 8. Release-gate audits and owner-approved publication
 
 | Check | Result |
 | --- | --- |
-| `npm run audit:repo` | **Passed** — scans repository text files for secrets, personal emails and machine-specific paths; required community/release files present; `.opencode/` clean; `docs/CREDITS.md` covers all 83 photos; social preview is 1280×640; `.gitignore` coverage; git hygiene (no remote in local run; CI checkout exception documented) |
-| `npm run verify` | **Passed** — typecheck → lint → test → build → audit:data → audit:images → audit:licences → audit:repo |
-| `git status` / local tag | Local repository initialised, commits made, tag `v0.1.0-rc.1` created locally; **no remote configured, nothing pushed or deployed** (verified by `audit:repo`) |
+| `npm run audit:repo` (pre-push local check) | **Passed** — 143 text files scanned, 0 secret/email/machine-path findings; required release files 25/25 present; `.opencode/` 10 files clean; `docs/CREDITS.md` covers all 83 photos; social preview 1280×640; git: 249 tracked files, no remotes at that time |
+| Remote-free guard | Moved from always-on to opt-in (`RELEASE_LOCAL_ONLY=true npm run audit:repo`) before publication so the published repository and CI checkouts can run `npm run verify`; the local pre-push run above had no remote. |
+| `npm run verify` | **Passed** locally and **passed in GitHub Actions** (`ci.yml`) |
+| Public repository | <https://github.com/V3XXXX/danexlab-makanapamy> — created public after explicit owner approval on 2026-12-31 (owner chose authenticated account `V3XXXX` because `danexlab` user/org does not exist). `main` + tag `v0.1.0-rc.1` pushed; description, topics, labels and private vulnerability reporting applied; Wiki disabled. |
+| CI runs | **Passed** run `52922484162` (1m51s) on the release push; **passed** run `52923363469` (2m4s) after upgrading actions to `checkout@v7`, `setup-node@v7`, `upload-artifact@v7` |
+| Pages deployment | Pages configured with `build_type: workflow`; owner-gated manual `pages.yml` runs **passed**: `52922789356`, then `52923661544` after action upgrades (`configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`; build 50s, deploy 7s) |
 
-## 9. Known limitations and unverified areas
+### Live verification of <https://v3xxxx.github.io/danexlab-makanapamy/>
+
+| Check | Measured result |
+| --- | --- |
+| HTTP assets | `200` for `/danexlab-makanapamy/` (HTML 2719 bytes), `manifest.webmanifest` (662 bytes, `application/manifest+json`), `sw.js` (33522 bytes), `favicon.svg`, `theme-init.js` |
+| HTML | CSP meta present; manifest link `./manifest.webmanifest`; relative asset paths (`./favicon.svg`, `./theme-init.js`, `./assets/...`) |
+| Manifest | `name: MakanApaMY — DanexLab`, `start_url: ./`, `scope: ./`, `display: standalone`, 3 icons |
+| Service worker | Active/activating registration with scope `https://v3xxxx.github.io/danexlab-makanapamy/` and script `https://v3xxxx.github.io/danexlab-makanapamy/sw.js` |
+| Live routes (Playwright, Chrome 160, 1440×900) | Home H1 “Makan apa hari ini? Jom kita putuskan.”; `#/katalog`, `#/peta`, `#/simpanan`, `#/pasport`, `#/tentang` all rendered expected headings; About repository link points to `https://github.com/V3XXXX/danexlab-makanapamy` |
+| Offline after first visit | Reloaded online to become SW-controlled, switched context offline, navigated to `#/katalog` → catalogue grid visible |
+| Runtime errors | Console errors: **0**; page errors: **0**; HTTP responses ≥400: **0** |
+| Third-party hosts contacted during live smoke | Only `api.open-meteo.com` and `tile.openstreetmap.org` (Overpass was not triggered without a geo/search action) |
+
+## 9. Known limitations and remaining manual steps
 
 These are stated plainly rather than hidden:
 
-1. **CI workflows not executed on GitHub.** `ci.yml` and `pages.yml` are authored and locally reviewed, but no remote repository exists yet, so they have not run on GitHub Actions. The `ci.yml` Chromium path logic and Pages action versions should be confirmed on the first owner-approved push.
-2. **No live deployment or demo URL.** GitHub Pages deployment is owner-gated (`workflow_dispatch`) and intentionally not performed. The app was verified at a local subpath server mimicking `https://<user>.github.io/danexlab-makanapamy/`.
-3. **Browser coverage.** E2E, Lighthouse and screenshots ran on system Chrome only. Firefox and Safari/iOS are not automatically tested; mobile checks use Chrome device emulation (390×844, touch, DPR 2), not a physical device.
-4. **Live API integration is stubbed in tests.** Open-Meteo and Overpass responses are deterministic fixtures in automated tests and screenshots. Real network calls were exercised during development and via live source-link checks, but live third-party availability/latency and CORS behaviour are outside our control and may change.
-5. **Lighthouse variance.** Three local runs produced Performance 92–96; Accessibility, Best Practices and SEO were 100 each time. Loopback timings differ from real mobile field data.
-6. **Dev-only npm advisories.** Four moderate advisories remain in the build toolchain (`glob`/`minimatch` through `vite-plugin-pwa` → `workbox-build`); an upstream-compatible update was not yet available without a breaking downgrade. Zero vulnerabilities in runtime dependencies.
-7. **Data is a curated guide, not an authoritative register.** Price estimates and dietary tags are guidance only; dish descriptions are simplified and bilingual copy may need native-speaker polish. Corrections are welcome via the data-correction issue template.
-8. **Photo coverage.** 83 of 166 dishes have accepted Wikimedia Commons photos; the remaining 83 deliberately use the original fallback illustration rather than a non-compliant image.
-9. **PWA install/update UX** was verified in a desktop Chrome context and via service-worker/offline tests; actual install prompts on Android/iOS were not tested on physical devices.
-10. **Branch protection / repository settings** (labels, topics, social preview upload, private vulnerability reporting) are documented in `docs/REPO_METADATA.md` but can only be applied after the owner creates the public repository.
+1. **Browser coverage.** E2E, Lighthouse, screenshots and the live smoke ran on system Chrome only. Firefox and Safari/iOS are not automatically tested; mobile checks use Chrome device emulation (390×844, touch, DPR 2), not a physical device.
+2. **Live API integration is stubbed in automated tests.** Open-Meteo and Overpass responses are deterministic fixtures in E2E tests and screenshots. The live smoke reached `api.open-meteo.com` and `tile.openstreetmap.org` successfully, but live Overpass availability/latency and CORS behaviour are outside our control and may change.
+3. **Lighthouse variance.** Three local runs produced Performance 92–96; Accessibility, Best Practices and SEO were 100 each time. Loopback timings differ from real mobile field data; a post-deploy Lighthouse run against the public URL was not performed as part of this report.
+4. **Dev-only npm advisories.** Four moderate advisories remain in the build toolchain (`glob`/`minimatch` through `vite-plugin-pwa` → `workbox-build`); an upstream-compatible update was not yet available without a breaking downgrade. Zero vulnerabilities in runtime dependencies.
+5. **Data is a curated guide, not an authoritative register.** Price estimates and dietary tags are guidance only; dish descriptions are simplified and bilingual copy may need native-speaker polish. Corrections are welcome via the data-correction issue template.
+6. **Photo coverage.** 83 of 166 dishes have accepted Wikimedia Commons photos; the remaining 83 deliberately use the original fallback illustration rather than a non-compliant image.
+7. **PWA install/update UX** was verified in desktop Chrome and via service-worker/offline tests (local and live); actual install prompts on Android/iOS were not tested on physical devices.
+8. **Repository settings that need the GitHub web UI or owner decision:** uploading `docs/social-preview.png` as the repository social preview (no REST API exists for this), optional branch protection/required checks for `CI`, and optional Discussions/custom domain. Labels, topics, description, homepage, Wiki-off and private vulnerability reporting were applied via API. The Pages workflow remains `workflow_dispatch` only by design.
 
 ## 10. Reproduce this report
 

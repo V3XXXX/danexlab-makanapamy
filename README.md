@@ -6,7 +6,7 @@ MakanApaMY is a free, static, bilingual (Bahasa Melayu + English) Malaysian food
 
 Created and maintained by **Danish Asyraf** (DanexLab).
 
-> **Status:** local release candidate `v0.1.0`. Nothing has been pushed to a remote, published or deployed yet. Public hosting and a live demo link will only be added after explicit owner approval and a verified deployment.
+> **Live app:** <https://v3xxxx.github.io/danexlab-makanapamy/> · **Repository:** <https://github.com/V3XXXX/danexlab-makanapamy> · **Release candidate:** `v0.1.0-rc.1` (owner-approved public repository and GitHub Pages deployment, verified live on 2026-12-31).
 
 ![MakanApaMY home page on desktop](docs/screenshots/home-desktop.png)
 
@@ -95,19 +95,22 @@ All results are measured locally and recorded in [`docs/QA_REPORT.md`](docs/QA_R
 - Dataset audits pass: 166 dishes, 83 photos, 83 fallbacks, 249 references across 236 unique URLs; live reachability verified for all 236 URLs at the time of the run.
 - `npm audit --omit=dev` reports 0 vulnerabilities. Full `npm audit` reports 4 moderate dev-only findings in `glob`/`minimatch` via the `vite-plugin-pwa` → `workbox-build` build toolchain; 0 high/critical. Details and rationale are in the QA report.
 - Visual captures: 9 app screenshots (desktop 1440×900 and mobile 390×844) plus 1280×640 social preview. No horizontal overflow at 390px or 1440px in E2E checks.
+- **GitHub Actions CI** passed on the public repository (typecheck, lint, 122 unit/integration tests, build, audits, Playwright E2E). The owner-approved manual Pages workflow deployed successfully; live verification confirmed HTTP 200 assets, correct manifest and service-worker scope, offline deep-route reload, zero console/page errors and no failed responses.
 
-See [`docs/QA_REPORT.md`](docs/QA_REPORT.md) for commands, environment, measured outputs and known limitations.
+See [`docs/QA_REPORT.md`](docs/QA_REPORT.md) for commands, environment, measured outputs, live deployment evidence and known limitations.
 
 ## Deploying to GitHub Pages
 
-The build uses relative asset paths (`base: './'`) and hash routing, so the same `dist/` works at a domain root or at `https://<user>.github.io/danexlab-makanapamy/`.
+The build uses relative asset paths (`base: './'`) and hash routing, so the same `dist/` works at a domain root or at `https://<user>.github.io/danexlab-makanapamy/`. MakanApaMY is published at <https://v3xxxx.github.io/danexlab-makanapamy/>.
 
-1. The owner creates the repository and pushes the default branch.
-2. In repository **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Run the **Deploy to GitHub Pages** workflow manually (`workflow_dispatch`). It runs `npm run verify`, builds `dist/` and deploys it with the official Pages actions. It is intentionally owner-gated and never deploys on push.
-4. Verify the deployed subpath, manifest, service worker, offline reload and placeholder-free credits before publishing any live demo link.
+The deployment is owner-gated and never deploys on push:
 
-No repository has been created, pushed or deployed by this release candidate, and no live demo URL is claimed here.
+1. Push or merge the release commit to `main` (CI runs automatically).
+2. In GitHub, open **Actions → Deploy to GitHub Pages → Run workflow** (`workflow_dispatch`).
+3. The workflow runs `npm run verify`, builds `dist/` and deploys it with the official GitHub Pages actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
+4. After deployment, verify the subpath, manifest, service-worker scope, offline deep-route reload and credits, as recorded in [`docs/QA_REPORT.md`](docs/QA_REPORT.md).
+
+To run the same production build locally at a GitHub Pages-style subpath: `npm run build && npm run preview:subpath`.
 
 ## Project structure
 

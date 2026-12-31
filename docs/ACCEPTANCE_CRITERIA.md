@@ -43,12 +43,10 @@ Each item must be evidenced by a real command output, test name, or screenshot b
 ## E. Release
 - [x] AC-31 README has screenshots, features, architecture, setup, API credits, image credits, privacy, deployment.
 - [x] AC-32 MIT LICENSE for original code; third-party licences respected and listed.
-- [x] AC-33 CI workflow runs checks; deploy workflow is owner-gated (`workflow_dispatch`) and no public repo/push/deploy has been done.
+- [x] AC-33 CI workflow runs checks; deploy workflow is owner-gated (`workflow_dispatch`). No public repo/push/deploy occurred before explicit owner approval; after approval, `V3XXXX/danexlab-makanapamy` was published and GitHub Pages deployed and verified live.
 - [x] AC-34 Release checklist, known limitations, actual test results and deployment instructions present.
 - [x] AC-35 Git history has meaningful commits and a local RC tag; working tree clean.
 
 ## Verification snapshot (2026-12-31)
 
-All items above are evidenced in [docs/QA_REPORT.md](QA_REPORT.md), [docs/RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) and the generated artifacts in docs/screenshots/ and docs/CREDITS.md. Key measured results: 166 dishes (83 Commons photos + 83 fallback illustrations), 16/16 states/FTs associated, 122 Vitest tests passed, 31 Playwright E2E tests passed (28 desktop + 3 mobile), axe serious/critical violations 0, Lighthouse mobile Performance 96 / Accessibility 100 / Best Practices 100 / SEO 100, live source check 236/236 URLs reachable, runtime 
-pm audit --omit=dev 0 vulnerabilities, full 
-pm audit 4 moderate dev-only findings documented. Publication and deployment remain unchecked and owner-gated.
+All items above are evidenced in [docs/QA_REPORT.md](QA_REPORT.md), [docs/RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) and the generated artifacts in `docs/screenshots/` and `docs/CREDITS.md`. Key measured results: 166 dishes (83 Commons photos + 83 fallback illustrations), 16/16 states/FTs associated, 122 Vitest tests passed, 31 Playwright E2E tests passed (28 desktop + 3 mobile), axe serious/critical violations 0, Lighthouse mobile Performance 96 / Accessibility 100 / Best Practices 100 / SEO 100, live source check 236/236 URLs reachable, runtime `npm audit --omit=dev` 0 vulnerabilities, full `npm audit` 4 moderate dev-only findings documented. GitHub Actions CI passed, and GitHub Pages deployed and verified live at <https://v3xxxx.github.io/danexlab-makanapamy/> after explicit owner approval.

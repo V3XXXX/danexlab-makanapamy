@@ -1,23 +1,23 @@
 # Repository metadata checklist
 
-Use this when the owner is ready to create the public GitHub repository. Nothing here has been pushed or configured on GitHub yet.
+Repository metadata applied on 2026-12-31 after explicit owner approval of publication and GitHub Pages deployment.
 
 ## Basic details
 
-| Field | Suggested value |
+| Field | Applied value |
 | --- | --- |
 | Owner | `V3XXXX` (authenticated GitHub account of the owner; brand/project is DanexLab) |
 | Repository name | `danexlab-makanapamy` |
 | Repository URL | `https://github.com/V3XXXX/danexlab-makanapamy` |
-| Pages URL (after verified deploy) | `https://v3xxxx.github.io/danexlab-makanapamy/` |
-| Description | `MakanApaMY — free, bilingual, rule-based Malaysian food discovery PWA. Solving Malaysia's most unnecessary national crisis. RM0, static, no accounts, no runtime AI.` |
-| Website | Leave empty until a verified deployment exists; then use only the verified Pages URL |
+| Pages URL (verified) | `https://v3xxxx.github.io/danexlab-makanapamy/` |
+| Description | `MakanApaMY — free, bilingual, rule-based Malaysian food discovery PWA by DanexLab. 166 dishes, licensed Commons photos, offline, RM0, no accounts, no runtime AI.` |
+| Website | `https://v3xxxx.github.io/danexlab-makanapamy/` (set only after the live smoke check passed) |
 | Default branch | `main` |
-| Visibility | Public, **only after owner approval** |
+| Visibility | Public (owner-approved) |
 | Licence | MIT (`LICENSE`) |
-| Topics | `malaysia`, `malaysian-food`, `food`, `pwa`, `react`, `typescript`, `vite`, `tailwindcss`, `open-source`, `danexlab`, `makanapamy`, `offline-first`, `leaflet`, `bilingual` |
-| Social preview | Upload [`docs/social-preview.png`](social-preview.png) (1280×640) under **Settings → General → Social preview** |
-| Features | Issues on, Discussions optional, Sponsors off, Wikis off unless maintained, Projects optional |
+| Topics | `bilingual`, `danexlab`, `food`, `leaflet`, `makanapamy`, `malaysia`, `malaysian-food`, `offline-first`, `open-source`, `pwa`, `react`, `tailwindcss`, `typescript`, `vite` |
+| Social preview | **Manual owner step remaining:** upload [`docs/social-preview.png`](social-preview.png) (1280×640) under **Settings → General → Social preview** — GitHub has no REST API for this |
+| Features | Issues on, Wiki off, private vulnerability reporting on, Sponsors off, Projects optional |
 
 ## About / README first lines
 
@@ -30,34 +30,35 @@ Use this when the owner is ready to create the public GitHub repository. Nothing
 - [x] Code of conduct (`CODE_OF_CONDUCT.md`)
 - [x] Contributing guide (`CONTRIBUTING.md`)
 - [x] Security policy (`SECURITY.md`)
-- [ ] Issue templates (files ready under `.github/ISSUE_TEMPLATE/`, enable once pushed)
-- [ ] Pull request template (`.github/pull_request_template.md`, ready)
-- [ ] Repository topics and description configured on GitHub
-- [ ] Social preview uploaded
-- [ ] Private vulnerability reporting enabled under **Settings → Code security**
-- [ ] Branch protection / required checks for `CI` on `main` (recommended)
+- [x] Issue templates under `.github/ISSUE_TEMPLATE/` and `config.yml`
+- [x] Pull request template (`.github/pull_request_template.md`)
+- [x] Repository topics and description configured on GitHub
+- [ ] Social preview uploaded — **manual owner step** (file ready at `docs/social-preview.png`, 1280×640)
+- [x] Private vulnerability reporting enabled via the repository API
+- [ ] Branch protection / required checks for `CI` on `main` — optional, not configured
 
 ## Labels
 
-Suggested labels are defined in [`.github/labels.yml`](../.github/labels.yml). Create them manually or with a label-sync action once the repository exists; no external action is run here.
+All 16 labels in [`.github/labels.yml`](../.github/labels.yml) were applied with `gh label create --force`; the repository shows 19 labels including 3 remaining GitHub defaults (`duplicate`, `invalid`, `question`).
 
 ## Workflows
 
-| Workflow | Trigger | Purpose |
-| --- | --- | --- |
-| `.github/workflows/ci.yml` | `push` to `main`, pull requests | Typecheck, lint, unit/integration tests, build, audits and Playwright E2E against the subpath build |
-| `.github/workflows/pages.yml` | `workflow_dispatch` only | Owner-gated GitHub Pages deployment from `dist/` after `npm run verify` |
+| Workflow | Trigger | Purpose | Verification |
+| --- | --- | --- | --- |
+| `.github/workflows/ci.yml` | `push` to `main`, pull requests, manual | Typecheck, lint, unit/integration tests, build, audits and Playwright E2E against the subpath build | Passed: run `52922484162` (1m51s); after action major upgrades run `52923363469` (2m4s) |
+| `.github/workflows/pages.yml` | `workflow_dispatch` only | Owner-gated GitHub Pages deployment from `dist/` after `npm run verify` | Passed: run `52922789356`; after action major upgrades run `52923661544` (build 50s, deploy 7s) |
 
-Pages must be configured with **Source: GitHub Actions** before running the deploy workflow. The app uses relative asset paths and hash routing, so project Pages subpaths work without configuration changes.
+Pages is configured with **Source: GitHub Actions** (`build_type: workflow`). Actions were upgraded to current majors (`checkout@v7`, `setup-node@v7`, `upload-artifact@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`) to clear Node 20 action deprecation warnings.
 
 ## Release steps (completed after owner approval)
 
 1. Reviewed `docs/QA_REPORT.md`, `docs/RELEASE_CHECKLIST.md` and `docs/social-preview.png`.
-2. Owner approved publication under the authenticated GitHub account `V3XXXX` (the `danexlab` user/org does not exist on GitHub).
-3. Created public repository `V3XXXX/danexlab-makanapamy` and pushed `main` + tags.
-4. `ci.yml` ran on GitHub Actions (see `docs/QA_REPORT.md` for the recorded run).
-5. **Settings → Pages → Source** set to **GitHub Actions**; **Deploy to GitHub Pages** dispatched manually and the deployed subpath verified.
-6. Pages URL added to repository metadata and README only after verification.
+2. Owner explicitly approved publication and Pages deployment. Because the `danexlab` GitHub user/org does not exist and `gh` is authenticated as `V3XXXX`, the owner chose `V3XXXX/danexlab-makanapamy` and all repository links were updated before pushing.
+3. Created public repository `V3XXXX/danexlab-makanapamy`; pushed `main` and annotated tag `v0.1.0-rc.1`.
+4. `ci.yml` passed on GitHub Actions (`52922484162`), and again after workflow action upgrades (`52923363469`).
+5. Set Pages **Source** to **GitHub Actions** (`build_type: workflow`), dispatched **Deploy to GitHub Pages** manually; runs `52922789356` and (after action upgrades) `52923661544` succeeded.
+6. Verified the live subpath (HTTP 200 for HTML, manifest, service worker, icons and theme init; manifest `start_url: ./`; service worker scope `https://v3xxxx.github.io/danexlab-makanapamy/`; offline deep-route catalogue rendered; 0 console errors, 0 page errors, 0 responses ≥400; third-party hosts only `api.open-meteo.com` and `tile.openstreetmap.org`).
+7. Added the verified Pages URL to repository homepage, README and package metadata; applied topics, labels and private vulnerability reporting.
 
 ## Publication guardrails
 
